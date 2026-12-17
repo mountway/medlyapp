@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Medly — Онлайн-старты за NFT-медалями</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Telegram Mini App SDK -->
+  <script src="https://telegram.org/telegram-web-app.js"></script>
+  <!-- Шрифт Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-app: #0B0E14;
+      --bg-card: #141923;
+      --bg-elevated: #1C2331;
+      --border-subtle: #242D3F;
+      --accent-run: #FC4C02;
+      --accent-swim: #00A3E0;
+      --accent-bike: #22C55E;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #05070B;
+      color: #F1F5F9;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Скрытие скроллбаров внутри мобильного экрана */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Анимация выезжающей шторки */
+    @keyframes sheetUp {
+      from { transform: translateY(100%); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-enter {
+      animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Плавное появление вкладок */
+    @keyframes fadeInTab {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-fade {
+      animation: fadeInTab 0.18s ease-out forwards;
+    }
+
+    /* Лёгкое парение NFT-медалей */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .medal-float {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    /* Стиль кнопок выбора оплаты (по референсу) */
+    .pay-card-btn {
+      border: 2px solid #111827;
+      border-radius: 18px;
+      padding: 14px 16px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+      box-shadow: 0 3px 0 #111827;
+    }
+    .pay-card-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #111827;
+    }
+
+    /* Повторяющиеся SVG-паттерны для карточек коллекционных NFT */
+    .nft-bg-run {
+      background-color: #3B0764;
+      background-image:
+        radial-gradient(circle at 50% 42%, rgba(168, 85, 247, 0.65) 0%, rgba(59, 7, 100, 0.92) 68%, #1E1038 100%);
+    }
+    .nft-bg-swim {
+      background-color: #0C4A6E;
+      background-image:
+        radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.65) 0%, rgba(3, 105, 161, 0.9) 68%, #08243E 100%);
+    }
+    .nft-bg-bike {
+      background-color: #7F1D1D;
+      background-image:
+        radial-gradient(circle at 50% 42%, rgba(248, 113, 113, 0.58) 0%, rgba(153, 27, 27, 0.9) 68%, #320909 100%);
+    }
+
+    .nft-pattern-overlay {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23FFFFFF' fill-opacity='0.09'%3E%3Cpath d='M12 6l1.8 3.6L18 10.2l-3 2.9.7 4.1-3.7-1.9-3.7 1.9.7-4.1-3-2.9 4.2-.6z'/%3E%3Ccircle cx='36' cy='34' r='3.5'/%3E%3Cpath d='M36 27v2M36 39v2M29 34h2M41 34h2' stroke='%23FFFFFF' stroke-opacity='0.09' stroke-width='1.5' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 48px 48px;
+    }
+
+    /* Кнопка вывода в стиле Bubble */
+    .bubble-withdraw-btn {
+      background: linear-gradient(180deg, #93B5FF 0%, #6B94F5 100%);
+      color: #0F172A;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 6px rgba(59, 130, 246, 0.25);
+    }
+    .bubble-sell-btn {
+      background: #111827;
+      color: #E2E8F0;
+    }
+
+    /* Упрощённый фокус на мобильном экране */
+    input:focus {
+      outline: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center bg-[#05070B]">
+
+  <!-- ========================================================= -->
+  <!-- MAIN APP SHELL (Responsive full-width mobile / 440px web) -->
+  <!-- ========================================================= -->
+  <div id="app-shell" class="relative w-full max-w-[440px] min-h-screen bg-[#0B0E14] text-slate-100 flex flex-col border-x border-[#1C2331] shadow-2xl overflow-hidden">
+
+    <!-- MOCK TELEGRAM HEADER (скрывается внутри настоящего Telegram WebApp) -->
+    <div id="mock-tg-bar" class="shrink-0 bg-[#080A0F] border-b border-[#1C2331] px-4 py-2 flex items-center justify-between text-[12px] text-slate-400">
+      <button type="button" onclick="showToast('В Telegram кнопка закрывает Mini App', '✖️')" class="text-sky-400 font-semibold active:opacity-70">
+        Закрыть
+      </button>
+      <div class="text-center leading-tight">
+        <div class="font-bold text-slate-100 text-[13px]">Medly</div>
+        <div class="text-[10px] text-slate-500">@medlyapp • mini app</div>
+      </div>
+      <button type="button" onclick="openInfoModal()" class="w-7 h-7 rounded-full hover:bg-slate-800 flex items-center justify-center text-slate-300 font-bold">
+        •••
+      </button>
+    </div>
+
+    <!-- APP TOP BAR (Strava × Garmin style) -->
+    <header class="shrink-0 sticky top-0 z-20 bg-[#0B0E14]/95 backdrop-blur-md border-b border-[#1E2532] px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FC4C02] to-[#E11D48] flex items-center justify-center shadow-lg shadow-[#FC4C02]/25 shrink-0">
+          <!-- Medly Brand Glyph -->
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="14" r="6"></circle>
+            <path d="M9 8L7 3h10l-2 5"></path>
+            <path d="M12 11.5v5M9.5 14h5"></path>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold text-[16px] tracking-tight text-white">Medly</span>
+            <span class="px-1.5 py-0.5 rounded bg-[#1C2331] border border-[#2B3548] text-[9px] font-bold uppercase tracking-wider text-sky-400">Club</span>
+          </div>
+          <div class="text-[11px] text-slate-400 truncate">Victory Medals • Сезон 1</div>
+        </div>
+      </div>
+
+      <!-- Переключатель Атлет / Админ (виден только ADMIN_ID) + Справка -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div id="role-switcher" class="hidden flex items-center p-0.5 rounded-full bg-[#141923] border border-[#242D3F] text-[10px] font-bold">
+          <button type="button" id="role-btn-athlete" onclick="setViewRole('athlete')" class="px-2.5 py-1 rounded-full transition bg-[#FC4C02] text-white">
+            Атлет
+          </button>
+          <button type="button" id="role-btn-admin" onclick="setViewRole('admin')" class="px-2.5 py-1 rounded-full transition text-slate-400 hover:text-white">
+            Админ
+          </button>
+        </div>
+        <button type="button" onclick="openInfoModal()" aria-label="Справка" class="w-8 h-8 rounded-full bg-[#141923] border border-[#242D3F] text-slate-300 hover:text-white flex items-center justify-center text-xs font-extrabold active:scale-95 transition">
+          ?
+        </button>
+      </div>
+    </header>
+
+    <!-- SCROLLABLE MAIN CONTENT -->
+    <main id="main-scroll" class="flex-1 overflow-y-auto no-scrollbar pb-24 px-4 pt-4">
+
+      <!-- ==================== TAB 1: ЭТАПЫ ==================== -->
+      <section id="tab-stages" class="space-y-4 tab-fade">
+
+        <!-- Garmin-style "Мой день / Прогресс сезона" -->
+        <div class="rounded-2xl bg-[#141923] border border-[#242D3F] p-4">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <!-- Ring progress SVG -->
+              <div class="relative w-16 h-16 shrink-0">
+                <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="#222B3B" stroke-width="6"></circle>
+                  <circle id="season-ring-circle" cx="32" cy="32" r="26" fill="none" stroke="#FC4C02" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36" class="transition-all duration-500"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center leading-none">
+                  <span id="season-ring-count" class="text-[15px] font-extrabold text-white tabular-nums">0/3</span>
+                  <span class="text-[8px] uppercase tracking-wider text-slate-400 mt-0.5 font-bold">этапа</span>
+                </div>
+              </div>
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-[#FC4C02]">Триатлон-вызов</div>
+                <h1 class="text-[16px] font-extrabold text-white leading-tight mt-0.5">Собери сет Victory Medals</h1>
+                <p class="text-[11px] text-slate-400 mt-1 tabular-nums">
+                  Пройдено: <span id="hero-total-km" class="text-slate-100 font-bold">0.0 км</span> • NFT: <span id="hero-total-nft" class="text-sky-400 font-bold">0</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-3 border-t border-[#202837] flex items-center justify-between gap-2 text-[11px]">
+            <span class="text-slate-400">Официальное комьюнити клуба:</span>
+            <button type="button" onclick="openExternalLink('https://t.me/medlyclub', 'Открываем канал @medlyclub')" class="px-2.5 py-1 rounded-full bg-[#1C2331] hover:bg-[#252E40] border border-[#2C374B] text-sky-400 font-bold flex items-center gap-1 active:scale-95 transition">
+              <span>@medlyclub</span>
+              <span>↗</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bundle Offer Card (Пакет 3 в 1 со скидкой) -->
+        <div id="bundle-offer-card" class="rounded-2xl bg-gradient-to-br from-[#1B2230] via-[#141923] to-[#261614] border border-[#FC4C02]/40 p-4 relative overflow-hidden">
+          <div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-[#FC4C02]/15 blur-2xl pointer-events-none"></div>
+          <div class="relative flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FC4C02]/20 border border-[#FC4C02]/40 text-[#FF8A5B] text-[10px] font-extrabold uppercase tracking-wide">
+                🔥 Выгодный абонемент
+              </div>
+              <h2 class="text-[15px] font-extrabold text-white mt-1.5 leading-snug">
+                Триатлон 3 в 1: все этапы
+              </h2>
+              <p class="text-[11px] text-slate-300 mt-0.5">
+                Бег 10+ • Плавание 2+ • Вело 30+ км
+              </p>
+              <div class="mt-1.5 flex items-center gap-2 text-[11px]">
+                <span class="text-slate-500 line-through tabular-nums font-semibold">$39</span>
+                <span class="text-emerald-400 font-bold">Экономия $7</span>
+              </div>
+            </div>
+            <div id="bundle-cta-container" class="shrink-0">
+              <!-- Заполняется через JS (одна цена только в долларах $32) -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Header -->
+        <div class="flex items-center justify-between pt-1">
+          <h2 class="text-[13px] font-extrabold uppercase tracking-wider text-slate-300">Дисциплины сезона</h2>
+          <span class="text-[11px] font-semibold text-slate-400">Оплата в $ • выбор валюты внутри</span>
+        </div>
+
+        <!-- Stage Cards List (populated by JS) -->
+        <div id="stages-list" class="space-y-3"></div>
+
+        <!-- Footer disclaimer -->
+        <div class="rounded-xl bg-[#11151E] border border-[#1E2532] p-3 text-[11px] text-slate-400 leading-relaxed flex items-start gap-2.5">
+          <span class="text-sm shrink-0">🛡️</span>
+          <div>
+            Античит проверяет средний темп по данным трекеров (<strong class="text-slate-200">Strava / Garmin / Zwift</strong>). NFT-медаль выдаётся сразу после зачёта дистанции.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: СДАТЬ ТРЕК ==================== -->
+      <section id="tab-submit" class="hidden space-y-4 tab-fade">
+        <div>
+          <h2 class="text-[18px] font-extrabold text-white tracking-tight">Сдать результат</h2>
+          <p class="text-[12px] text-slate-400 mt-0.5">Выберите этап, загрузите дистанцию, время и подтверждение.</p>
+        </div>
+
+        <!-- Stage Selector Pills -->
+        <div id="submit-stage-pills" class="grid grid-cols-3 gap-2"></div>
+
+        <!-- Dynamic Status Banner (Unpaid / Payment Pending / Pending Review / Approved / Rejected) -->
+        <div id="submit-status-banner"></div>
+
+        <!-- Upload Form Container (dims when unpaid / payment pending) -->
+        <div id="submit-form-wrapper" class="rounded-2xl bg-[#141923] border border-[#242D3F] p-4 space-y-4 transition-opacity">
+
+          <!-- Quick Tracker Import Presets -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Быстрый импорт трека</span>
+              <span id="submit-min-badge" class="text-[11px] font-extrabold text-[#FC4C02] tabular-nums">Мин: 10.0 км</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="applyTrackerPreset('strava')" class="py-2 px-2 rounded-xl bg-[#1C2331] hover:bg-[#242D3F] border border-[#2B3548] text-[11px] font-bold text-slate-100 flex items-center justify-center gap-1 active:scale-95 transition">
+                <span class="text-[#FC4C02]">●</span> Strava
+              </button>
+              <button type="button" onclick="applyTrackerPreset('garmin')" class="py-2 px-2 rounded-xl bg-[#1C2331] hover:bg-[#242D3F] border border-[#2B3548] text-[11px] font-bold text-slate-100 flex items-center justify-center gap-1 active:scale-95 transition">
+                <span class="text-[#00A3E0]">▲</span> Garmin
+              </button>
+              <button type="button" onclick="applyTrackerPreset('zwift')" class="py-2 px-2 rounded-xl bg-[#1C2331] hover:bg-[#242D3F] border border-[#2B3548] text-[11px] font-bold text-slate-100 flex items-center justify-center gap-1 active:scale-95 transition">
+                <span class="text-[#22C55E]">◆</span> Zwift
+              </button>
+            </div>
+            <!-- Admin cheat simulation button -->
+            <div id="admin-cheat-btn-wrap" class="hidden mt-2">
+              <button type="button" onclick="applyTrackerPreset('cheat')" class="w-full py-1.5 rounded-lg bg-red-950/60 border border-red-500/40 text-[10px] font-bold text-red-300 active:scale-95 transition">
+                🛠 [Админ] Подставить аномальную скорость (тест античита)
+              </button>
+            </div>
+          </div>
+
+          <!-- Inputs: Distance & Time -->
+          <div class="grid grid-cols-2 gap-3">
+            <label class="block">
+              <span class="text-[11px] font-semibold text-slate-400">Дистанция (км)</span>
+              <input id="input-distance" type="number" step="0.1" min="0" placeholder="10.5" oninput="recalcTelemetry()" class="mt-1 w-full rounded-xl bg-[#0D1118] border border-[#2A3346] focus:border-[#FC4C02] px-3 py-2.5 text-[15px] font-bold text-white tabular-nums transition" />
+            </label>
+            <label class="block">
+              <span class="text-[11px] font-semibold text-slate-400">Время (ММ:СС или Ч:М:С)</span>
+              <input id="input-duration" type="text" placeholder="52:30" oninput="recalcTelemetry()" class="mt-1 w-full rounded-xl bg-[#0D1118] border border-[#2A3346] focus:border-[#FC4C02] px-3 py-2.5 text-[15px] font-bold text-white tabular-nums transition" />
+            </label>
+          </div>
+
+          <!-- Telemetry & Anti-Cheat Gauge -->
+          <div class="rounded-xl bg-[#0D1118] border border-[#202837] p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[10px] uppercase tracking-wider font-bold text-slate-500">Расчётный темп</div>
+                <div id="telemetry-pace" class="text-[16px] font-extrabold text-white tabular-nums mt-0.5">—</div>
+              </div>
+              <span id="telemetry-status-pill" class="px-2.5 py-1 rounded-full bg-[#1C2331] text-slate-400 text-[10px] font-extrabold">
+                Введите данные
+              </span>
+            </div>
+            <!-- Zone bar -->
+            <div>
+              <div class="relative h-2 rounded-full bg-[#1E2532] overflow-hidden flex">
+                <div class="w-[70%] bg-gradient-to-r from-sky-500 via-emerald-500 to-amber-400 opacity-80"></div>
+                <div class="w-[30%] bg-gradient-to-r from-orange-500 to-red-600 opacity-90"></div>
+              </div>
+              <div class="relative h-0">
+                <div id="telemetry-needle" class="w-2.5 h-2.5 rounded-full bg-white border-2 border-[#0D1118] shadow -mt-[9px] transition-all duration-300" style="margin-left: 0%;"></div>
+              </div>
+              <div class="flex justify-between text-[9px] font-bold text-slate-500 mt-1.5 tabular-nums">
+                <span>0 км/ч</span>
+                <span id="telemetry-limit-label">Лимит: 22.0 км/ч</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Proof Attachment -->
+          <div class="space-y-2">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Подтверждение</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="proof-type-photo" onclick="selectProofType('photo')" class="py-2.5 px-3 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1.5 transition bg-[#1C2331] border-[#FC4C02] text-white">
+                <span>📸</span> Скриншот
+              </button>
+              <button type="button" id="proof-type-circle" onclick="selectProofType('circle')" class="py-2.5 px-3 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1.5 transition bg-[#0D1118] border-[#242D3F] text-slate-400">
+                <span>🎥</span> Видео-кружок
+              </button>
+            </div>
+            <label class="flex items-center justify-between gap-2 rounded-xl border border-dashed border-[#334059] bg-[#0D1118] px-3 py-2.5 cursor-pointer hover:border-slate-400 transition">
+              <span id="proof-file-label" class="text-[11px] font-semibold text-slate-300 truncate">📎 Выберите файл (или авто-пресет)</span>
+              <span class="px-2 py-0.5 rounded bg-[#1C2331] text-[10px] font-bold text-sky-400 shrink-0">Загрузить</span>
+              <input id="proof-file-input" type="file" accept="image/*,video/*" onchange="handleProofFileSelected(event)" class="hidden" />
+            </label>
+          </div>
+
+          <!-- Main Submit CTA -->
+          <button type="button" id="submit-track-btn" onclick="submitTrackResult()" class="w-full py-3.5 rounded-xl bg-[#FC4C02] hover:bg-[#E54502] text-white font-extrabold text-[14px] shadow-lg shadow-[#FC4C02]/25 active:scale-[0.99] transition">
+            📤 Отправить на проверку
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: ЛИДЕРБОРД ==================== -->
+      <section id="tab-leaderboard" class="hidden space-y-4 tab-fade">
+        <div class="flex items-end justify-between gap-2">
+          <div>
+            <h2 class="text-[18px] font-extrabold text-white tracking-tight">Лидерборд</h2>
+            <p class="text-[12px] text-slate-400 mt-0.5">Живой рейтинг сегментов Medly</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-[#141923] border border-[#242D3F] text-[10px] font-bold text-emerald-400">
+            ● Онлайн
+          </span>
+        </div>
+
+        <!-- Discipline Tabs -->
+        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#141923] border border-[#242D3F]">
+          <button type="button" id="lb-tab-run" onclick="setLeaderboardStage('run')" class="py-2 rounded-lg text-[12px] font-bold transition bg-[#FC4C02] text-white">
+            🏃 Бег
+          </button>
+          <button type="button" id="lb-tab-swim" onclick="setLeaderboardStage('swim')" class="py-2 rounded-lg text-[12px] font-bold transition text-slate-400 hover:text-white">
+            🏊 Плавание
+          </button>
+          <button type="button" id="lb-tab-bike" onclick="setLeaderboardStage('bike')" class="py-2 rounded-lg text-[12px] font-bold transition text-slate-400 hover:text-white">
+            🚴 Вело
+          </button>
+        </div>
+
+        <!-- Sort Toggle -->
+        <div class="flex items-center justify-between gap-2">
+          <span id="lb-stage-subtitle" class="text-[11px] font-bold text-slate-400">Сегмент: Бег от 10 км</span>
+          <div class="inline-flex p-0.5 rounded-full bg-[#141923] border border-[#242D3F] text-[10px] font-bold">
+            <button type="button" id="lb-sort-pace" onclick="setLeaderboardSort('pace')" class="px-2.5 py-1 rounded-full bg-[#242D3F] text-white transition">
+              ⚡ По темпу
+            </button>
+            <button type="button" id="lb-sort-distance" onclick="setLeaderboardSort('distance')" class="px-2.5 py-1 rounded-full text-slate-400 transition">
+              📏 По дистанции
+            </button>
+          </div>
+        </div>
+
+        <!-- Top 3 Podium -->
+        <div id="lb-podium" class="grid grid-cols-3 gap-2 items-end pt-2"></div>
+
+        <!-- Segment Table -->
+        <div class="rounded-2xl bg-[#141923] border border-[#242D3F] overflow-hidden">
+          <div class="grid grid-cols-12 px-3 py-2 bg-[#1A202D] border-b border-[#242D3F] text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <div class="col-span-1">#</div>
+            <div class="col-span-5">Атлет</div>
+            <div class="col-span-3 text-right">Дист.</div>
+            <div class="col-span-3 text-right">Темп</div>
+          </div>
+          <div id="lb-rows" class="divide-y divide-[#1E2636]"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: ПРОФИЛЬ ==================== -->
+      <section id="tab-profile" class="hidden space-y-4 tab-fade">
+        <!-- Athlete Card -->
+        <div class="rounded-2xl bg-[#141923] border border-[#242D3F] p-4">
+          <div class="flex items-center gap-3.5">
+            <div class="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-[#FC4C02] to-[#00A3E0] flex items-center justify-center text-white text-xl font-extrabold shrink-0">
+              <span id="profile-avatar-initials">АК</span>
+              <span id="profile-status-emoji" class="hidden absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[#0B0E14] border border-slate-600 flex items-center justify-center text-xs shadow"></span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <h2 id="profile-name" class="text-[16px] font-extrabold text-white truncate">Айдар К.</h2>
+                <span id="profile-iron-badge" class="hidden px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[9px] font-extrabold uppercase">
+                  Iron Finisher
+                </span>
+              </div>
+              <div id="profile-username" class="text-[12px] text-slate-400 truncate">@aidar_runner</div>
+              <div id="profile-status-line" class="text-[10px] text-sky-400 font-bold mt-0.5 hidden"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-[#202837] text-center">
+            <div>
+              <div id="profile-stat-km" class="text-[16px] font-extrabold text-white tabular-nums">0.0</div>
+              <div class="text-[10px] text-slate-400 font-semibold">км в зачёте</div>
+            </div>
+            <div>
+              <div id="profile-stat-stages" class="text-[16px] font-extrabold text-[#FC4C02] tabular-nums">0 / 3</div>
+              <div class="text-[10px] text-slate-400 font-semibold">этапа</div>
+            </div>
+            <div>
+              <div id="profile-stat-nfts" class="text-[16px] font-extrabold text-sky-400 tabular-nums">0</div>
+              <div class="text-[10px] text-slate-400 font-semibold">NFT-медали</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Iron Finisher Progress Track -->
+        <div class="rounded-2xl bg-[#141923] border border-[#242D3F] p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[12px] font-extrabold text-white">Путь к статусу «Iron Finisher»</span>
+            <span id="iron-progress-label" class="text-[11px] font-bold text-amber-300 tabular-nums">0 / 3</span>
+          </div>
+          <div class="relative flex items-center justify-between px-3">
+            <div class="absolute left-6 right-6 top-1/2 -translate-y-1/2 h-1.5 rounded-full bg-[#242D3F]">
+              <div id="iron-progress-bar" class="h-full rounded-full bg-gradient-to-r from-[#FC4C02] via-[#00A3E0] to-[#22C55E] transition-all duration-500" style="width: 0%;"></div>
+            </div>
+            <div id="iron-slot-run" class="relative z-10 w-10 h-10 rounded-full bg-[#1C2331] border-2 border-[#334059] flex items-center justify-center text-sm transition-all">🏃</div>
+            <div id="iron-slot-swim" class="relative z-10 w-10 h-10 rounded-full bg-[#1C2331] border-2 border-[#334059] flex items-center justify-center text-sm transition-all">🏊</div>
+            <div id="iron-slot-bike" class="relative z-10 w-10 h-10 rounded-full bg-[#1C2331] border-2 border-[#334059] flex items-center justify-center text-sm transition-all">🚴</div>
+          </div>
+          <p class="text-[11px] text-slate-400">
+            Соберите все три медали сезона, чтобы открыть золотую плашку <strong class="text-amber-300">Iron Finisher</strong> в профиле и рейтинге клуба.
+          </p>
+        </div>
+
+        <!-- Bubble-style NFT Trophy Shelf -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-[13px] font-extrabold uppercase tracking-wider text-slate-300">Витрина Victory Medals</h3>
+            <span class="text-[10px] font-bold text-slate-400">Формат Bubble</span>
+          </div>
+          <div id="profile-nft-grid" class="grid grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <nav class="shrink-0 fixed bottom-0 w-full max-w-[440px] z-30 bg-[#0B0E14]/95 backdrop-blur-md border-t border-[#1E2532] px-2 pt-2 pb-3 grid grid-cols-4 gap-1">
+      <button type="button" id="nav-btn-stages" onclick="switchTab('stages')" class="flex flex-col items-center justify-center py-1 rounded-xl transition text-[#FC4C02]">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+        </svg>
+        <span class="text-[10px] font-bold mt-1">Этапы</span>
+      </button>
+
+      <button type="button" id="nav-btn-submit" onclick="switchTab('submit')" class="flex flex-col items-center justify-center py-1 rounded-xl transition text-slate-400">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+        <span class="text-[10px] font-bold mt-1">Сдать трек</span>
+      </button>
+
+      <button type="button" id="nav-btn-leaderboard" onclick="switchTab('leaderboard')" class="flex flex-col items-center justify-center py-1 rounded-xl transition text-slate-400">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+          <path d="M4 22h16"></path>
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+        </svg>
+        <span class="text-[10px] font-bold mt-1">Лидерборд</span>
+      </button>
+
+      <button type="button" id="nav-btn-profile" onclick="switchTab('profile')" class="flex flex-col items-center justify-center py-1 rounded-xl transition text-slate-400">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span class="text-[10px] font-bold mt-1">Профиль</span>
+      </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- PAYMENT MODAL (GRAM / ТЕНГЕ / TELEGRAM STARS +30%)        -->
+    <!-- ========================================================= -->
+    <div id="payment-modal" class="hidden absolute inset-0 z-40 bg-black/75 backdrop-blur-sm flex flex-col justify-end">
+      <div class="sheet-enter bg-[#FAF6EC] text-[#111827] border-t-2 border-x-2 border-[#111827] rounded-t-[24px] p-5 shadow-2xl max-h-[90vh] overflow-y-auto no-scrollbar">
+
+        <!-- STEP 1: CURRENCY SELECTION -->
+        <div id="payment-step-methods" class="space-y-3.5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="text-[21px] font-extrabold tracking-tight text-[#111827] leading-tight">
+                Выберите способ оплаты
+              </h3>
+              <p id="modal-subtitle-text" class="text-[13px] font-semibold text-[#6B7280] mt-0.5 tabular-nums">
+                Бег от 10 км • Фиксированная цена $13
+              </p>
+            </div>
+            <button type="button" onclick="closePaymentModal()" aria-label="Закрыть" class="w-9 h-9 rounded-full border-2 border-[#111827] bg-white hover:bg-slate-100 flex items-center justify-center text-[#111827] text-base font-extrabold shrink-0 active:scale-95 transition">
+              ✕
+            </button>
+          </div>
+
+          <div class="space-y-2.5 pt-1">
+            <!-- 1. GRAM (привязан к фиксированной цене в USD по актуальному курсу) -->
+            <button type="button" onclick="payWithInstantMethod('GRAM')" class="pay-card-btn w-full bg-[#D7F1FF] hover:brightness-[0.98] flex items-center justify-between text-left">
+              <div>
+                <div class="text-[15px] font-extrabold text-[#111827] tracking-tight">GRAM</div>
+                <div class="mt-1 flex items-center gap-1.5">
+                  <span id="pay-amount-gram" class="text-[22px] font-extrabold text-[#111827] leading-none tabular-nums">16.89</span>
+                  <svg class="w-5 h-5 text-[#0284C7]" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L2 9.5L12 22L22 9.5L12 2ZM12 5.2L18.1 9.8H5.9L12 5.2ZM6.3 11.5H11.1V18.3L6.3 11.5ZM12.9 18.3V11.5H17.7L12.9 18.3Z"></path>
+                  </svg>
+                </div>
+                <div id="pay-gram-usd-hint" class="text-[10px] font-bold text-[#0369A1] mt-1 tabular-nums">
+                  ≈ $13.00 по курсу 1 GRAM = $0.77
+                </div>
+              </div>
+              <span id="pay-badge-gram" class="px-3 py-1 rounded-full bg-white border-[1.5px] border-[#111827] text-[12px] font-extrabold text-[#111827] shrink-0">
+                без комиссии
+              </span>
+            </button>
+
+            <!-- 2. Тенге — Перевод на карту (6 000 ₸ / 15 000 ₸) -->
+            <button type="button" onclick="openBotCardRequisitesStep()" class="pay-card-btn w-full bg-[#D9FBE5] hover:brightness-[0.98] flex items-center justify-between text-left">
+              <div>
+                <div class="text-[15px] font-extrabold text-[#111827] tracking-tight">Перевод на карту (тенге)</div>
+                <div class="mt-1 flex items-center gap-1.5">
+                  <span id="pay-amount-kzt" class="text-[22px] font-extrabold text-[#111827] leading-none tabular-nums">6 000 ₸</span>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-white border-[1.5px] border-[#111827] text-[12px] font-extrabold text-[#111827] shrink-0">
+                реквизиты в боте
+              </span>
+            </button>
+
+            <!-- 3. Telegram Stars (+30% к базовой цене) -->
+            <button type="button" onclick="payWithInstantMethod('STARS')" class="pay-card-btn w-full bg-[#FDE49E] hover:brightness-[0.98] flex items-center justify-between text-left">
+              <div>
+                <div class="text-[15px] font-extrabold text-[#111827] tracking-tight">Telegram Stars</div>
+                <div class="mt-1 flex items-center gap-1.5">
+                  <span id="pay-amount-stars" class="text-[22px] font-extrabold text-[#111827] leading-none tabular-nums">850</span>
+                  <svg class="w-5 h-5 text-[#F59E0B]" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.5L14.9 8.4L21.4 9.3L16.7 13.9L17.8 20.4L12 17.3L6.2 20.4L7.3 13.9L2.6 9.3L9.1 8.4L12 2.5Z"></path>
+                  </svg>
+                </div>
+              </div>
+              <span id="pay-badge-stars" class="px-3 py-1 rounded-full bg-white border-[1.5px] border-[#111827] text-[11px] font-extrabold text-[#92400E] shrink-0">
+                +30% комиссия
+              </span>
+            </button>
+          </div>
+
+          <!-- Полоска актуального курса GRAM/USD -->
+          <div class="rounded-xl bg-white border-[1.5px] border-[#111827] px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span id="gram-rate-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+              <span id="gram-rate-status-text" class="font-bold text-[#111827] truncate tabular-nums">
+                1 GRAM ≈ $0.77 (резерв) • в $ фикс.
+              </span>
+            </div>
+            <button type="button" id="gram-rate-refresh-btn" onclick="refreshGramRate(true)" class="shrink-0 px-2 py-0.5 rounded-lg bg-[#D7F1FF] border border-[#111827] text-[10px] font-extrabold text-[#111827] active:scale-95 transition">
+              ↻ Курс
+            </button>
+          </div>
+
+          <!-- Симулятор курса для тестирования в режиме Админ -->
+          <div id="admin-rate-sim-box" class="hidden rounded-xl bg-[#FEF3C7] border-[1.5px] border-[#111827] p-2.5 space-y-1.5">
+            <div class="text-[10px] font-extrabold text-[#92400E] uppercase tracking-wide">
+              🛠 Тест курса GRAM/USD (цена в $ неизменна)
+            </div>
+            <div class="grid grid-cols-4 gap-1.5">
+              <button type="button" onclick="applySimulatedGramRate(0.60)" class="py-1 rounded-lg bg-white border border-[#111827] text-[10px] font-extrabold text-[#111827] active:scale-95 transition">$0.60</button>
+              <button type="button" onclick="applySimulatedGramRate(0.77)" class="py-1 rounded-lg bg-white border border-[#111827] text-[10px] font-extrabold text-[#111827] active:scale-95 transition">$0.77</button>
+              <button type="button" onclick="applySimulatedGramRate(1.00)" class="py-1 rounded-lg bg-white border border-[#111827] text-[10px] font-extrabold text-[#111827] active:scale-95 transition">$1.00</button>
+              <button type="button" onclick="applySimulatedGramRate(1.50)" class="py-1 rounded-lg bg-white border border-[#111827] text-[10px] font-extrabold text-[#111827] active:scale-95 transition">$1.50</button>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-center text-[#6B7280] font-medium pt-0.5">
+            * Комиссия Apple/Google/Telegram учитывается при оплате в Stars
+          </p>
+        </div>
+
+        <!-- STEP 2: BOT MESSAGE WITH KASPI CARD REQUISITES -->
+        <div id="payment-step-requisites" class="hidden space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" onclick="backToPaymentMethods()" class="px-2.5 py-1 rounded-full bg-white border-[1.5px] border-[#111827] text-[11px] font-extrabold text-[#111827] active:scale-95 transition">
+              ← Назад
+            </button>
+            <div class="text-[12px] font-extrabold text-[#111827]">Сообщение от @medlyapp</div>
+            <button type="button" onclick="closePaymentModal()" aria-label="Закрыть" class="w-8 h-8 rounded-full border-2 border-[#111827] bg-white flex items-center justify-center text-[#111827] text-sm font-extrabold">
+              ✕
+            </button>
+          </div>
+
+          <!-- Имитация сообщения в чате от бота -->
+          <div class="rounded-2xl bg-white border-2 border-[#111827] p-3.5 space-y-2.5 shadow-[0_3px_0_#111827]">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-full bg-[#FC4C02] text-white flex items-center justify-center text-xs font-extrabold">M</div>
+                <div>
+                  <div class="text-[12px] font-extrabold text-[#111827]">@medlyapp</div>
+                  <div id="bot-stage-name" class="text-[10px] font-semibold text-slate-500">Бег от 10 км (Finish Line)</div>
+                </div>
+              </div>
+              <span id="bot-order-code" class="px-2 py-0.5 rounded-full bg-[#D9FBE5] border border-[#111827] text-[10px] font-extrabold text-[#111827] tabular-nums">#MD-4830</span>
+            </div>
+
+            <div class="text-[12px] text-[#111827] leading-snug">
+              Переведите точную сумму <strong id="bot-transfer-amount" class="text-[14px] tabular-nums">6 000 ₸</strong> на Kaspi Gold и отправьте чек для активации слота:
+            </div>
+
+            <div class="space-y-1.5 text-[11px]">
+              <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-50 border border-slate-300 px-3 py-2">
+                <div>
+                  <div class="text-[9px] uppercase font-bold text-slate-500">Номер карты Kaspi Gold</div>
+                  <div class="font-extrabold text-[#111827] tabular-nums">4400 4301 8842 9104</div>
+                </div>
+                <button type="button" onclick="copyTextToClipboard('4400430188429104', 'Номер карты скопирован')" class="px-2.5 py-1 rounded-lg bg-[#D7F1FF] border border-[#111827] text-[10px] font-extrabold text-[#111827] active:scale-95 transition">
+                  Копия
+                </button>
+              </div>
+              <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-50 border border-slate-300 px-3 py-2">
+                <div>
+                  <div class="text-[9px] uppercase font-bold text-slate-500">Телефон (Kaspi / Halyk)</div>
+                  <div class="font-extrabold text-[#111827] tabular-nums">+7 707 555 21 90</div>
+                </div>
+                <button type="button" onclick="copyTextToClipboard('+77075552190', 'Телефон скопирован')" class="px-2.5 py-1 rounded-lg bg-[#D7F1FF] border border-[#111827] text-[10px] font-extrabold text-[#111827] active:scale-95 transition">
+                  Копия
+                </button>
+              </div>
+              <div class="text-[10px] text-slate-500 px-1">
+                Получатель: <strong class="text-slate-700">Айдар К.</strong> • В комментарии укажите код заказа.
+              </div>
+            </div>
+
+            <!-- Upload receipt -->
+            <label class="flex items-center justify-between gap-2 rounded-xl border-[1.5px] border-dashed border-[#111827] bg-[#F4FBF6] px-3 py-2 cursor-pointer">
+              <span id="receipt-filename-label" class="text-[11px] font-bold text-[#111827] truncate">📄 Kaspi_Receipt_6000KZT.pdf</span>
+              <span class="text-[10px] font-extrabold text-emerald-700 shrink-0">Изменить</span>
+              <input type="file" accept="image/*,.pdf" onchange="handleReceiptFileChange(event)" class="hidden" />
+            </label>
+          </div>
+
+          <button type="button" id="send-receipt-btn" onclick="submitCardPaymentReceipt()" class="w-full py-3 rounded-xl bg-[#111827] hover:bg-slate-800 text-white font-extrabold text-[13px] active:scale-[0.99] transition">
+            Я оплатил — отправить чек в бот
+          </button>
+
+          <div id="athlete-wait-payment-note" class="text-[11px] text-center font-semibold text-slate-600">
+            После отправки чека модератор @medlyapp подтвердит оплату (обычно 5–15 минут).
+          </div>
+
+          <div id="admin-approve-payment-wrap" class="hidden">
+            <button type="button" onclick="simulateAdminApprovePayment()" class="w-full py-2.5 rounded-xl bg-[#10B981] border-2 border-[#111827] text-[#111827] font-extrabold text-[12px] shadow-[0_2px_0_#111827] active:translate-y-0.5 transition">
+              🛠 [Админ] Подтвердить оплату и открыть этап
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- COLLECTIBLE NFT PREVIEW MODAL (t.me/nft/ style)           -->
+    <!-- ========================================================= -->
+    <div id="nft-modal" class="hidden absolute inset-0 z-40 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-[360px] rounded-[24px] bg-[#141923] border border-[#2C374B] overflow-hidden shadow-2xl">
+        <!-- Artwork header -->
+        <div id="nft-modal-bg" class="relative p-6 flex flex-col items-center justify-center nft-bg-run">
+          <div class="absolute inset-0 nft-pattern-overlay"></div>
+          <button type="button" onclick="closeNftModal()" aria-label="Закрыть" class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/40 border border-white/20 text-white flex items-center justify-center text-sm font-bold">
+            ✕
+          </button>
+          <span class="absolute top-3 left-3 z-10 px-2.5 py-0.5 rounded-full bg-[#D9F99D] text-[#111827] text-[10px] font-extrabold shadow">
+            Bubble
+          </span>
+          <div id="nft-modal-svg" class="relative z-10 w-36 h-36 medal-float drop-shadow-2xl"></div>
+          <button type="button" onclick="copyNftLink()" class="relative z-10 mt-3 px-3 py-1 rounded-full bg-black/45 border border-white/20 text-sky-300 text-[11px] font-bold flex items-center gap-1.5 active:scale-95 transition">
+            <span id="nft-modal-link-text">t.me/nft/FinishLine-1042</span>
+            <span>⧉</span>
+          </button>
+        </div>
+
+        <!-- Metadata table -->
+        <div class="p-4 space-y-3">
+          <div class="text-center">
+            <h3 id="nft-modal-title" class="text-[18px] font-extrabold text-white">Finish Line</h3>
+            <p id="nft-modal-subtitle" class="text-[11px] text-slate-400 font-semibold">Victory Medal • №1042</p>
+          </div>
+
+          <div class="rounded-xl bg-[#0D1118] border border-[#202837] divide-y divide-[#1A2230] text-[12px]">
+            <div class="flex justify-between px-3 py-2">
+              <span class="text-slate-400">Владелец</span>
+              <span id="nft-meta-owner" class="font-bold text-white">@medlyapp (Пул)</span>
+            </div>
+            <div class="flex justify-between px-3 py-2">
+              <span class="text-slate-400">Модель</span>
+              <span id="nft-meta-model" class="font-bold text-sky-400">Finish Line (3%)</span>
+            </div>
+            <div class="flex justify-between px-3 py-2">
+              <span class="text-slate-400">Фон</span>
+              <span id="nft-meta-bg" class="font-bold text-white">Midnight Violet</span>
+            </div>
+            <div class="flex justify-between px-3 py-2">
+              <span class="text-slate-400">Узор</span>
+              <span id="nft-meta-pattern" class="font-bold text-white">Sprint Sparks</span>
+            </div>
+            <div class="flex justify-between px-3 py-2">
+              <span class="text-slate-400">Флор коллекции</span>
+              <span id="nft-meta-floor" class="font-bold text-emerald-400 tabular-nums">~8.02 TON</span>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button type="button" id="nft-wear-btn" onclick="wearCurrentNftAsStatus()" class="w-full py-2.5 rounded-xl bg-[#FC4C02] hover:bg-[#E54502] text-white font-extrabold text-[12px] active:scale-95 transition">
+              ✨ Надеть как статус
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="withdrawCurrentNft()" class="py-2.5 rounded-xl bubble-withdraw-btn font-extrabold text-[12px] active:scale-95 transition">
+                Вывести
+              </button>
+              <button type="button" onclick="sellOnBubblReferral()" class="py-2.5 rounded-xl bubble-sell-btn border border-[#334059] font-extrabold text-[12px] active:scale-95 transition">
+                Продать ↗
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- INFO / RULES MODAL                                        -->
+    <!-- ========================================================= -->
+    <div id="info-modal" class="hidden absolute inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-[360px] rounded-2xl bg-[#141923] border border-[#2B3548] p-5 space-y-3 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <h3 class="text-[16px] font-extrabold text-white">О серии Medly</h3>
+          <button type="button" onclick="closeInfoModal()" class="w-7 h-7 rounded-full bg-[#1C2331] text-slate-300 flex items-center justify-center text-xs font-bold">✕</button>
+        </div>
+        <div class="space-y-2 text-[12px] text-slate-300 leading-relaxed">
+          <p><strong class="text-white">Гарантированная NFT-медаль:</strong> каждый финишёр, выполнивший норматив этапа и прошедший проверку темпа, получает медаль Victory Medals.</p>
+          <p><strong class="text-white">Фиксированный взнос $<span id="info-usd-price">13</span>:</strong> в окне оплаты можно выбрать удобный способ — <strong class="text-sky-300"><span id="info-gram-price">16.89</span> GRAM</strong> (по курсу 1 GRAM ≈ $<span id="info-gram-rate">0.77</span>), <strong class="text-emerald-300">6 000 ₸</strong> (реквизиты в @medlyapp) или <strong class="text-amber-300"><span id="info-stars-price">850</span> ⭐️ Telegram Stars (<span id="info-stars-pct">+30%</span>)</strong>.</p>
+          <p><strong class="text-white">Античит:</strong> принимаются скриншоты из Strava, Garmin, Zwift и видео-кружки с табло бассейна или станка.</p>
+          <p><strong class="text-white">Торговля и вывод:</strong> полученные медали можно вывести в свой профиль Telegram или продать на маркетплейсе Bubble.</p>
+        </div>
+        <div class="pt-1 flex gap-2">
+          <button type="button" onclick="openExternalLink('https://t.me/medlyclub', 'Открываем канал @medlyclub')" class="flex-1 py-2.5 rounded-xl bg-[#1C2331] border border-[#2C374B] text-sky-400 font-bold text-[12px]">
+            Канал @medlyclub ↗
+          </button>
+          <button type="button" onclick="closeInfoModal()" class="px-5 py-2.5 rounded-xl bg-[#FC4C02] text-white font-bold text-[12px]">
+            Понятно
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-container" class="hidden pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[380px]">
+      <div class="rounded-xl bg-[#1C2331] border border-[#384661] px-3.5 py-2.5 shadow-2xl flex items-center gap-2.5 text-[12px] font-bold text-white">
+        <span id="toast-icon" class="text-sm shrink-0">✅</span>
+        <span id="toast-text" class="leading-snug">Уведомление</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // ЦЕНЫ И КОЭФФИЦИЕНТЫ (меняйте здесь — всё пересчитается автоматически)
+    // =========================================================================
+    const PRICING = {
+      starsMarkup: 1.30,        // +30% наценка для Telegram Stars
+      defaultGramUsdRate: 0.77, // Резервный курс GRAM/USD при недоступности API
+      stage: {
+        usd: 13,                // Фиксированная цена этапа в долларах
+        kzt: 6000,
+        baseStars: 650,
+      },
+      bundle: {
+        usd: 32,                // Фиксированная цена пакета в долларах
+        usdOld: 39,
+        kzt: 15000,
+        baseStars: 1600,
+      }
+    };
+
+    const BUBBL_REFERRAL_URL = 'https://t.me/bubbl/app?startapp=ddea2fcaa6e4bc8';
+    const ADMIN_ID = 128818952; // Telegram ID администратора для показа переключателя
+
+    // Состояние курса GRAM к USD
+// ... existing code ... -->
+    // Глобальное состояние приложения
+    const state = {
+      activeTab: 'stages',
+      viewRole: 'athlete', // 'athlete' | 'admin'
+      isAdminUser: false,  // true только если user.id === ADMIN_ID
+      submitStage: 'run',
+// ... existing code ... -->
+    function applySimulatedGramRate(newRate) {
+      if (!isAdminMode()) return;
+      marketRate.gramUsd = newRate;
+      marketRate.source = 'Тест';
+// ... existing code ... -->
+    function isAdminMode() {
+      return state.isAdminUser && state.viewRole === 'admin';
+    }
+
+    function setViewRole(role) {
+      // Переход в режим «Админ» разрешён только для ADMIN_ID
+      const nextRole = role === 'admin' && state.isAdminUser ? 'admin' : 'athlete';
+      state.viewRole = nextRole;
+      const athBtn = document.getElementById('role-btn-athlete');
+      const admBtn = document.getElementById('role-btn-admin');
+      if (athBtn && admBtn) {
+        if (nextRole === 'admin') {
+          admBtn.className = 'px-2.5 py-1 rounded-full transition bg-amber-400 text-[#111827]';
+          athBtn.className = 'px-2.5 py-1 rounded-full transition text-slate-400 hover:text-white';
+          showToast('Режим Админа включён (доступны симуляции)', '🛠');
+        } else {
+          athBtn.className = 'px-2.5 py-1 rounded-full transition bg-[#FC4C02] text-white';
+          admBtn.className = 'px-2.5 py-1 rounded-full transition text-slate-400 hover:text-white';
+          if (state.isAdminUser) showToast('Режим Атлета', '🏃');
+        }
+      }
+
+      const cheatWrap = document.getElementById('admin-cheat-btn-wrap');
+      if (cheatWrap) cheatWrap.classList.toggle('hidden', !isAdminMode());
+
+      updateReceiptModalRoleControls();
+      renderSubmitTab();
+    }
+// ... existing code ... -->
+    function updateReceiptModalRoleControls() {
+      const adminWrap = document.getElementById('admin-approve-payment-wrap');
+      const athleteNote = document.getElementById('athlete-wait-payment-note');
+      const rateSimBox = document.getElementById('admin-rate-sim-box');
+      const adminActive = isAdminMode();
+
+      if (rateSimBox) {
+        rateSimBox.classList.toggle('hidden', !adminActive);
+      }
+      if (!adminWrap || !athleteNote) return;
+
+      if (adminActive) {
+        adminWrap.classList.remove('hidden');
+        athleteNote.classList.add('hidden');
+      } else {
+        adminWrap.classList.add('hidden');
+        athleteNote.classList.remove('hidden');
+      }
+    }
+// ... existing code ... -->
+      showToast('Чек отправлен в @medlyapp. Ждём подтверждения.', '📨');
+      if (!isAdminMode()) {
+        closePaymentModal();
+      }
+    }
+
+    function simulateAdminApprovePayment() {
+      if (!isAdminMode()) return;
+      const target = state.pendingModalStage || state.submitStage;
+// ... existing code ... -->
+            <div class="text-[11px] text-slate-300">Как только оплата подтвердится, загрузка трека разблокируется.</div>
+            ${isAdminMode() ? `
+              <button type="button" onclick="openPaymentModal('${s.key}', true)" class="w-full py-2 rounded-lg bg-amber-400 text-[#111827] font-extrabold text-[11px]">
+                🛠 [Админ] Открыть и подтвердить чек
+              </button>` : ''}
+          </div>`;
+        formWrap.classList.add('opacity-50', 'pointer-events-none');
+      } else if (p.status === 'pending') {
+        bannerEl.innerHTML = `
+          <div class="rounded-2xl bg-amber-950/40 border border-amber-500/40 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[12px] font-extrabold text-amber-300">⏳ Трек на проверке модератора</span>
+              <span class="text-[10px] font-bold ${p.cheat ? 'text-red-400' : 'text-emerald-400'}">${p.cheat ? '⚠️ Подозр. темп' : '✅ Темп в норме'}</span>
+            </div>
+            <div class="text-[11px] text-slate-200 tabular-nums">
+              ${p.dist} км • ${p.paceStr} • Файл: ${p.proof || 'Скриншот'}
+            </div>
+            ${isAdminMode() ? `
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" onclick="moderateStage('${s.key}', true)" class="py-2 rounded-lg bg-emerald-500 text-[#0B0E14] font-extrabold text-[11px]">
+                  ✅ Одобрить (Админ)
+                </button>
+                <button type="button" onclick="moderateStage('${s.key}', false)" class="py-2 rounded-lg bg-red-500/80 text-white font-extrabold text-[11px]">
+                  ❌ Отклонить (Админ)
+                </button>
+              </div>` : `<div class="text-[10px] text-slate-400">Обычно проверка занимает до 30 минут.</div>`}
+          </div>`;
+// ... existing code ... -->
+      const cheatWrap = document.getElementById('admin-cheat-btn-wrap');
+      if (cheatWrap) cheatWrap.classList.toggle('hidden', !isAdminMode());
+      recalcTelemetry();
+    }
+// ... existing code ... -->
+    function applyTrackerPreset(source) {
+      if (source === 'cheat' && !isAdminMode()) return;
+      const s = STAGES[state.submitStage];
+// ... existing code ... -->
+    function moderateStage(stageKey, approve) {
+      if (!isAdminMode()) return;
+      const p = state.progress[stageKey];
+// ... existing code ... -->
+        const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+        if (user && user.first_name) {
+          const fullName = [user.first_name, user.last_name].filter(Boolean).join(' ');
+          state.userProfile.name = fullName;
+          state.userProfile.handle = user.username ? `@${user.username}` : `id:${user.id}`;
+          state.userProfile.initials = (user.first_name[0] + (user.last_name ? user.last_name[0] : '')).toUpperCase();
+        }
+
+        // Показываем переключатель «Атлет / Админ» только владельцу ADMIN_ID
+        const roleSwitcher = document.getElementById('role-switcher');
+        if (user && Number(user.id) === ADMIN_ID) {
+          state.isAdminUser = true;
+          if (roleSwitcher) roleSwitcher.classList.remove('hidden');
+        } else {
+          state.isAdminUser = false;
+          state.viewRole = 'athlete';
+          if (roleSwitcher) roleSwitcher.classList.add('hidden');
+        }
+      } catch (err) {
+        console.warn('Telegram WebApp SDK init skipped:', err);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initTelegramWebApp();
+      updatePriceDisplays();
+      refreshGramRate(false);
+      renderStages();
+      renderSubmitTab();
+      setLeaderboardStage('run');
+      renderProfile();
+    });
+  </script>
+</body>
+</html>
