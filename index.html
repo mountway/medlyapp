@@ -78,20 +78,52 @@
       animation: floatSlow 3.6s ease-in-out infinite;
     }
 
-    /* Стиль кнопок выбора оплаты (по референсу) */
-    .pay-card-btn {
-      border: 2px solid #111827;
-      border-radius: 18px;
-      padding: 14px 16px;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
-      box-shadow: 0 3px 0 #111827;
+    /* Широкие баннер-карточки этапов на главной */
+    .stage-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
-    .pay-card-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #111827;
+    .stage-banner:active {
+      transform: scale(0.985);
+    }
+    .stage-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(115deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 22%, transparent 22.5%, transparent 38%, rgba(255, 255, 255, 0.07) 38.5%, rgba(255, 255, 255, 0.02) 55%, transparent 55.5%);
+      pointer-events: none;
+    }
+    .stage-banner-run {
+      background: linear-gradient(110deg, #9A3412 0%, #EA580C 48%, #F97316 100%);
+    }
+    .stage-banner-swim {
+      background: linear-gradient(110deg, #075985 0%, #0284C7 50%, #0EA5E9 100%);
+    }
+    .stage-banner-bike {
+      background: linear-gradient(110deg, #166534 0%, #16A34A 50%, #22C55E 100%);
+    }
+    .stage-banner-bundle {
+      background: linear-gradient(110deg, #4C1D95 0%, #7C3AED 48%, #EA580C 100%);
     }
 
-    /* Повторяющиеся SVG-паттерны для карточек коллекционных NFT */
+    /* Единый тёмный стиль кнопок выбора оплаты */
+    .pay-card-btn {
+      border: 1px solid #2C374B;
+      border-radius: 18px;
+      padding: 14px 16px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    }
+    .pay-card-btn:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    /* Фоны для карточек коллекционных NFT */
     .nft-bg-run {
       background-color: #3B0764;
       background-image:
@@ -105,7 +137,7 @@
     .nft-bg-bike {
       background-color: #7F1D1D;
       background-image:
-        radial-gradient(circle at 50% 42%, rgba(248, 113, 113, 0.58) 0%, rgba(153, 27, 27, 0.9) 68%, #320909 100%);
+        radial-gradient(circle at 50% 42%, rgba(248, 113, 113, 0.58) 0%, rgba(153, 27, 17, 0.9) 68%, #320909 100%);
     }
 
     .nft-pattern-overlay {
@@ -113,7 +145,6 @@
       background-size: 48px 48px;
     }
 
-    /* Кнопка вывода в стиле Bubble */
     .bubble-withdraw-btn {
       background: linear-gradient(180deg, #93B5FF 0%, #6B94F5 100%);
       color: #0F172A;
@@ -124,7 +155,6 @@
       color: #E2E8F0;
     }
 
-    /* Упрощённый фокус на мобильном экране */
     input:focus {
       outline: none;
     }
@@ -132,9 +162,7 @@
 </head>
 <body class="min-h-screen flex justify-center bg-[#05070B]">
 
-  <!-- ========================================================= -->
-  <!-- MAIN APP SHELL (Responsive full-width mobile / 440px web) -->
-  <!-- ========================================================= -->
+  <!-- MAIN APP SHELL -->
   <div id="app-shell" class="relative w-full max-w-[440px] min-h-screen bg-[#0B0E14] text-slate-100 flex flex-col border-x border-[#1C2331] shadow-2xl overflow-hidden">
 
     <!-- MOCK TELEGRAM HEADER (скрывается внутри настоящего Telegram WebApp) -->
@@ -151,11 +179,10 @@
       </button>
     </div>
 
-    <!-- APP TOP BAR (Strava × Garmin style) -->
+    <!-- APP TOP BAR -->
     <header class="shrink-0 sticky top-0 z-20 bg-[#0B0E14]/95 backdrop-blur-md border-b border-[#1E2532] px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FC4C02] to-[#E11D48] flex items-center justify-center shadow-lg shadow-[#FC4C02]/25 shrink-0">
-          <!-- Medly Brand Glyph -->
           <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="14" r="6"></circle>
             <path d="M9 8L7 3h10l-2 5"></path>
@@ -193,11 +220,10 @@
       <!-- ==================== TAB 1: ЭТАПЫ ==================== -->
       <section id="tab-stages" class="space-y-4 tab-fade">
 
-        <!-- Garmin-style "Мой день / Прогресс сезона" -->
+        <!-- Прогресс сезона -->
         <div class="rounded-2xl bg-[#141923] border border-[#242D3F] p-4">
           <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-3.5 min-w-0">
-              <!-- Ring progress SVG -->
               <div class="relative w-16 h-16 shrink-0">
                 <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
                   <circle cx="32" cy="32" r="26" fill="none" stroke="#222B3B" stroke-width="6"></circle>
@@ -227,46 +253,46 @@
           </div>
         </div>
 
-        <!-- Bundle Offer Card (Пакет 3 в 1 со скидкой) -->
-        <div id="bundle-offer-card" class="rounded-2xl bg-gradient-to-br from-[#1B2230] via-[#141923] to-[#261614] border border-[#FC4C02]/40 p-4 relative overflow-hidden">
-          <div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-[#FC4C02]/15 blur-2xl pointer-events-none"></div>
-          <div class="relative flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FC4C02]/20 border border-[#FC4C02]/40 text-[#FF8A5B] text-[10px] font-extrabold uppercase tracking-wide">
+        <!-- Пакет 3 в 1 -->
+        <!-- Пакет 3 в 1 (широкий баннер) -->
+        <div id="bundle-offer-card" onclick="openPaymentModal('bundle', false)" role="button" tabindex="0" class="stage-banner stage-banner-bundle p-4 cursor-pointer">
+          <div class="relative z-10 flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/95 text-[#111827] text-[10px] font-extrabold uppercase tracking-wide shadow">
                 🔥 Выгодный абонемент
               </div>
-              <h2 class="text-[15px] font-extrabold text-white mt-1.5 leading-snug">
-                Триатлон 3 в 1: все этапы
+              <h2 class="text-[20px] font-black text-white mt-1.5 leading-tight tracking-tight drop-shadow">
+                ТРИАТЛОН 3 В 1
               </h2>
-              <p class="text-[11px] text-slate-300 mt-0.5">
+              <p class="text-[11px] text-white/90 font-semibold mt-0.5">
                 Бег 10+ • Плавание 2+ • Вело 30+ км
               </p>
-              <div class="mt-1.5 flex items-center gap-2 text-[11px]">
-                <span class="text-slate-500 line-through tabular-nums font-semibold">$39</span>
-                <span class="text-emerald-400 font-bold">Экономия $7</span>
+              <div class="mt-2 flex items-center gap-2 text-[11px]">
+                <span class="text-white/65 line-through tabular-nums font-semibold">$39</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-400/25 border border-emerald-300/40 text-emerald-100 font-extrabold">Экономия $7</span>
               </div>
             </div>
-            <div id="bundle-cta-container" class="shrink-0">
-              <!-- Заполняется через JS (одна цена только в долларах $32) -->
+            <div class="flex flex-col items-end gap-2 shrink-0">
+              <div id="bundle-medals-fan" class="flex items-center -space-x-4 pr-0.5"></div>
+              <div id="bundle-cta-container" class="shrink-0"></div>
             </div>
           </div>
         </div>
 
-        <!-- Section Header -->
+        <!-- Отдельные карточки дисциплин -->
         <div class="flex items-center justify-between pt-1">
-          <h2 class="text-[13px] font-extrabold uppercase tracking-wider text-slate-300">Дисциплины сезона</h2>
-          <span class="text-[11px] font-semibold text-slate-400">Оплата в $ • выбор валюты внутри</span>
+          <h3 class="text-[13px] font-extrabold uppercase tracking-wider text-slate-300">Дисциплины сезона</h3>
+          <span class="text-[10px] font-semibold text-slate-400">Нажми на этап → детали и оплата</span>
         </div>
-
-        <!-- Stage Cards List (populated by JS) -->
         <div id="stages-list" class="space-y-3"></div>
 
-        <!-- Footer disclaimer -->
-        <div class="rounded-xl bg-[#11151E] border border-[#1E2532] p-3 text-[11px] text-slate-400 leading-relaxed flex items-start gap-2.5">
+        <!-- Примечание об античите -->
+        <div class="rounded-2xl bg-[#141923] border border-[#242D3F] p-3.5 flex items-start gap-2.5 text-[11px] text-slate-400 leading-relaxed">
           <span class="text-sm shrink-0">🛡️</span>
-          <div>
-            Античит проверяет средний темп по данным трекеров (<strong class="text-slate-200">Strava / Garmin / Zwift</strong>). NFT-медаль выдаётся сразу после зачёта дистанции.
-          </div>
+          <p>
+            Античит проверяет средний темп по данным трекеров (<strong class="text-slate-200">Strava / Garmin / Zwift</strong>).
+            NFT-медаль выдаётся сразу после зачёта дистанции.
+          </p>
         </div>
       </section>
 
@@ -277,16 +303,10 @@
           <p class="text-[12px] text-slate-400 mt-0.5">Выберите этап, загрузите дистанцию, время и подтверждение.</p>
         </div>
 
-        <!-- Stage Selector Pills -->
         <div id="submit-stage-pills" class="grid grid-cols-3 gap-2"></div>
-
-        <!-- Dynamic Status Banner (Unpaid / Payment Pending / Pending Review / Approved / Rejected) -->
         <div id="submit-status-banner"></div>
 
-        <!-- Upload Form Container (dims when unpaid / payment pending) -->
         <div id="submit-form-wrapper" class="rounded-2xl bg-[#141923] border border-[#242D3F] p-4 space-y-4 transition-opacity">
-
-          <!-- Quick Tracker Import Presets -->
           <div>
             <div class="flex items-center justify-between mb-2">
               <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Быстрый импорт трека</span>
@@ -303,7 +323,6 @@
                 <span class="text-[#22C55E]">◆</span> Zwift
               </button>
             </div>
-            <!-- Admin cheat simulation button -->
             <div id="admin-cheat-btn-wrap" class="hidden mt-2">
               <button type="button" onclick="applyTrackerPreset('cheat')" class="w-full py-1.5 rounded-lg bg-red-950/60 border border-red-500/40 text-[10px] font-bold text-red-300 active:scale-95 transition">
                 🛠 [Админ] Подставить аномальную скорость (тест античита)
@@ -311,7 +330,6 @@
             </div>
           </div>
 
-          <!-- Inputs: Distance & Time -->
           <div class="grid grid-cols-2 gap-3">
             <label class="block">
               <span class="text-[11px] font-semibold text-slate-400">Дистанция (км)</span>
@@ -323,7 +341,6 @@
             </label>
           </div>
 
-          <!-- Telemetry & Anti-Cheat Gauge -->
           <div class="rounded-xl bg-[#0D1118] border border-[#202837] p-3 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <div>
@@ -334,7 +351,6 @@
                 Введите данные
               </span>
             </div>
-            <!-- Zone bar -->
             <div>
               <div class="relative h-2 rounded-full bg-[#1E2532] overflow-hidden flex">
                 <div class="w-[70%] bg-gradient-to-r from-sky-500 via-emerald-500 to-amber-400 opacity-80"></div>
@@ -350,7 +366,6 @@
             </div>
           </div>
 
-          <!-- Proof Attachment -->
           <div class="space-y-2">
             <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Подтверждение</div>
             <div class="grid grid-cols-2 gap-2">
@@ -368,7 +383,6 @@
             </label>
           </div>
 
-          <!-- Main Submit CTA -->
           <button type="button" id="submit-track-btn" onclick="submitTrackResult()" class="w-full py-3.5 rounded-xl bg-[#FC4C02] hover:bg-[#E54502] text-white font-extrabold text-[14px] shadow-lg shadow-[#FC4C02]/25 active:scale-[0.99] transition">
             📤 Отправить на проверку
           </button>
@@ -387,7 +401,6 @@
           </span>
         </div>
 
-        <!-- Discipline Tabs -->
         <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#141923] border border-[#242D3F]">
           <button type="button" id="lb-tab-run" onclick="setLeaderboardStage('run')" class="py-2 rounded-lg text-[12px] font-bold transition bg-[#FC4C02] text-white">
             🏃 Бег
@@ -400,7 +413,6 @@
           </button>
         </div>
 
-        <!-- Sort Toggle -->
         <div class="flex items-center justify-between gap-2">
           <span id="lb-stage-subtitle" class="text-[11px] font-bold text-slate-400">Сегмент: Бег от 10 км</span>
           <div class="inline-flex p-0.5 rounded-full bg-[#141923] border border-[#242D3F] text-[10px] font-bold">
@@ -413,10 +425,8 @@
           </div>
         </div>
 
-        <!-- Top 3 Podium -->
         <div id="lb-podium" class="grid grid-cols-3 gap-2 items-end pt-2"></div>
 
-        <!-- Segment Table -->
         <div class="rounded-2xl bg-[#141923] border border-[#242D3F] overflow-hidden">
           <div class="grid grid-cols-12 px-3 py-2 bg-[#1A202D] border-b border-[#242D3F] text-[10px] font-bold uppercase tracking-wider text-slate-400">
             <div class="col-span-1">#</div>
@@ -430,7 +440,6 @@
 
       <!-- ==================== TAB 4: ПРОФИЛЬ ==================== -->
       <section id="tab-profile" class="hidden space-y-4 tab-fade">
-        <!-- Athlete Card -->
         <div class="rounded-2xl bg-[#141923] border border-[#242D3F] p-4">
           <div class="flex items-center gap-3.5">
             <div class="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-[#FC4C02] to-[#00A3E0] flex items-center justify-center text-white text-xl font-extrabold shrink-0">
@@ -455,17 +464,26 @@
               <div class="text-[10px] text-slate-400 font-semibold">км в зачёте</div>
             </div>
             <div>
-              <div id="profile-stat-stages" class="text-[16px] font-extrabold text-[#FC4C02] tabular-nums">0 / 3</div>
-              <div class="text-[10px] text-slate-400 font-semibold">этапа</div>
+              <div id="profile-stat-stages" class="text-[16px] font-extrabold text-emerald-400 tabular-nums">0 / 3</div>
+              <div class="text-[10px] text-slate-400 font-semibold">этапов</div>
             </div>
             <div>
               <div id="profile-stat-nfts" class="text-[16px] font-extrabold text-sky-400 tabular-nums">0</div>
-              <div class="text-[10px] text-slate-400 font-semibold">NFT-медали</div>
+              <div class="text-[10px] text-slate-400 font-semibold">NFT-медалей</div>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-[#202837] space-y-1.5">
+            <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Что принимается к зачёту</div>
+            <ul id="detail-rules-list" class="text-[12px] text-slate-200 space-y-1.5 leading-snug"></ul>
+          </div>
+          <div class="mt-2 rounded-xl bg-amber-500/10 border border-amber-400/30 p-3 flex items-start gap-2.5 text-[11px] text-amber-100">
+            <span class="text-sm shrink-0">🎲</span>
+            <div>
+              <strong class="text-amber-300">Уникальный дизайн:</strong> фон и узор NFT-медали <strong>случайные (рандомные)</strong> — каждая награда выпадает со своей уникальной комбинацией при выдаче.
             </div>
           </div>
         </div>
 
-        <!-- Iron Finisher Progress Track -->
         <div class="rounded-2xl bg-[#141923] border border-[#242D3F] p-4 space-y-3">
           <div class="flex items-center justify-between">
             <span class="text-[12px] font-extrabold text-white">Путь к статусу «Iron Finisher»</span>
@@ -484,7 +502,6 @@
           </p>
         </div>
 
-        <!-- Bubble-style NFT Trophy Shelf -->
         <div class="space-y-2.5">
           <div class="flex items-center justify-between">
             <h3 class="text-[13px] font-extrabold uppercase tracking-wider text-slate-300">Витрина Victory Medals</h3>
@@ -535,180 +552,174 @@
       </button>
     </nav>
 
-    <!-- ========================================================= -->
-    <!-- PAYMENT MODAL (GRAM / ТЕНГЕ / TELEGRAM STARS +30%)        -->
-    <!-- ========================================================= -->
-    <div id="payment-modal" class="hidden absolute inset-0 z-40 bg-black/75 backdrop-blur-sm flex flex-col justify-end">
-      <div class="sheet-enter bg-[#FAF6EC] text-[#111827] border-t-2 border-x-2 border-[#111827] rounded-t-[24px] p-5 shadow-2xl max-h-[90vh] overflow-y-auto no-scrollbar">
+    <!-- PAYMENT MODAL (ЕДИНЫЙ ТЁМНЫЙ СТИЛЬ MEDLY) -->
+    <div id="payment-modal" class="hidden absolute inset-0 z-40 bg-black/80 backdrop-blur-sm flex flex-col justify-end">
+      <div class="sheet-enter bg-[#0F141E] text-slate-100 border-t border-x border-[#2C374B] rounded-t-[26px] p-5 shadow-2xl max-h-[90vh] overflow-y-auto no-scrollbar">
 
-        <!-- STEP 1: CURRENCY SELECTION -->
+        <!-- STEP 1: METHODS -->
         <div id="payment-step-methods" class="space-y-3.5">
           <div class="flex items-start justify-between gap-3">
             <div>
-              <h3 class="text-[21px] font-extrabold tracking-tight text-[#111827] leading-tight">
+              <h3 class="text-[20px] font-extrabold tracking-tight text-white leading-tight">
                 Выберите способ оплаты
               </h3>
-              <p id="modal-subtitle-text" class="text-[13px] font-semibold text-[#6B7280] mt-0.5 tabular-nums">
+              <p id="modal-subtitle-text" class="text-[12px] font-semibold text-slate-400 mt-0.5 tabular-nums">
                 Бег от 10 км • Фиксированная цена $13
               </p>
             </div>
-            <button type="button" onclick="closePaymentModal()" aria-label="Закрыть" class="w-9 h-9 rounded-full border-2 border-[#111827] bg-white hover:bg-slate-100 flex items-center justify-center text-[#111827] text-base font-extrabold shrink-0 active:scale-95 transition">
+            <button type="button" onclick="closePaymentModal()" aria-label="Закрыть" class="w-9 h-9 rounded-full border border-[#2C374B] bg-[#1C2331] hover:bg-[#252E40] flex items-center justify-center text-slate-200 text-base font-extrabold shrink-0 active:scale-95 transition">
               ✕
             </button>
           </div>
 
           <div class="space-y-2.5 pt-1">
-            <!-- 1. GRAM (привязан к фиксированной цене в USD по актуальному курсу) -->
-            <button type="button" onclick="payWithInstantMethod('GRAM')" class="pay-card-btn w-full bg-[#D7F1FF] hover:brightness-[0.98] flex items-center justify-between text-left">
+            <!-- GRAM -->
+            <button type="button" onclick="payWithInstantMethod('GRAM')" class="pay-card-btn w-full bg-gradient-to-r from-[#0C2538] to-[#112F47] hover:border-sky-400/60 flex items-center justify-between text-left">
               <div>
-                <div class="text-[15px] font-extrabold text-[#111827] tracking-tight">GRAM</div>
+                <div class="text-[14px] font-extrabold text-sky-300 tracking-tight">GRAM</div>
                 <div class="mt-1 flex items-center gap-1.5">
-                  <span id="pay-amount-gram" class="text-[22px] font-extrabold text-[#111827] leading-none tabular-nums">16.89</span>
-                  <svg class="w-5 h-5 text-[#0284C7]" viewBox="0 0 24 24" fill="currentColor">
+                  <span id="pay-amount-gram" class="text-[22px] font-extrabold text-white leading-none tabular-nums">16.89</span>
+                  <svg class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 2L2 9.5L12 22L22 9.5L12 2ZM12 5.2L18.1 9.8H5.9L12 5.2ZM6.3 11.5H11.1V18.3L6.3 11.5ZM12.9 18.3V11.5H17.7L12.9 18.3Z"></path>
                   </svg>
                 </div>
-                <div id="pay-gram-usd-hint" class="text-[10px] font-bold text-[#0369A1] mt-1 tabular-nums">
+                <div id="pay-gram-usd-hint" class="text-[10px] font-semibold text-sky-200/80 mt-1 tabular-nums">
                   ≈ $13.00 по курсу 1 GRAM = $0.77
                 </div>
               </div>
-              <span id="pay-badge-gram" class="px-3 py-1 rounded-full bg-white border-[1.5px] border-[#111827] text-[12px] font-extrabold text-[#111827] shrink-0">
+              <span id="pay-badge-gram" class="px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-[11px] font-extrabold text-sky-200 shrink-0">
                 без комиссии
               </span>
             </button>
 
-            <!-- 2. Тенге — Перевод на карту (6 000 ₸ / 15 000 ₸) -->
-            <button type="button" onclick="openBotCardRequisitesStep()" class="pay-card-btn w-full bg-[#D9FBE5] hover:brightness-[0.98] flex items-center justify-between text-left">
+            <!-- KZT -->
+            <button type="button" onclick="openBotCardRequisitesStep()" class="pay-card-btn w-full bg-gradient-to-r from-[#0D2B22] to-[#12382B] hover:border-emerald-400/60 flex items-center justify-between text-left">
               <div>
-                <div class="text-[15px] font-extrabold text-[#111827] tracking-tight">Перевод на карту (тенге)</div>
+                <div class="text-[14px] font-extrabold text-emerald-300 tracking-tight">Перевод на карту (тенге)</div>
                 <div class="mt-1 flex items-center gap-1.5">
-                  <span id="pay-amount-kzt" class="text-[22px] font-extrabold text-[#111827] leading-none tabular-nums">6 000 ₸</span>
+                  <span id="pay-amount-kzt" class="text-[22px] font-extrabold text-white leading-none tabular-nums">6 000 ₸</span>
                 </div>
               </div>
-              <span class="px-3 py-1 rounded-full bg-white border-[1.5px] border-[#111827] text-[12px] font-extrabold text-[#111827] shrink-0">
+              <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-extrabold text-emerald-200 shrink-0">
                 реквизиты в боте
               </span>
             </button>
 
-            <!-- 3. Telegram Stars (+30% к базовой цене) -->
-            <button type="button" onclick="payWithInstantMethod('STARS')" class="pay-card-btn w-full bg-[#FDE49E] hover:brightness-[0.98] flex items-center justify-between text-left">
+            <!-- STARS -->
+            <button type="button" onclick="payWithInstantMethod('STARS')" class="pay-card-btn w-full bg-gradient-to-r from-[#2D220B] to-[#3B2C0E] hover:border-amber-400/60 flex items-center justify-between text-left">
               <div>
-                <div class="text-[15px] font-extrabold text-[#111827] tracking-tight">Telegram Stars</div>
+                <div class="text-[14px] font-extrabold text-amber-300 tracking-tight">Telegram Stars</div>
                 <div class="mt-1 flex items-center gap-1.5">
-                  <span id="pay-amount-stars" class="text-[22px] font-extrabold text-[#111827] leading-none tabular-nums">850</span>
-                  <svg class="w-5 h-5 text-[#F59E0B]" viewBox="0 0 24 24" fill="currentColor">
+                  <span id="pay-amount-stars" class="text-[22px] font-extrabold text-white leading-none tabular-nums">850</span>
+                  <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 2.5L14.9 8.4L21.4 9.3L16.7 13.9L17.8 20.4L12 17.3L6.2 20.4L7.3 13.9L2.6 9.3L9.1 8.4L12 2.5Z"></path>
                   </svg>
                 </div>
               </div>
-              <span id="pay-badge-stars" class="px-3 py-1 rounded-full bg-white border-[1.5px] border-[#111827] text-[11px] font-extrabold text-[#92400E] shrink-0">
+              <span id="pay-badge-stars" class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-[11px] font-extrabold text-amber-200 shrink-0">
                 +30% комиссия
               </span>
             </button>
           </div>
 
-          <!-- Полоска актуального курса GRAM/USD -->
-          <div class="rounded-xl bg-white border-[1.5px] border-[#111827] px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
+          <div class="rounded-xl bg-[#141923] border border-[#242D3F] px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
             <div class="flex items-center gap-1.5 min-w-0">
               <span id="gram-rate-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
-              <span id="gram-rate-status-text" class="font-bold text-[#111827] truncate tabular-nums">
+              <span id="gram-rate-status-text" class="font-semibold text-slate-200 truncate tabular-nums">
                 1 GRAM ≈ $0.77 (резерв) • в $ фикс.
               </span>
             </div>
-            <button type="button" id="gram-rate-refresh-btn" onclick="refreshGramRate(true)" class="shrink-0 px-2 py-0.5 rounded-lg bg-[#D7F1FF] border border-[#111827] text-[10px] font-extrabold text-[#111827] active:scale-95 transition">
+            <button type="button" id="gram-rate-refresh-btn" onclick="refreshGramRate(true)" class="shrink-0 px-2.5 py-1 rounded-lg bg-[#1C2331] hover:bg-[#252E40] border border-[#2C374B] text-[10px] font-extrabold text-sky-300 active:scale-95 transition">
               ↻ Курс
             </button>
           </div>
 
-          <!-- Симулятор курса для тестирования в режиме Админ -->
-          <div id="admin-rate-sim-box" class="hidden rounded-xl bg-[#FEF3C7] border-[1.5px] border-[#111827] p-2.5 space-y-1.5">
-            <div class="text-[10px] font-extrabold text-[#92400E] uppercase tracking-wide">
+          <div id="admin-rate-sim-box" class="hidden rounded-xl bg-amber-950/40 border border-amber-500/40 p-2.5 space-y-1.5">
+            <div class="text-[10px] font-extrabold text-amber-300 uppercase tracking-wide">
               🛠 Тест курса GRAM/USD (цена в $ неизменна)
             </div>
             <div class="grid grid-cols-4 gap-1.5">
-              <button type="button" onclick="applySimulatedGramRate(0.60)" class="py-1 rounded-lg bg-white border border-[#111827] text-[10px] font-extrabold text-[#111827] active:scale-95 transition">$0.60</button>
-              <button type="button" onclick="applySimulatedGramRate(0.77)" class="py-1 rounded-lg bg-white border border-[#111827] text-[10px] font-extrabold text-[#111827] active:scale-95 transition">$0.77</button>
-              <button type="button" onclick="applySimulatedGramRate(1.00)" class="py-1 rounded-lg bg-white border border-[#111827] text-[10px] font-extrabold text-[#111827] active:scale-95 transition">$1.00</button>
-              <button type="button" onclick="applySimulatedGramRate(1.50)" class="py-1 rounded-lg bg-white border border-[#111827] text-[10px] font-extrabold text-[#111827] active:scale-95 transition">$1.50</button>
+              <button type="button" onclick="applySimulatedGramRate(0.60)" class="py-1 rounded-lg bg-[#1C2331] border border-amber-500/40 text-[10px] font-extrabold text-amber-200 active:scale-95 transition">$0.60</button>
+              <button type="button" onclick="applySimulatedGramRate(0.77)" class="py-1 rounded-lg bg-[#1C2331] border border-amber-500/40 text-[10px] font-extrabold text-amber-200 active:scale-95 transition">$0.77</button>
+              <button type="button" onclick="applySimulatedGramRate(1.00)" class="py-1 rounded-lg bg-[#1C2331] border border-amber-500/40 text-[10px] font-extrabold text-amber-200 active:scale-95 transition">$1.00</button>
+              <button type="button" onclick="applySimulatedGramRate(1.50)" class="py-1 rounded-lg bg-[#1C2331] border border-amber-500/40 text-[10px] font-extrabold text-amber-200 active:scale-95 transition">$1.50</button>
             </div>
           </div>
 
-          <p class="text-[11px] text-center text-[#6B7280] font-medium pt-0.5">
+          <p class="text-[11px] text-center text-slate-400 font-medium pt-0.5">
             * Комиссия Apple/Google/Telegram учитывается при оплате в Stars
           </p>
         </div>
 
-        <!-- STEP 2: BOT MESSAGE WITH KASPI CARD REQUISITES -->
+        <!-- STEP 2: KASPI REQUISITES -->
         <div id="payment-step-requisites" class="hidden space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <button type="button" onclick="backToPaymentMethods()" class="px-2.5 py-1 rounded-full bg-white border-[1.5px] border-[#111827] text-[11px] font-extrabold text-[#111827] active:scale-95 transition">
+            <button type="button" onclick="backToPaymentMethods()" class="px-2.5 py-1 rounded-full bg-[#1C2331] border border-[#2C374B] text-[11px] font-extrabold text-slate-200 active:scale-95 transition">
               ← Назад
             </button>
-            <div class="text-[12px] font-extrabold text-[#111827]">Сообщение от @medlyapp</div>
-            <button type="button" onclick="closePaymentModal()" aria-label="Закрыть" class="w-8 h-8 rounded-full border-2 border-[#111827] bg-white flex items-center justify-center text-[#111827] text-sm font-extrabold">
+            <div class="text-[12px] font-extrabold text-white">Сообщение от @medlyapp</div>
+            <button type="button" onclick="closePaymentModal()" aria-label="Закрыть" class="w-8 h-8 rounded-full border border-[#2C374B] bg-[#1C2331] flex items-center justify-center text-slate-200 text-sm font-extrabold">
               ✕
             </button>
           </div>
 
-          <!-- Имитация сообщения в чате от бота -->
-          <div class="rounded-2xl bg-white border-2 border-[#111827] p-3.5 space-y-2.5 shadow-[0_3px_0_#111827]">
-            <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+          <div class="rounded-2xl bg-[#141923] border border-[#2C374B] p-3.5 space-y-2.5 shadow-lg">
+            <div class="flex items-center justify-between border-b border-[#242D3F] pb-2">
               <div class="flex items-center gap-2">
                 <div class="w-7 h-7 rounded-full bg-[#FC4C02] text-white flex items-center justify-center text-xs font-extrabold">M</div>
                 <div>
-                  <div class="text-[12px] font-extrabold text-[#111827]">@medlyapp</div>
-                  <div id="bot-stage-name" class="text-[10px] font-semibold text-slate-500">Бег от 10 км (Finish Line)</div>
+                  <div class="text-[12px] font-extrabold text-white">@medlyapp</div>
+                  <div id="bot-stage-name" class="text-[10px] font-semibold text-slate-400">Бег от 10 км (Finish Line)</div>
                 </div>
               </div>
-              <span id="bot-order-code" class="px-2 py-0.5 rounded-full bg-[#D9FBE5] border border-[#111827] text-[10px] font-extrabold text-[#111827] tabular-nums">#MD-4830</span>
+              <span id="bot-order-code" class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[10px] font-extrabold text-emerald-300 tabular-nums">#MD-4830</span>
             </div>
 
-            <div class="text-[12px] text-[#111827] leading-snug">
-              Переведите точную сумму <strong id="bot-transfer-amount" class="text-[14px] tabular-nums">6 000 ₸</strong> на Kaspi Gold и отправьте чек для активации слота:
+            <div class="text-[12px] text-slate-200 leading-snug">
+              Переведите точную сумму <strong id="bot-transfer-amount" class="text-[14px] text-white tabular-nums">6 000 ₸</strong> на Kaspi Gold и отправьте чек для активации слота:
             </div>
 
             <div class="space-y-1.5 text-[11px]">
-              <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-50 border border-slate-300 px-3 py-2">
+              <div class="flex items-center justify-between gap-2 rounded-xl bg-[#0D1118] border border-[#242D3F] px-3 py-2">
                 <div>
-                  <div class="text-[9px] uppercase font-bold text-slate-500">Номер карты Kaspi Gold</div>
-                  <div class="font-extrabold text-[#111827] tabular-nums">4400 4301 8842 9104</div>
+                  <div class="text-[9px] uppercase font-bold text-slate-400">Номер карты Kaspi Gold</div>
+                  <div class="font-extrabold text-white tabular-nums">4400 4301 8842 9104</div>
                 </div>
-                <button type="button" onclick="copyTextToClipboard('4400430188429104', 'Номер карты скопирован')" class="px-2.5 py-1 rounded-lg bg-[#D7F1FF] border border-[#111827] text-[10px] font-extrabold text-[#111827] active:scale-95 transition">
+                <button type="button" onclick="copyTextToClipboard('4400430188429104', 'Номер карты скопирован')" class="px-2.5 py-1 rounded-lg bg-[#1C2331] border border-[#2C374B] text-[10px] font-extrabold text-sky-300 active:scale-95 transition">
                   Копия
                 </button>
               </div>
-              <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-50 border border-slate-300 px-3 py-2">
+              <div class="flex items-center justify-between gap-2 rounded-xl bg-[#0D1118] border border-[#242D3F] px-3 py-2">
                 <div>
-                  <div class="text-[9px] uppercase font-bold text-slate-500">Телефон (Kaspi / Halyk)</div>
-                  <div class="font-extrabold text-[#111827] tabular-nums">+7 707 555 21 90</div>
+                  <div class="text-[9px] uppercase font-bold text-slate-400">Телефон (Kaspi / Halyk)</div>
+                  <div class="font-extrabold text-white tabular-nums">+7 707 555 21 90</div>
                 </div>
-                <button type="button" onclick="copyTextToClipboard('+77075552190', 'Телефон скопирован')" class="px-2.5 py-1 rounded-lg bg-[#D7F1FF] border border-[#111827] text-[10px] font-extrabold text-[#111827] active:scale-95 transition">
+                <button type="button" onclick="copyTextToClipboard('+77075552190', 'Телефон скопирован')" class="px-2.5 py-1 rounded-lg bg-[#1C2331] border border-[#2C374B] text-[10px] font-extrabold text-sky-300 active:scale-95 transition">
                   Копия
                 </button>
               </div>
-              <div class="text-[10px] text-slate-500 px-1">
-                Получатель: <strong class="text-slate-700">Айдар К.</strong> • В комментарии укажите код заказа.
+              <div class="text-[10px] text-slate-400 px-1">
+                Получатель: <strong class="text-slate-200">Айдар К.</strong> • В комментарии укажите код заказа.
               </div>
             </div>
 
-            <!-- Upload receipt -->
-            <label class="flex items-center justify-between gap-2 rounded-xl border-[1.5px] border-dashed border-[#111827] bg-[#F4FBF6] px-3 py-2 cursor-pointer">
-              <span id="receipt-filename-label" class="text-[11px] font-bold text-[#111827] truncate">📄 Kaspi_Receipt_6000KZT.pdf</span>
-              <span class="text-[10px] font-extrabold text-emerald-700 shrink-0">Изменить</span>
+            <label class="flex items-center justify-between gap-2 rounded-xl border border-dashed border-[#384661] bg-[#0D1118] px-3 py-2 cursor-pointer">
+              <span id="receipt-filename-label" class="text-[11px] font-bold text-slate-200 truncate">📄 Kaspi_Receipt_6000KZT.pdf</span>
+              <span class="text-[10px] font-extrabold text-emerald-400 shrink-0">Изменить</span>
               <input type="file" accept="image/*,.pdf" onchange="handleReceiptFileChange(event)" class="hidden" />
             </label>
           </div>
 
-          <button type="button" id="send-receipt-btn" onclick="submitCardPaymentReceipt()" class="w-full py-3 rounded-xl bg-[#111827] hover:bg-slate-800 text-white font-extrabold text-[13px] active:scale-[0.99] transition">
+          <button type="button" id="send-receipt-btn" onclick="submitCardPaymentReceipt()" class="w-full py-3 rounded-xl bg-[#FC4C02] hover:bg-[#E54502] text-white font-extrabold text-[13px] shadow-lg shadow-[#FC4C02]/25 active:scale-[0.99] transition">
             Я оплатил — отправить чек в бот
           </button>
 
-          <div id="athlete-wait-payment-note" class="text-[11px] text-center font-semibold text-slate-600">
+          <div id="athlete-wait-payment-note" class="text-[11px] text-center font-semibold text-slate-400">
             После отправки чека модератор @medlyapp подтвердит оплату (обычно 5–15 минут).
           </div>
 
           <div id="admin-approve-payment-wrap" class="hidden">
-            <button type="button" onclick="simulateAdminApprovePayment()" class="w-full py-2.5 rounded-xl bg-[#10B981] border-2 border-[#111827] text-[#111827] font-extrabold text-[12px] shadow-[0_2px_0_#111827] active:translate-y-0.5 transition">
+            <button type="button" onclick="simulateAdminApprovePayment()" class="w-full py-2.5 rounded-xl bg-emerald-500 text-[#0B0E14] font-extrabold text-[12px] active:scale-[0.99] transition">
               🛠 [Админ] Подтвердить оплату и открыть этап
             </button>
           </div>
@@ -717,12 +728,9 @@
       </div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- COLLECTIBLE NFT PREVIEW MODAL (t.me/nft/ style)           -->
-    <!-- ========================================================= -->
+    <!-- NFT MODAL -->
     <div id="nft-modal" class="hidden absolute inset-0 z-40 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="w-full max-w-[360px] rounded-[24px] bg-[#141923] border border-[#2C374B] overflow-hidden shadow-2xl">
-        <!-- Artwork header -->
         <div id="nft-modal-bg" class="relative p-6 flex flex-col items-center justify-center nft-bg-run">
           <div class="absolute inset-0 nft-pattern-overlay"></div>
           <button type="button" onclick="closeNftModal()" aria-label="Закрыть" class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/40 border border-white/20 text-white flex items-center justify-center text-sm font-bold">
@@ -738,7 +746,6 @@
           </button>
         </div>
 
-        <!-- Metadata table -->
         <div class="p-4 space-y-3">
           <div class="text-center">
             <h3 id="nft-modal-title" class="text-[18px] font-extrabold text-white">Finish Line</h3>
@@ -756,20 +763,20 @@
             </div>
             <div class="flex justify-between px-3 py-2">
               <span class="text-slate-400">Фон</span>
-              <span id="nft-meta-bg" class="font-bold text-white">Midnight Violet</span>
+              <span id="nft-meta-bg" class="font-bold text-white">Рандомный</span>
             </div>
             <div class="flex justify-between px-3 py-2">
               <span class="text-slate-400">Узор</span>
-              <span id="nft-meta-pattern" class="font-bold text-white">Sprint Sparks</span>
+              <span id="nft-meta-pattern" class="font-bold text-white">Рандомный</span>
             </div>
             <div class="flex justify-between px-3 py-2">
               <span class="text-slate-400">Флор коллекции</span>
               <span id="nft-meta-floor" class="font-bold text-emerald-400 tabular-nums">~8.02 TON</span>
             </div>
           </div>
-
-          <div class="space-y-2">
-            <button type="button" id="nft-wear-btn" onclick="wearCurrentNftAsStatus()" class="w-full py-2.5 rounded-xl bg-[#FC4C02] hover:bg-[#E54502] text-white font-extrabold text-[12px] active:scale-95 transition">
+          <p class="text-[10px] text-center text-amber-300/90 font-medium">
+            🎲 Фон и узор каждой медали выпадают случайным образом при выдаче NFT.
+          </p>
               ✨ Надеть как статус
             </button>
             <div class="grid grid-cols-2 gap-2">
@@ -785,9 +792,7 @@
       </div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- INFO / RULES MODAL                                        -->
-    <!-- ========================================================= -->
+    <!-- INFO MODAL -->
     <div id="info-modal" class="hidden absolute inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="w-full max-w-[360px] rounded-2xl bg-[#141923] border border-[#2B3548] p-5 space-y-3 shadow-2xl">
         <div class="flex items-center justify-between">
@@ -795,7 +800,7 @@
           <button type="button" onclick="closeInfoModal()" class="w-7 h-7 rounded-full bg-[#1C2331] text-slate-300 flex items-center justify-center text-xs font-bold">✕</button>
         </div>
         <div class="space-y-2 text-[12px] text-slate-300 leading-relaxed">
-          <p><strong class="text-white">Гарантированная NFT-медаль:</strong> каждый финишёр, выполнивший норматив этапа и прошедший проверку темпа, получает медаль Victory Medals.</p>
+          <p><strong class="text-white">Гарантированная NFT-медаль:</strong> каждый финишёр, выполнивший норматив этапа и прошедший проверку темпа, получает медаль Victory Medals. <strong class="text-amber-300">Фон и узор каждой медали рандомные</strong> — уникальная комбинация определяется при выдаче.</p>
           <p><strong class="text-white">Фиксированный взнос $<span id="info-usd-price">13</span>:</strong> в окне оплаты можно выбрать удобный способ — <strong class="text-sky-300"><span id="info-gram-price">16.89</span> GRAM</strong> (по курсу 1 GRAM ≈ $<span id="info-gram-rate">0.77</span>), <strong class="text-emerald-300">6 000 ₸</strong> (реквизиты в @medlyapp) или <strong class="text-amber-300"><span id="info-stars-price">850</span> ⭐️ Telegram Stars (<span id="info-stars-pct">+30%</span>)</strong>.</p>
           <p><strong class="text-white">Античит:</strong> принимаются скриншоты из Strava, Garmin, Zwift и видео-кружки с табло бассейна или станка.</p>
           <p><strong class="text-white">Торговля и вывод:</strong> полученные медали можно вывести в свой профиль Telegram или продать на маркетплейсе Bubble.</p>
@@ -811,7 +816,7 @@
       </div>
     </div>
 
-    <!-- TOAST NOTIFICATION -->
+    <!-- TOAST -->
     <div id="toast-container" class="hidden pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[380px]">
       <div class="rounded-xl bg-[#1C2331] border border-[#384661] px-3.5 py-2.5 shadow-2xl flex items-center gap-2.5 text-[12px] font-bold text-white">
         <span id="toast-icon" class="text-sm shrink-0">✅</span>
@@ -823,47 +828,483 @@
 
   <script>
     // =========================================================================
-    // ЦЕНЫ И КОЭФФИЦИЕНТЫ (меняйте здесь — всё пересчитается автоматически)
+    // ЦЕНЫ, КОНСТАНТЫ И ССЫЛКИ
     // =========================================================================
     const PRICING = {
-      starsMarkup: 1.30,        // +30% наценка для Telegram Stars
-      defaultGramUsdRate: 0.77, // Резервный курс GRAM/USD при недоступности API
+      starsMarkup: 1.30,
+      defaultGramUsdRate: 0.77,
       stage: {
-        usd: 13,                // Фиксированная цена этапа в долларах
+        usd: 13,
         kzt: 6000,
         baseStars: 650,
       },
       bundle: {
-        usd: 32,                // Фиксированная цена пакета в долларах
+        usd: 32,
         usdOld: 39,
         kzt: 15000,
         baseStars: 1600,
       }
     };
 
-    const BUBBL_REFERRAL_URL = 'https://t.me/bubbl/app?startapp=ddea2fcaa6e4bc8';
-    const ADMIN_ID = 128818952; // Telegram ID администратора для показа переключателя
+    // ВСТАВЬ СЮДА РЕАЛЬНЫЕ ССЫЛКИ НА СВОИ NFT-МЕДАЛИ (например, https://t.me/nft/...)
+    const NFT_LINKS = {
+      run:  'https://t.me/bubbl/app?startapp=gift-947863',
+      swim: 'https://t.me/bubbl/app?startapp=gift-2133631',
+      bike: 'https://t.me/bubbl/app?startapp=gift-948787',
+    };
 
-    // Состояние курса GRAM к USD
-// ... existing code ... -->
+    const BUBBL_REFERRAL_URL = 'https://t.me/bubbl/app?startapp=ddea2fcaa6e4bc8';
+    const CHANNEL_URL = 'https://t.me/medlyclub';
+    const ADMIN_ID = 128818952;
+
+    const marketRate = {
+      gramUsd: PRICING.defaultGramUsdRate,
+      source: 'резерв',
+      isLive: false,
+      loading: false,
+      updatedAt: 0,
+    };
+
+    // Конфигурация 3 дисциплин
+    const STAGES = {
+      run: {
+        key: 'run',
+        emoji: '🏃',
+        title: 'Бег',
+        bannerClass: 'stage-banner-run',
+        bannerTag: 'ЭТАП 1 • ШОССЕ / МАНЕЖ',
+        distanceLabel: 'от 10 км',
+        minKm: 10.0,
+        maxSpeedKmh: 22.0,
+        limitLabel: '22.0 км/ч',
+        accent: '#FC4C02',
+        medalName: 'Finish Line',
+        nftSlug: 'FinishLine-1042',
+        nftNumber: 1042,
+        rarity: '3%',
+        bgClass: 'nft-bg-run',
+        bgName: 'Рандомный (при выдаче)',
+        patternName: 'Рандомный (при выдаче)',
+        floorTon: '8.02 TON',
+        orderPrefix: 'MD-1042',
+        description: 'Онлайн-забег на любую удобную дистанцию от 10 км за одну тренировку. Бежать можно в парке, на шоссе, стадионе или беговой дорожке — в любом темпе и в удобный день сезона.',
+        rules: [
+          '• Скриншот из Strava, Garmin Connect, Nike Run Club или Polar с видимой датой, дистанцией и временем.',
+          '• Для беговой дорожки — фото или видео-кружок экрана тренажёра сразу после финиша.',
+          '• Античит допускает средний темп до 2:43 /км (22 км/ч). Аномальные треки проверяются вручную.',
+        ],
+      },
+      swim: {
+        key: 'swim',
+        emoji: '🏊',
+        title: 'Плавание',
+        bannerClass: 'stage-banner-swim',
+        bannerTag: 'ЭТАП 2 • БАССЕЙН / ВОДА',
+        distanceLabel: 'от 2 км',
+        minKm: 2.0,
+        maxSpeedKmh: 7.0,
+        limitLabel: '7.0 км/ч',
+        accent: '#00A3E0',
+        medalName: 'Top Swimmer',
+        nftSlug: 'TopSwimmer-0318',
+        nftNumber: 318,
+        rarity: '2.4%',
+        bgClass: 'nft-bg-swim',
+        bgName: 'Рандомный (при выдаче)',
+        patternName: 'Рандомный (при выдаче)',
+        floorTon: '9.45 TON',
+        orderPrefix: 'MD-0318',
+        description: 'Водный онлайн-этап в 25/50-метровом бассейне или на открытой воде. Необходимо проплыть не менее 2 000 метров в рамках одной сессии — стиль плавания свободный.',
+        rules: [
+          '• Трек с часов (Garmin / Apple Watch / Coros) в Strava или фирменном приложении.',
+          '• Если плывёте без часов — видео-кружок с табло бассейна и краткой фиксацией дистанции.',
+          '• Античит допускает среднюю скорость до 7 км/ч (~0:51 /100 м).',
+        ],
+      },
+      bike: {
+        key: 'bike',
+        emoji: '🚴',
+        title: 'Вело',
+        bannerClass: 'stage-banner-bike',
+        bannerTag: 'ЭТАП 3 • ТРАССА / СТАНОК',
+        distanceLabel: 'от 30 км',
+        minKm: 30.0,
+        maxSpeedKmh: 55.0,
+        limitLabel: '55.0 км/ч',
+        accent: '#22C55E',
+        medalName: 'Great Athlete',
+        nftSlug: 'GreatAthlete-0771',
+        nftNumber: 771,
+        rarity: '1.8%',
+        bgClass: 'nft-bg-bike',
+        bgName: 'Рандомный (при выдаче)',
+        patternName: 'Рандомный (при выдаче)',
+        floorTon: '11.20 TON',
+        orderPrefix: 'MD-0771',
+        description: 'Финальный этап триатлон-серии на шоссейном, гревел- или горном велосипеде, а также на домашнем велостанке (Zwift / Rouvy / MyWhoosh). Минимальная дистанция заезда — 30 км.',
+        rules: [
+          '• Скриншот тренировки из Strava, Zwift, Garmin или Wahoo с датой, дистанцией и средней скоростью.',
+          '• Электровелосипеды (e-bike) и заезды с аномальной скоростью не допускаются к общему рейтингу.',
+          '• Античит автоматически проверяет среднюю скорость (до 55 км/ч).',
+        ],
+      }
+    };
+
+    // Демо-данные лидерборда
+    const LEADERBOARD_SEED = {
+      run: [
+        { name: 'Данияр М.', handle: '@daniyar_run', dist: 21.1, sec: 5840, speed: 13.0, paceStr: '4:37 /км', isIron: true },
+        { name: 'Алина С.', handle: '@alina_track', dist: 15.0, sec: 4320, speed: 12.5, paceStr: '4:48 /км', isIron: false },
+        { name: 'Тимур Б.', handle: '@timur_kz', dist: 10.5, sec: 3150, speed: 12.0, paceStr: '5:00 /км', isIron: false },
+        { name: 'Ерлан Ж.', handle: '@erlan_club', dist: 12.0, sec: 3960, speed: 10.9, paceStr: '5:30 /км', isIron: false },
+      ],
+      swim: [
+        { name: 'Марина В.', handle: '@marina_swim', dist: 3.0, sec: 3420, speed: 3.16, paceStr: '1:54 /100м', isIron: false },
+        { name: 'Данияр М.', handle: '@daniyar_run', dist: 2.5, sec: 3000, speed: 3.0, paceStr: '2:00 /100м', isIron: true },
+        { name: 'Олжас Н.', handle: '@olzhas_pool', dist: 2.1, sec: 2646, speed: 2.86, paceStr: '2:06 /100м', isIron: false },
+      ],
+      bike: [
+        { name: 'Сергей Л.', handle: '@sergey_zwift', dist: 50.0, sec: 4860, speed: 37.0, paceStr: '37.0 км/ч', isIron: false },
+        { name: 'Данияр М.', handle: '@daniyar_run', dist: 42.0, sec: 4410, speed: 34.3, paceStr: '34.3 км/ч', isIron: true },
+        { name: 'Арман Т.', handle: '@arman_bike', dist: 31.5, sec: 3600, speed: 31.5, paceStr: '31.5 км/ч', isIron: false },
+      ]
+    };
+
     // Глобальное состояние приложения
     const state = {
       activeTab: 'stages',
-      viewRole: 'athlete', // 'athlete' | 'admin'
-      isAdminUser: false,  // true только если user.id === ADMIN_ID
+      detailStageKey: null,
+      viewRole: 'athlete',
+      isAdminUser: false,
       submitStage: 'run',
-// ... existing code ... -->
-    function applySimulatedGramRate(newRate) {
-      if (!isAdminMode()) return;
-      marketRate.gramUsd = newRate;
-      marketRate.source = 'Тест';
-// ... existing code ... -->
+      lbStage: 'run',
+      lbSort: 'pace',
+      proofType: 'photo',
+      proofFileName: '',
+      receiptFileName: 'Kaspi_Receipt_6000KZT.pdf',
+      pendingModalStage: null,
+      activeNftKey: null,
+      wornStatusKey: null,
+      userProfile: {
+        name: 'Айдар К.',
+        handle: '@aidar_runner',
+        initials: 'АК',
+      },
+      progress: {
+        run:  { payment: 'unpaid', status: 'none', dist: 0, sec: 0, speed: 0, paceStr: '', cheat: false, proof: '', withdrawn: false },
+        swim: { payment: 'unpaid', status: 'none', dist: 0, sec: 0, speed: 0, paceStr: '', cheat: false, proof: '', withdrawn: false },
+        bike: { payment: 'unpaid', status: 'none', dist: 0, sec: 0, speed: 0, paceStr: '', cheat: false, proof: '', withdrawn: false },
+      }
+    };
+
+    // =========================================================================
+    // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+    // =========================================================================
+    function getNftUrl(stageKey) {
+      const s = STAGES[stageKey] || STAGES.run;
+      const custom = (NFT_LINKS[stageKey] || '').trim();
+      return custom || `https://t.me/nft/${s.nftSlug}`;
+    }
+
+    function formatShortNftLink(url) {
+      return url.replace(/^https?:\/\//i, '');
+    }
+
+    function calcStars(baseStars) {
+      return Math.ceil((baseStars * PRICING.starsMarkup) / 10) * 10;
+    }
+
+    function calcGram(usdAmount) {
+      const rate = marketRate.gramUsd > 0 ? marketRate.gramUsd : PRICING.defaultGramUsdRate;
+      return Math.ceil((usdAmount / rate) * 100) / 100;
+    }
+
+    function fmtKzt(num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
+    }
+
     function isAdminMode() {
       return state.isAdminUser && state.viewRole === 'admin';
     }
 
+    function getMedalSvg(key) {
+      if (key === 'run') {
+        // Реалистичная медаль Finish Line (золотой кроссовок, пурпурная огранка, кристаллы)
+        return `
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <defs>
+              <linearGradient id="runGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFF5B7"/>
+                <stop offset="40%" stop-color="#F59E0B"/>
+                <stop offset="100%" stop-color="#92400E"/>
+              </linearGradient>
+              <linearGradient id="runViolet" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#7E22CE"/>
+                <stop offset="55%" stop-color="#4C1D95"/>
+                <stop offset="100%" stop-color="#2E1065"/>
+              </linearGradient>
+              <linearGradient id="runShoe" x1="0" y1="0" x2="0.8" y2="1">
+                <stop offset="0%" stop-color="#FEF3C7"/>
+                <stop offset="50%" stop-color="#FBBF24"/>
+                <stop offset="100%" stop-color="#B45309"/>
+              </linearGradient>
+            </defs>
+            <!-- Золотые шнурки сверху -->
+            <path d="M58 34L48 12M62 34L74 14M44 19l28 4" stroke="url(#runGold)" stroke-width="6.5" stroke-linecap="round"/>
+            <ellipse cx="56" cy="21" rx="7" ry="4.5" transform="rotate(-18 56 21)" fill="url(#runGold)" stroke="#92400E" stroke-width="1"/>
+            <!-- Основа медали -->
+            <circle cx="60" cy="70" r="37" fill="url(#runGold)" stroke="#78350F" stroke-width="2"/>
+            <circle cx="60" cy="70" r="32" fill="url(#runViolet)"/>
+            <!-- Фаски огранки и золотые вспышки слева -->
+            <path d="M60 38L44 54L60 70L76 54Z" fill="#9333EA" opacity="0.5"/>
+            <path d="M36 52L52 60L38 68Z" fill="#FDE047"/>
+            <path d="M32 68L49 69L35 79Z" fill="#F59E0B"/>
+            <path d="M38 83L52 77L46 90Z" fill="#FDE047"/>
+            <!-- Правый ободок с драгоценными камнями -->
+            <path d="M65 36 A35 35 0 0 1 88 92 L78 82 A23 23 0 0 0 65 46 Z" fill="url(#runGold)" stroke="#78350F" stroke-width="1"/>
+            <polygon points="73,46 79,49 77,55 71,52" fill="#38BDF8" stroke="#E0F2FE" stroke-width="0.8"/>
+            <polygon points="81,56 87,59 85,66 79,63" fill="#EF4444" stroke="#FEE2E2" stroke-width="0.8"/>
+            <polygon points="84,68 89,72 86,79 80,75" fill="#22C55E" stroke="#DCFCE7" stroke-width="0.8"/>
+            <polygon points="78,79 83,84 78,89 74,84" fill="#A855F7" stroke="#F3E8FF" stroke-width="0.8"/>
+            <!-- Реалистичный золотой кроссовок -->
+            <path d="M38 88c2-11 10-16 17-16l7 7 15-8c4 4 8 10 9 18 1 6-6 9-16 10l-25 1c-5 0-8-5-7-12z" fill="url(#runShoe)" stroke="#92400E" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M40 93c14 2 30 1 45-4" fill="none" stroke="#FFFBEB" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+            <path d="M55 77l7 5M59 74l6 4M48 84l10-3M62 84l11-4" stroke="#92400E" stroke-width="1.8" stroke-linecap="round"/>
+            <ellipse cx="66" cy="79" rx="10" ry="3" transform="rotate(-12 66 79)" fill="#FEF3C7" opacity="0.45"/>
+          </svg>`;
+      }
+      if (key === 'swim') {
+        // Реалистичная медаль Top Swimmer (золотой пловец среди лазурных волн)
+        return `
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <defs>
+              <linearGradient id="swimGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FEF9C3"/>
+                <stop offset="45%" stop-color="#F59E0B"/>
+                <stop offset="100%" stop-color="#92400E"/>
+              </linearGradient>
+              <linearGradient id="swimRibbon" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E0F2FE"/>
+                <stop offset="100%" stop-color="#7DD3FC"/>
+              </linearGradient>
+              <linearGradient id="swimWaveDark" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0284C7"/>
+                <stop offset="60%" stop-color="#1D4ED8"/>
+                <stop offset="100%" stop-color="#1E3A8A"/>
+              </linearGradient>
+              <linearGradient id="swimWaveLight" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#E0F2FE"/>
+                <stop offset="50%" stop-color="#38BDF8"/>
+                <stop offset="100%" stop-color="#0369A1"/>
+              </linearGradient>
+            </defs>
+            <!-- Светлая узорчатая лента -->
+            <path d="M40 12h15l9 30H50z" fill="url(#swimRibbon)" stroke="#38BDF8" stroke-width="1"/>
+            <path d="M80 12H65l-9 30h14z" fill="url(#swimRibbon)" stroke="#38BDF8" stroke-width="1"/>
+            <rect x="49" y="39" width="22" height="7" rx="3" fill="none" stroke="url(#swimGold)" stroke-width="3.5"/>
+            <!-- Водная эмалевая чаша -->
+            <path d="M60 44c14-11 31-2 30 14 14 11 8 36-13 42-22 6-43-4-49-18 11-12 20-26 32-38z" fill="url(#swimWaveDark)" stroke="url(#swimGold)" stroke-width="4" stroke-linejoin="round"/>
+            <!-- Закрученный гребень волны -->
+            <path d="M68 62c18 2 29 18 18 33-8 11-26 11-31 1 12 3 22-4 20-15-1-8-8-13-17-12z" fill="url(#swimWaveLight)" stroke="url(#swimGold)" stroke-width="3"/>
+            <!-- Блик на воде -->
+            <path d="M36 86c7-12 18-16 28-14-8 6-14 13-16 22z" fill="#60A5FA" opacity="0.7"/>
+            <path d="M40 84c6-8 12-10 18-9" fill="none" stroke="#E0F2FE" stroke-width="2" stroke-linecap="round"/>
+            <!-- Объёмный золотой пловец -->
+            <circle cx="48" cy="68" r="8" fill="url(#swimGold)" stroke="#92400E" stroke-width="1.4"/>
+            <path d="M34 62c5-11 16-14 27-10 6 2 10 6 12 10-8-2-15-1-22 3-5 3-10 1-17-3z" fill="url(#swimGold)" stroke="#92400E" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M43 55c5-4 12-5 19-2" fill="none" stroke="#FFFBEB" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+          </svg>`;
+      }
+      // Реалистичная медаль Great Athlete (рубиново-золотая медаль с лавровым венком и «I»)
+      return `
+        <svg viewBox="0 0 120 120" class="w-full h-full">
+          <defs>
+            <linearGradient id="bikeGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFF7CD"/>
+              <stop offset="45%" stop-color="#F59E0B"/>
+              <stop offset="100%" stop-color="#92400E"/>
+            </linearGradient>
+            <linearGradient id="bikeRuby" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F87171"/>
+              <stop offset="45%" stop-color="#DC2626"/>
+              <stop offset="100%" stop-color="#7F1D1D"/>
+            </linearGradient>
+            <radialGradient id="bikeCore" cx="38%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#FEF08A"/>
+              <stop offset="48%" stop-color="#F59E0B"/>
+              <stop offset="100%" stop-color="#B45309"/>
+            </radialGradient>
+          </defs>
+          <!-- Лента и золотые узлы -->
+          <path d="M22 24l18 14M98 24L80 38" stroke="url(#bikeGold)" stroke-width="11" stroke-linecap="round"/>
+          <!-- Рубиновая дужка -->
+          <path d="M36 48V34c0-10 48-10 48 0v14" fill="none" stroke="url(#bikeRuby)" stroke-width="11" stroke-linecap="round"/>
+          <path d="M40 31c10-4 30-4 40 0" fill="none" stroke="#FCA5A5" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+          <circle cx="38" cy="34" r="6" fill="url(#bikeGold)" stroke="#92400E" stroke-width="1.2"/>
+          <circle cx="82" cy="34" r="6" fill="url(#bikeGold)" stroke="#92400E" stroke-width="1.2"/>
+          <!-- Рубиновый корпус медали -->
+          <rect x="24" y="42" width="72" height="66" rx="33" fill="url(#bikeRuby)" stroke="url(#bikeGold)" stroke-width="2.5"/>
+          <!-- Золотой медальон -->
+          <circle cx="60" cy="75" r="24" fill="url(#bikeCore)" stroke="#FFF7CD" stroke-width="2"/>
+          <!-- Лавровые листья -->
+          <path d="M35 88c-7-9-6-23 2-32M85 88c7-9 6-23-2-32" fill="none" stroke="#FDE047" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="6 4"/>
+          <!-- Объёмная римская единица I -->
+          <path d="M51 60h18v6h-5v18h5v6H51v-6h5V66h-5z" fill="#FEF9C3" stroke="#92400E" stroke-width="1.8" stroke-linejoin="round"/>
+          <!-- Яркие блики как на скриншоте -->
+          <path d="M34 49l2-5 2 5 5 2-5 2-2 5-2-5-5-2z" fill="#FFFFFF" opacity="0.95"/>
+          <path d="M84 82l1.6-4 1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6z" fill="#FFFFFF" opacity="0.9"/>
+        </svg>`;
+    }
+
+    let toastTimer = null;
+    function showToast(text, icon = '✅') {
+      const container = document.getElementById('toast-container');
+      const iconEl = document.getElementById('toast-icon');
+      const textEl = document.getElementById('toast-text');
+      if (!container || !iconEl || !textEl) return;
+      iconEl.textContent = icon;
+      textEl.textContent = text;
+      container.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        container.classList.add('hidden');
+      }, 2800);
+    }
+
+    function openExternalLink(url, fallbackText) {
+      const tg = window.Telegram && window.Telegram.WebApp;
+      if (tg) {
+        try {
+          if (url.startsWith('https://t.me/') && typeof tg.openTelegramLink === 'function') {
+            tg.openTelegramLink(url);
+            return;
+          }
+          if (typeof tg.openLink === 'function') {
+            tg.openLink(url);
+            return;
+          }
+        } catch (e) {
+          console.warn('openLink fallback:', e);
+        }
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+      showToast(fallbackText || 'Открываем ссылку', '↗️');
+    }
+
+    function copyTextToClipboard(text, message) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(message || 'Скопировано', '📋');
+      } catch (err) {
+        showToast('Не удалось скопировать', '⚠️');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // КУРС GRAM / USD
+    // =========================================================================
+    function updatePriceDisplays() {
+      const targetKey = state.pendingModalStage;
+      const isBundle = targetKey === 'bundle';
+      const priceCfg = isBundle ? PRICING.bundle : PRICING.stage;
+
+      const gramVal = calcGram(priceCfg.usd);
+      const starsVal = calcStars(priceCfg.baseStars);
+
+      const gramEl = document.getElementById('pay-amount-gram');
+      const kztEl = document.getElementById('pay-amount-kzt');
+      const starsEl = document.getElementById('pay-amount-stars');
+      const gramHintEl = document.getElementById('pay-gram-usd-hint');
+      const rateDot = document.getElementById('gram-rate-dot');
+      const rateText = document.getElementById('gram-rate-status-text');
+
+      if (gramEl) gramEl.textContent = gramVal.toFixed(2);
+      if (kztEl) kztEl.textContent = fmtKzt(priceCfg.kzt);
+      if (starsEl) starsEl.textContent = String(starsVal);
+      if (gramHintEl) {
+        gramHintEl.textContent = `≈ $${priceCfg.usd.toFixed(2)} по курсу 1 GRAM = $${marketRate.gramUsd.toFixed(2)}`;
+      }
+      if (rateDot) {
+        rateDot.className = `w-2 h-2 rounded-full shrink-0 ${marketRate.isLive ? 'bg-emerald-500' : 'bg-amber-400'}`;
+      }
+      if (rateText) {
+        rateText.textContent = `1 GRAM ≈ $${marketRate.gramUsd.toFixed(marketRate.gramUsd < 1 ? 3 : 2)} (${marketRate.source}) • в $ фикс.`;
+      }
+
+      const infoUsd = document.getElementById('info-usd-price');
+      const infoGram = document.getElementById('info-gram-price');
+      const infoRate = document.getElementById('info-gram-rate');
+      const infoStars = document.getElementById('info-stars-price');
+      if (infoUsd) infoUsd.textContent = String(PRICING.stage.usd);
+      if (infoGram) infoGram.textContent = calcGram(PRICING.stage.usd).toFixed(2);
+      if (infoRate) infoRate.textContent = marketRate.gramUsd.toFixed(2);
+      if (infoStars) infoStars.textContent = String(calcStars(PRICING.stage.baseStars));
+    }
+
+    async function refreshGramRate(manual) {
+      if (marketRate.loading) return;
+      marketRate.loading = true;
+      const btn = document.getElementById('gram-rate-refresh-btn');
+      if (btn) btn.textContent = '…';
+
+      let fetched = null;
+      let src = 'резерв';
+
+      try {
+        const res = await fetch('https://api.binance.com/api/v3/ticker/price?symbol=GRAMUSDT');
+        if (res.ok) {
+          const data = await res.json();
+          const p = parseFloat(data.price);
+          if (p > 0) { fetched = p; src = 'Binance'; }
+        }
+      } catch (e) {}
+
+      if (!fetched) {
+        try {
+          const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=gram&vs_currencies=usd');
+          if (res.ok) {
+            const data = await res.json();
+            const p = parseFloat(data && data.gram && data.gram.usd);
+            if (p > 0) { fetched = p; src = 'CoinGecko'; }
+          }
+        } catch (e) {}
+      }
+
+      if (fetched) {
+        marketRate.gramUsd = fetched;
+        marketRate.source = src;
+        marketRate.isLive = true;
+        marketRate.updatedAt = Date.now();
+        if (manual) showToast(`Курс обновлён: 1 GRAM = $${fetched.toFixed(3)}`, '💎');
+      } else if (manual) {
+        showToast(`Нет связи с биржей — резервный курс $${marketRate.gramUsd.toFixed(2)}`, 'ℹ️');
+      }
+
+      marketRate.loading = false;
+      if (btn) btn.textContent = '↻ Курс';
+      updatePriceDisplays();
+    }
+
+    function applySimulatedGramRate(newRate) {
+      if (!isAdminMode()) return;
+      marketRate.gramUsd = newRate;
+      marketRate.source = 'Тест';
+      marketRate.isLive = false;
+      updatePriceDisplays();
+      showToast(`Тестовый курс: 1 GRAM = $${newRate.toFixed(2)}`, '🛠');
+    }
+
+    // =========================================================================
+    // ПЕРЕКЛЮЧЕНИЕ РОЛИ И ВКЛАДОК
+    // =========================================================================
     function setViewRole(role) {
-      // Переход в режим «Админ» разрешён только для ADMIN_ID
       const nextRole = role === 'admin' && state.isAdminUser ? 'admin' : 'athlete';
       state.viewRole = nextRole;
       const athBtn = document.getElementById('role-btn-athlete');
@@ -872,42 +1313,324 @@
         if (nextRole === 'admin') {
           admBtn.className = 'px-2.5 py-1 rounded-full transition bg-amber-400 text-[#111827]';
           athBtn.className = 'px-2.5 py-1 rounded-full transition text-slate-400 hover:text-white';
-          showToast('Режим Админа включён (доступны симуляции)', '🛠');
+          showToast('Режим Админа включён', '🛠');
         } else {
           athBtn.className = 'px-2.5 py-1 rounded-full transition bg-[#FC4C02] text-white';
           admBtn.className = 'px-2.5 py-1 rounded-full transition text-slate-400 hover:text-white';
           if (state.isAdminUser) showToast('Режим Атлета', '🏃');
         }
       }
-
       const cheatWrap = document.getElementById('admin-cheat-btn-wrap');
       if (cheatWrap) cheatWrap.classList.toggle('hidden', !isAdminMode());
-
       updateReceiptModalRoleControls();
       renderSubmitTab();
     }
-// ... existing code ... -->
+
+    function switchTab(tabKey) {
+      state.activeTab = tabKey;
+      const tabs = ['stages', 'stage-detail', 'submit', 'leaderboard', 'profile'];
+      tabs.forEach((t) => {
+        const sec = document.getElementById(`tab-${t}`);
+        if (sec) sec.classList.toggle('hidden', t !== tabKey);
+      });
+
+      const navTabs = ['stages', 'submit', 'leaderboard', 'profile'];
+      const highlightKey = tabKey === 'stage-detail' ? 'stages' : tabKey;
+      navTabs.forEach((t) => {
+        const nav = document.getElementById(`nav-btn-${t}`);
+        if (nav) {
+          nav.classList.toggle('text-[#FC4C02]', t === highlightKey);
+          nav.classList.toggle('text-slate-400', t !== highlightKey);
+        }
+      });
+
+      const scroll = document.getElementById('main-scroll');
+      if (scroll) scroll.scrollTop = 0;
+
+      if (tabKey === 'stages') renderStages();
+      if (tabKey === 'stage-detail' && state.detailStageKey) renderStageDetail(state.detailStageKey);
+      if (tabKey === 'submit') renderSubmitTab();
+      if (tabKey === 'leaderboard') renderLeaderboard();
+      if (tabKey === 'profile') renderProfile();
+    }
+
+    // =========================================================================
+    // TAB 1: РЕНДЕР ШИРОКИХ КАРТОЧЕК ЭТАПОВ
+    // =========================================================================
+    function renderStages() {
+      const doneKeys = Object.keys(STAGES).filter((k) => state.progress[k].status === 'approved');
+      const paidKeys = Object.keys(STAGES).filter((k) => state.progress[k].payment === 'paid');
+      const totalKm = doneKeys.reduce((acc, k) => acc + (state.progress[k].dist || 0), 0);
+
+      const ring = document.getElementById('season-ring-circle');
+      const countEl = document.getElementById('season-ring-count');
+      const kmEl = document.getElementById('hero-total-km');
+      const nftEl = document.getElementById('hero-total-nft');
+      const bundleFan = document.getElementById('bundle-medals-fan');
+      if (bundleFan) {
+        bundleFan.innerHTML = ['run', 'swim', 'bike'].map((k, idx) => {
+          const rot = idx === 0 ? '-rotate-12 translate-y-1' : (idx === 1 ? '-translate-y-1 z-10 scale-110' : 'rotate-12 translate-y-1');
+          return `<div class="w-11 h-11 drop-shadow-xl ${rot}">${getMedalSvg(k)}</div>`;
+        }).join('');
+      }
+
+      const bundleCta = document.getElementById('bundle-cta-container');
+      if (bundleCta) {
+        if (paidKeys.length === 3) {
+          bundleCta.innerHTML = `<span class="px-3 py-2 rounded-xl bg-black/35 border border-emerald-300/40 text-emerald-100 text-[11px] font-extrabold">Все открыты</span>`;
+        } else {
+          bundleCta.innerHTML = `
+            <span class="inline-block px-4 py-2.5 rounded-2xl bg-white text-[#111827] font-black text-[17px] tabular-nums shadow-xl">
+              $${PRICING.bundle.usd}
+            </span>`;
+        }
+      }
+
+      const listEl = document.getElementById('stages-list');
+      if (!listEl) return;
+
+      listEl.innerHTML = Object.values(STAGES).map((s) => {
+        const p = state.progress[s.key];
+        let pillText = `ОТ $${PRICING.stage.usd} • ${s.distanceLabel.toUpperCase()}`;
+        let pillClass = 'bg-white text-[#111827]';
+
+        if (p.status === 'approved') {
+          pillText = '✅ ЗАЧТЕНО • МЕДАЛЬ';
+          pillClass = 'bg-emerald-950/85 text-emerald-200 border border-emerald-300/40';
+        } else if (p.status === 'pending') {
+          pillText = '⏳ ТРЕК НА ПРОВЕРКЕ';
+          pillClass = 'bg-amber-950/85 text-amber-200 border border-amber-300/40';
+        } else if (p.payment === 'paid') {
+          pillText = '🟢 ОПЛАЧЕНО • СДАТЬ ТРЕК';
+          pillClass = 'bg-sky-950/85 text-sky-200 border border-sky-300/40';
+        } else if (p.payment === 'pending') {
+          pillText = '⏳ ЧЕК НА ПРОВЕРКЕ';
+          pillClass = 'bg-amber-950/85 text-amber-200 border border-amber-300/40';
+        }
+
+        return `
+          <button type="button" onclick="openStageDetail('${s.key}')" class="stage-banner ${s.bannerClass} w-full p-4 text-left flex items-center justify-between gap-2 min-h-[126px]">
+            <div class="relative z-10 min-w-0 flex-1 pr-1">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-white/85">${s.bannerTag}</div>
+              <div class="text-[28px] font-black uppercase tracking-tight text-white leading-none mt-1 drop-shadow">${s.title}</div>
+              <div class="mt-2.5 inline-flex items-center px-3 py-1 rounded-full ${pillClass} text-[10px] font-extrabold uppercase tracking-wide shadow-md">
+                ${pillText}
+              </div>
+              <div class="text-[10px] text-white/85 font-semibold mt-1.5">NFT: <strong>${s.medalName}</strong> • Флор ${s.floorTon}</div>
+            </div>
+            <div class="relative z-10 w-24 h-24 shrink-0 -mr-1 rotate-[6deg] drop-shadow-2xl medal-float">
+              ${getMedalSvg(s.key)}
+            </div>
+          </button>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // ПОДРОБНАЯ СТРАНИЦА ЭТАПА
+    // =========================================================================
+    function openStageDetail(stageKey) {
+      if (!STAGES[stageKey]) return;
+      state.detailStageKey = stageKey;
+      switchTab('stage-detail');
+    }
+
+    function closeStageDetail() {
+      switchTab('stages');
+    }
+
+    function renderStageDetail(stageKey) {
+      const s = STAGES[stageKey];
+      const p = state.progress[stageKey];
+      const nftUrl = getNftUrl(stageKey);
+
+      document.getElementById('detail-hero-card').className = `rounded-[24px] border border-white/15 overflow-hidden shadow-2xl ${s.bgClass} relative p-5`;
+      document.getElementById('detail-rarity-badge').textContent = `NFT • Редкость ${s.rarity} • №${s.nftNumber}`;
+      document.getElementById('detail-medal-svg').innerHTML = getMedalSvg(stageKey);
+      document.getElementById('detail-title').textContent = `${s.title} • ${s.medalName}`;
+      document.getElementById('detail-subtitle').textContent = `Дистанция: ${s.distanceLabel} • Лимит темпа: ${s.limitLabel}`;
+      document.getElementById('detail-nft-link-label').textContent = formatShortNftLink(nftUrl);
+
+      document.getElementById('detail-stat-dist').textContent = s.distanceLabel;
+      document.getElementById('detail-stat-limit').textContent = `≤ ${s.limitLabel}`;
+      document.getElementById('detail-stat-floor').textContent = s.floorTon;
+
+      document.getElementById('detail-description').textContent = s.description;
+      document.getElementById('detail-rules-list').innerHTML = s.rules.map((r) => `<li>${r}</li>`).join('');
+
+      const chip = document.getElementById('detail-status-chip');
+      const actionBox = document.getElementById('detail-action-box');
+
+      if (p.status === 'approved') {
+        chip.textContent = '✅ Зачтено';
+        chip.className = 'px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[10px] font-extrabold text-emerald-300';
+        actionBox.innerHTML = `
+          <div class="text-[12px] text-emerald-300 font-bold text-center">Этап успешно пройден (${p.dist} км • ${p.paceStr})</div>
+          <button type="button" onclick="openNftModal('${s.key}')" class="w-full py-3.5 rounded-xl bg-emerald-500 text-[#0B0E14] font-extrabold text-[14px] active:scale-[0.99] transition">
+            🏅 Открыть мою NFT-медаль
+          </button>`;
+      } else if (p.status === 'pending') {
+        chip.textContent = '⏳ Проверка трека';
+        chip.className = 'px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-[10px] font-extrabold text-amber-300';
+        actionBox.innerHTML = `
+          <div class="text-[12px] text-amber-300 font-bold text-center">Трек отправлен и проверяется модератором</div>
+          <button type="button" onclick="goToSubmitStage('${s.key}')" class="w-full py-3 rounded-xl bg-[#1C2331] border border-amber-400/40 text-amber-200 font-extrabold text-[13px]">
+            Посмотреть статус проверки
+          </button>`;
+      } else if (p.payment === 'paid') {
+        chip.textContent = '🟢 Оплачено';
+        chip.className = 'px-2.5 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-[10px] font-extrabold text-sky-300';
+        actionBox.innerHTML = `
+          <div class="text-[12px] text-sky-300 font-bold text-center">Участие оплачено — можно загрузить результат</div>
+          <button type="button" onclick="goToSubmitStage('${s.key}')" class="w-full py-3.5 rounded-xl bg-[#FC4C02] hover:bg-[#E54502] text-white font-extrabold text-[14px] shadow-lg shadow-[#FC4C02]/25 active:scale-[0.99] transition">
+            📤 Сдать трек по этапу «${s.title}»
+          </button>`;
+      } else if (p.payment === 'pending') {
+        chip.textContent = '⏳ Чек на проверке';
+        chip.className = 'px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-[10px] font-extrabold text-amber-300';
+        actionBox.innerHTML = `
+          <div class="text-[12px] text-amber-300 font-bold text-center">Чек отправлен — ждём подтверждения оплаты</div>
+          <button type="button" onclick="openPaymentModal('${s.key}', true)" class="w-full py-3 rounded-xl bg-[#1C2331] border border-amber-400/40 text-amber-200 font-extrabold text-[13px]">
+            Открыть реквизиты и статус чека
+          </button>`;
+      } else {
+        chip.textContent = 'Онлайн-старт';
+        chip.className = 'px-2.5 py-1 rounded-full bg-[#1C2331] border border-[#2C374B] text-[10px] font-extrabold text-slate-300';
+        actionBox.innerHTML = `
+          <div class="flex items-center justify-between text-[12px]">
+            <span class="text-slate-400 font-semibold">Стартовый взнос</span>
+            <span class="text-white font-extrabold tabular-nums">$${PRICING.stage.usd} • ${fmtKzt(PRICING.stage.kzt)} • ${calcGram(PRICING.stage.usd).toFixed(2)} GRAM</span>
+          </div>
+          <button type="button" onclick="openPaymentModal('${s.key}', false)" class="w-full py-3.5 rounded-xl bg-[#FC4C02] hover:bg-[#E54502] text-white font-extrabold text-[14px] shadow-lg shadow-[#FC4C02]/25 active:scale-[0.99] transition">
+            Оплатить участие — $${PRICING.stage.usd}
+          </button>
+          <button type="button" onclick="openPaymentModal('bundle', false)" class="w-full py-2.5 rounded-xl bg-[#1C2331] hover:bg-[#252E40] border border-[#2C374B] text-slate-200 font-bold text-[12px] active:scale-[0.99] transition">
+            🔥 Взять все 3 этапа сразу — $${PRICING.bundle.usd} (экономия $7)
+          </button>`;
+      }
+    }
+
+    function openDetailNftLink() {
+      const k = state.detailStageKey || 'run';
+      const s = STAGES[k] || STAGES.run;
+      openExternalLink(getNftUrl(k), `Открываем NFT «${s.medalName}»`);
+    }
+
+    function goToSubmitStage(stageKey) {
+      state.submitStage = stageKey;
+      switchTab('submit');
+    }
+
+    // =========================================================================
+    // ОПЛАТА (МОДАЛКА)
+    // =========================================================================
+    function openPaymentModal(targetKey, openStepRequisites) {
+      state.pendingModalStage = targetKey;
+      const modal = document.getElementById('payment-modal');
+      const stepMethods = document.getElementById('payment-step-methods');
+      const stepReq = document.getElementById('payment-step-requisites');
+      const subEl = document.getElementById('modal-subtitle-text');
+
+      if (!modal) return;
+      modal.classList.remove('hidden');
+
+      if (targetKey === 'bundle') {
+        if (subEl) subEl.textContent = `Триатлон 3 в 1: все этапы • Фикс. $${PRICING.bundle.usd}`;
+        const botName = document.getElementById('bot-stage-name');
+        const botCode = document.getElementById('bot-order-code');
+        const botAmt = document.getElementById('bot-transfer-amount');
+        if (botName) botName.textContent = 'Пакет «Триатлон 3 в 1»';
+        if (botCode) botCode.textContent = '#MD-3032';
+        if (botAmt) botAmt.textContent = fmtKzt(PRICING.bundle.kzt);
+      } else {
+        const s = STAGES[targetKey];
+        if (subEl) subEl.textContent = `${s.title} ${s.distanceLabel} • Фиксированная цена $${PRICING.stage.usd}`;
+        const botName = document.getElementById('bot-stage-name');
+        const botCode = document.getElementById('bot-order-code');
+        const botAmt = document.getElementById('bot-transfer-amount');
+        if (botName) botName.textContent = `${s.title} ${s.distanceLabel} (${s.medalName})`;
+        if (botCode) botCode.textContent = `#${s.orderPrefix}`;
+        if (botAmt) botAmt.textContent = fmtKzt(PRICING.stage.kzt);
+      }
+
+      updatePriceDisplays();
+      updateReceiptModalRoleControls();
+
+      if (openStepRequisites) {
+        stepMethods.classList.add('hidden');
+        stepReq.classList.remove('hidden');
+      } else {
+        stepMethods.classList.remove('hidden');
+        stepReq.classList.add('hidden');
+      }
+    }
+
+    function closePaymentModal() {
+      const modal = document.getElementById('payment-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function openBotCardRequisitesStep() {
+      document.getElementById('payment-step-methods').classList.add('hidden');
+      document.getElementById('payment-step-requisites').classList.remove('hidden');
+      updateReceiptModalRoleControls();
+    }
+
+    function backToPaymentMethods() {
+      document.getElementById('payment-step-requisites').classList.add('hidden');
+      document.getElementById('payment-step-methods').classList.remove('hidden');
+    }
+
     function updateReceiptModalRoleControls() {
       const adminWrap = document.getElementById('admin-approve-payment-wrap');
       const athleteNote = document.getElementById('athlete-wait-payment-note');
       const rateSimBox = document.getElementById('admin-rate-sim-box');
       const adminActive = isAdminMode();
 
-      if (rateSimBox) {
-        rateSimBox.classList.toggle('hidden', !adminActive);
-      }
-      if (!adminWrap || !athleteNote) return;
-
-      if (adminActive) {
-        adminWrap.classList.remove('hidden');
-        athleteNote.classList.add('hidden');
-      } else {
-        adminWrap.classList.add('hidden');
-        athleteNote.classList.remove('hidden');
+      if (rateSimBox) rateSimBox.classList.toggle('hidden', !adminActive);
+      if (adminWrap && athleteNote) {
+        adminWrap.classList.toggle('hidden', !adminActive);
+        athleteNote.classList.toggle('hidden', adminActive);
       }
     }
-// ... existing code ... -->
+
+    function payWithInstantMethod(method) {
+      const target = state.pendingModalStage;
+      const isBundle = target === 'bundle';
+      const keys = isBundle ? ['run', 'swim', 'bike'] : [target];
+      const cfg = isBundle ? PRICING.bundle : PRICING.stage;
+      const label = method === 'GRAM'
+        ? `${calcGram(cfg.usd).toFixed(2)} GRAM`
+        : `${calcStars(cfg.baseStars)} ⭐️`;
+
+      keys.forEach((k) => {
+        state.progress[k].payment = 'paid';
+      });
+      closePaymentModal();
+      showToast(`Оплачено (${label}). Этап открыт!`, method === 'GRAM' ? '💎' : '⭐️');
+      renderStages();
+      if (state.activeTab === 'stage-detail' && state.detailStageKey) renderStageDetail(state.detailStageKey);
+      if (state.activeTab === 'submit') renderSubmitTab();
+    }
+
+    function handleReceiptFileChange(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      state.receiptFileName = file.name;
+      const el = document.getElementById('receipt-filename-label');
+      if (el) el.textContent = `📄 ${file.name}`;
+    }
+
+    function submitCardPaymentReceipt() {
+      const target = state.pendingModalStage;
+      const keys = target === 'bundle' ? ['run', 'swim', 'bike'] : [target];
+      keys.forEach((k) => {
+        if (state.progress[k].payment !== 'paid') {
+          state.progress[k].payment = 'pending';
+        }
+      });
       showToast('Чек отправлен в @medlyapp. Ждём подтверждения.', '📨');
+      renderStages();
+      if (state.activeTab === 'stage-detail' && state.detailStageKey) renderStageDetail(state.detailStageKey);
       if (!isAdminMode()) {
         closePaymentModal();
       }
@@ -916,7 +1639,57 @@
     function simulateAdminApprovePayment() {
       if (!isAdminMode()) return;
       const target = state.pendingModalStage || state.submitStage;
-// ... existing code ... -->
+      const keys = target === 'bundle' ? ['run', 'swim', 'bike'] : [target];
+      keys.forEach((k) => {
+        state.progress[k].payment = 'paid';
+      });
+      closePaymentModal();
+      showToast('Оплата подтверждена (Админ). Этап открыт!', '✅');
+      renderStages();
+      if (state.activeTab === 'stage-detail' && state.detailStageKey) renderStageDetail(state.detailStageKey);
+      if (state.activeTab === 'submit') renderSubmitTab();
+    }
+
+    // =========================================================================
+    // TAB 2: СДАТЬ ТРЕК И АНТИЧИТ
+    // =========================================================================
+    function renderSubmitTab() {
+      const pillsEl = document.getElementById('submit-stage-pills');
+      if (pillsEl) {
+        pillsEl.innerHTML = Object.values(STAGES).map((s) => {
+          const active = state.submitStage === s.key;
+          return `
+            <button type="button" onclick="selectSubmitStage('${s.key}')" class="py-2 rounded-xl text-[12px] font-bold border transition ${active ? 'bg-[#1C2331] border-[#FC4C02] text-white' : 'bg-[#141923] border-[#242D3F] text-slate-400'}">
+              ${s.emoji} ${s.title}
+            </button>`;
+        }).join('');
+      }
+
+      const s = STAGES[state.submitStage];
+      const p = state.progress[s.key];
+      const bannerEl = document.getElementById('submit-status-banner');
+      const formWrap = document.getElementById('submit-form-wrapper');
+      const minBadge = document.getElementById('submit-min-badge');
+      const limitLabel = document.getElementById('telemetry-limit-label');
+
+      if (minBadge) minBadge.textContent = `Мин: ${s.minKm.toFixed(1)} км`;
+      if (limitLabel) limitLabel.textContent = `Лимит: ${s.limitLabel}`;
+
+      if (p.payment === 'unpaid') {
+        bannerEl.innerHTML = `
+          <div class="rounded-2xl bg-[#1C2331] border border-[#334059] p-3.5 flex items-center justify-between gap-3">
+            <div class="text-[12px] text-slate-200 leading-snug">
+              Сначала оплатите участие в этапе <strong>${s.title}</strong>, чтобы открыть сдачу трека.
+            </div>
+            <button type="button" onclick="openPaymentModal('${s.key}', false)" class="px-3 py-2 rounded-xl bg-[#FC4C02] text-white font-extrabold text-[12px] shrink-0">
+              $${PRICING.stage.usd}
+            </button>
+          </div>`;
+        formWrap.classList.add('opacity-50', 'pointer-events-none');
+      } else if (p.payment === 'pending') {
+        bannerEl.innerHTML = `
+          <div class="rounded-2xl bg-amber-950/40 border border-amber-500/40 p-3.5 space-y-2">
+            <div class="text-[12px] font-extrabold text-amber-300">⏳ Чек на проверке у модератора</div>
             <div class="text-[11px] text-slate-300">Как только оплата подтвердится, загрузка трека разблокируется.</div>
             ${isAdminMode() ? `
               <button type="button" onclick="openPaymentModal('${s.key}', true)" class="w-full py-2 rounded-lg bg-amber-400 text-[#111827] font-extrabold text-[11px]">
@@ -944,20 +1717,412 @@
                 </button>
               </div>` : `<div class="text-[10px] text-slate-400">Обычно проверка занимает до 30 минут.</div>`}
           </div>`;
-// ... existing code ... -->
+        formWrap.classList.remove('opacity-50', 'pointer-events-none');
+      } else if (p.status === 'approved') {
+        bannerEl.innerHTML = `
+          <div class="rounded-2xl bg-emerald-950/40 border border-emerald-500/40 p-3.5 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[12px] font-extrabold text-emerald-300">✅ Этап зачтён!</div>
+              <div class="text-[11px] text-slate-200 tabular-nums">${p.dist} км • ${p.paceStr}</div>
+            </div>
+            <button type="button" onclick="openNftModal('${s.key}')" class="px-3 py-2 rounded-xl bg-emerald-500 text-[#0B0E14] font-extrabold text-[11px] shrink-0">
+              Открыть NFT
+            </button>
+          </div>`;
+        formWrap.classList.remove('opacity-50', 'pointer-events-none');
+      } else {
+        bannerEl.innerHTML = '';
+        formWrap.classList.remove('opacity-50', 'pointer-events-none');
+      }
+
       const cheatWrap = document.getElementById('admin-cheat-btn-wrap');
       if (cheatWrap) cheatWrap.classList.toggle('hidden', !isAdminMode());
       recalcTelemetry();
     }
-// ... existing code ... -->
+
+    function selectSubmitStage(key) {
+      state.submitStage = key;
+      renderSubmitTab();
+    }
+
     function applyTrackerPreset(source) {
       if (source === 'cheat' && !isAdminMode()) return;
       const s = STAGES[state.submitStage];
-// ... existing code ... -->
+      const distInput = document.getElementById('input-distance');
+      const durInput = document.getElementById('input-duration');
+
+      if (source === 'cheat') {
+        if (s.key === 'run') { distInput.value = '10.0'; durInput.value = '21:00'; }
+        if (s.key === 'swim') { distInput.value = '2.0'; durInput.value = '12:00'; }
+        if (s.key === 'bike') { distInput.value = '30.0'; durInput.value = '24:00'; }
+        showToast('Подставлена аномальная скорость', '⚠️');
+      } else {
+        if (s.key === 'run') { distInput.value = '10.5'; durInput.value = '52:30'; }
+        if (s.key === 'swim') { distInput.value = '2.1'; durInput.value = '44:00'; }
+        if (s.key === 'bike') { distInput.value = '31.4'; durInput.value = '1:03:00'; }
+        showToast(`Импортировано из ${source}`, '📲');
+      }
+      recalcTelemetry();
+    }
+
+    function parseDurationSec(str) {
+      const parts = String(str || '').trim().split(':').map((x) => parseInt(x, 10));
+      if (parts.some((n) => Number.isNaN(n) || n < 0)) return 0;
+      if (parts.length === 2) return parts[0] * 60 + parts[1];
+      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      return 0;
+    }
+
+    function computePace(stageKey, distKm, totalSec) {
+      const speedKmh = distKm / (totalSec / 3600);
+      if (stageKey === 'bike') return { speedKmh, paceStr: `${speedKmh.toFixed(1)} км/ч` };
+      if (stageKey === 'swim') {
+        const s100 = totalSec / (distKm * 10);
+        const m = Math.floor(s100 / 60);
+        const s = Math.round(s100 % 60);
+        return { speedKmh, paceStr: `${m}:${String(s).padStart(2, '0')} /100м` };
+      }
+      const skm = totalSec / distKm;
+      const m = Math.floor(skm / 60);
+      const s = Math.round(skm % 60);
+      return { speedKmh, paceStr: `${m}:${String(s).padStart(2, '0')} /км` };
+    }
+
+    function recalcTelemetry() {
+      const s = STAGES[state.submitStage];
+      const dist = parseFloat(document.getElementById('input-distance').value);
+      const sec = parseDurationSec(document.getElementById('input-duration').value);
+      const paceEl = document.getElementById('telemetry-pace');
+      const pillEl = document.getElementById('telemetry-status-pill');
+      const needle = document.getElementById('telemetry-needle');
+
+      if (!dist || dist <= 0 || sec <= 0) {
+        paceEl.textContent = '—';
+        pillEl.textContent = 'Введите данные';
+        pillEl.className = 'px-2.5 py-1 rounded-full bg-[#1C2331] text-slate-400 text-[10px] font-extrabold';
+        needle.style.marginLeft = '0%';
+        return;
+      }
+
+      const { speedKmh, paceStr } = computePace(s.key, dist, sec);
+      paceEl.textContent = `${paceStr} (${speedKmh.toFixed(1)} км/ч)`;
+
+      const pct = Math.min(98, Math.max(2, (speedKmh / (s.maxSpeedKmh / 0.7)) * 100));
+      needle.style.marginLeft = `${pct}%`;
+
+      if (dist < s.minKm) {
+        pillEl.textContent = `Мин. ${s.minKm} км`;
+        pillEl.className = 'px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-extrabold';
+      } else if (speedKmh > s.maxSpeedKmh) {
+        pillEl.textContent = '⚠️ Аномалия';
+        pillEl.className = 'px-2.5 py-1 rounded-full bg-red-500/20 text-red-400 text-[10px] font-extrabold';
+      } else {
+        pillEl.textContent = '✅ Темп в норме';
+        pillEl.className = 'px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold';
+      }
+    }
+
+    function selectProofType(type) {
+      state.proofType = type;
+      const pBtn = document.getElementById('proof-type-photo');
+      const cBtn = document.getElementById('proof-type-circle');
+      if (type === 'photo') {
+        pBtn.className = 'py-2.5 px-3 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1.5 transition bg-[#1C2331] border-[#FC4C02] text-white';
+        cBtn.className = 'py-2.5 px-3 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1.5 transition bg-[#0D1118] border-[#242D3F] text-slate-400';
+      } else {
+        cBtn.className = 'py-2.5 px-3 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1.5 transition bg-[#1C2331] border-[#FC4C02] text-white';
+        pBtn.className = 'py-2.5 px-3 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1.5 transition bg-[#0D1118] border-[#242D3F] text-slate-400';
+      }
+    }
+
+    function handleProofFileSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      state.proofFileName = file.name;
+      const lbl = document.getElementById('proof-file-label');
+      if (lbl) lbl.textContent = `📎 ${file.name}`;
+    }
+
+    function submitTrackResult() {
+      const s = STAGES[state.submitStage];
+      const p = state.progress[s.key];
+      if (p.payment !== 'paid') {
+        openPaymentModal(s.key, false);
+        return;
+      }
+
+      const dist = parseFloat(document.getElementById('input-distance').value);
+      const sec = parseDurationSec(document.getElementById('input-duration').value);
+      if (!dist || dist < s.minKm || sec <= 0) {
+        showToast(`Укажите корректную дистанцию (от ${s.minKm} км) и время`, '⚠️');
+        return;
+      }
+
+      const { speedKmh, paceStr } = computePace(s.key, dist, sec);
+      p.dist = dist;
+      p.sec = sec;
+      p.speed = speedKmh;
+      p.paceStr = paceStr;
+      p.cheat = speedKmh > s.maxSpeedKmh;
+      p.proof = state.proofFileName || (state.proofType === 'circle' ? 'Видео-кружок' : 'Скриншот');
+      p.status = 'pending';
+
+      showToast(p.cheat ? 'Отправлено (отмечен подозрительный темп)' : 'Трек отправлен на проверку!', p.cheat ? '⚠️' : '📨');
+      renderSubmitTab();
+      renderStages();
+    }
+
     function moderateStage(stageKey, approve) {
       if (!isAdminMode()) return;
       const p = state.progress[stageKey];
-// ... existing code ... -->
+      if (approve) {
+        p.status = 'approved';
+        showToast(`Этап «${STAGES[stageKey].title}» зачтён!`, '🎉');
+      } else {
+        p.status = 'none';
+        showToast('Трек отклонён (Админ)', '❌');
+      }
+      renderSubmitTab();
+      renderStages();
+      renderProfile();
+    }
+
+    // =========================================================================
+    // TAB 3: ЛИДЕРБОРД
+    // =========================================================================
+    function setLeaderboardStage(stageKey) {
+      state.lbStage = stageKey;
+      ['run', 'swim', 'bike'].forEach((k) => {
+        const btn = document.getElementById(`lb-tab-${k}`);
+        if (!btn) return;
+        btn.className = k === stageKey
+          ? 'py-2 rounded-lg text-[12px] font-bold transition bg-[#FC4C02] text-white'
+          : 'py-2 rounded-lg text-[12px] font-bold transition text-slate-400 hover:text-white';
+      });
+      const sub = document.getElementById('lb-stage-subtitle');
+      if (sub) sub.textContent = `Сегмент: ${STAGES[stageKey].title} ${STAGES[stageKey].distanceLabel}`;
+      renderLeaderboard();
+    }
+
+    function setLeaderboardSort(mode) {
+      state.lbSort = mode;
+      const pBtn = document.getElementById('lb-sort-pace');
+      const dBtn = document.getElementById('lb-sort-distance');
+      if (mode === 'pace') {
+        pBtn.className = 'px-2.5 py-1 rounded-full bg-[#242D3F] text-white transition';
+        dBtn.className = 'px-2.5 py-1 rounded-full text-slate-400 transition';
+      } else {
+        dBtn.className = 'px-2.5 py-1 rounded-full bg-[#242D3F] text-white transition';
+        pBtn.className = 'px-2.5 py-1 rounded-full text-slate-400 transition';
+      }
+      renderLeaderboard();
+    }
+
+    function renderLeaderboard() {
+      const k = state.lbStage;
+      const entries = [...LEADERBOARD_SEED[k]];
+      const my = state.progress[k];
+      if (my.status === 'approved') {
+        const doneCount = Object.keys(STAGES).filter((key) => state.progress[key].status === 'approved').length;
+        entries.push({
+          name: `${state.userProfile.name} (Вы)`,
+          handle: state.userProfile.handle,
+          dist: my.dist,
+          sec: my.sec,
+          speed: my.speed,
+          paceStr: my.paceStr,
+          isIron: doneCount === 3,
+          isMe: true,
+        });
+      }
+
+      entries.sort((a, b) => state.lbSort === 'pace' ? b.speed - a.speed : b.dist - a.dist);
+
+      const podiumEl = document.getElementById('lb-podium');
+      const order = [entries[1], entries[0], entries[2]];
+      const heights = ['h-20', 'h-24', 'h-16'];
+      const medals = ['🥈', '🥇', '🥉'];
+      if (podiumEl) {
+        podiumEl.innerHTML = order.map((e, idx) => {
+          if (!e) return `<div></div>`;
+          return `
+            <div class="text-center flex flex-col items-center">
+              <div class="text-[11px] font-extrabold text-white truncate max-w-full px-1">${e.name}</div>
+              <div class="text-[10px] text-slate-400 tabular-nums mb-1">${e.paceStr}</div>
+              <div class="w-full ${heights[idx]} rounded-t-xl ${idx === 1 ? 'bg-amber-400/20 border-amber-400/40' : 'bg-[#1C2331] border-[#2C374B]'} border border-b-0 flex flex-col items-center justify-center">
+                <span class="text-lg">${medals[idx]}</span>
+                <span class="text-[10px] font-bold text-slate-300 tabular-nums">${e.dist.toFixed(1)} км</span>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      const rowsEl = document.getElementById('lb-rows');
+      if (rowsEl) {
+        rowsEl.innerHTML = entries.map((e, i) => `
+          <div class="grid grid-cols-12 items-center px-3 py-2.5 text-[12px] ${e.isMe ? 'bg-[#FC4C02]/10' : ''}">
+            <div class="col-span-1 font-extrabold text-slate-400 tabular-nums">${i + 1}</div>
+            <div class="col-span-5 min-w-0">
+              <div class="font-bold text-white truncate">${e.name} ${e.isIron ? '🏆' : ''}</div>
+              <div class="text-[10px] text-slate-500 truncate">${e.handle}</div>
+            </div>
+            <div class="col-span-3 text-right font-bold text-slate-200 tabular-nums">${e.dist.toFixed(1)} км</div>
+            <div class="col-span-3 text-right font-extrabold text-sky-400 tabular-nums">${e.paceStr}</div>
+          </div>`).join('');
+      }
+    }
+
+    // =========================================================================
+    // TAB 4: ПРОФИЛЬ И NFT-МОДАЛКА
+    // =========================================================================
+    function renderProfile() {
+      const doneKeys = Object.keys(STAGES).filter((k) => state.progress[k].status === 'approved');
+      const totalKm = doneKeys.reduce((acc, k) => acc + (state.progress[k].dist || 0), 0);
+
+      document.getElementById('profile-avatar-initials').textContent = state.userProfile.initials;
+      document.getElementById('profile-name').textContent = state.userProfile.name;
+      document.getElementById('profile-username').textContent = state.userProfile.handle;
+
+      const statKm = document.getElementById('profile-stat-km');
+      const statStages = document.getElementById('profile-stat-stages');
+      const statNfts = document.getElementById('profile-stat-nfts');
+      if (statKm) statKm.textContent = totalKm.toFixed(1);
+      if (statStages) statStages.textContent = `${doneKeys.length} / 3`;
+      if (statNfts) statNfts.textContent = String(doneKeys.length);
+
+      const ironBadge = document.getElementById('profile-iron-badge');
+      if (ironBadge) ironBadge.classList.toggle('hidden', doneKeys.length < 3);
+
+      document.getElementById('iron-progress-label').textContent = `${doneKeys.length} / 3`;
+      document.getElementById('iron-progress-bar').style.width = `${(doneKeys.length / 3) * 100}%`;
+
+      ['run', 'swim', 'bike'].forEach((k) => {
+        const slot = document.getElementById(`iron-slot-${k}`);
+        if (!slot) return;
+        slot.className = state.progress[k].status === 'approved'
+          ? 'relative z-10 w-10 h-10 rounded-full bg-amber-400/20 border-2 border-amber-400 flex items-center justify-center text-sm shadow-lg shadow-amber-400/20'
+          : 'relative z-10 w-10 h-10 rounded-full bg-[#1C2331] border-2 border-[#334059] flex items-center justify-center text-sm opacity-60';
+      });
+
+      const statusEmoji = document.getElementById('profile-status-emoji');
+      const statusLine = document.getElementById('profile-status-line');
+      if (state.wornStatusKey) {
+        const ws = STAGES[state.wornStatusKey];
+        statusEmoji.textContent = ws.emoji;
+        statusEmoji.classList.remove('hidden');
+        statusLine.textContent = `Статус: ${ws.medalName}`;
+        statusLine.classList.remove('hidden');
+      } else {
+        statusEmoji.classList.add('hidden');
+        statusLine.classList.add('hidden');
+      }
+
+      const grid = document.getElementById('profile-nft-grid');
+      if (grid) {
+        grid.innerHTML = Object.values(STAGES).map((s) => {
+          const unlocked = state.progress[s.key].status === 'approved';
+          const shortLink = formatShortNftLink(getNftUrl(s.key));
+          return `
+            <button type="button" onclick="openNftModal('${s.key}')" class="rounded-2xl bg-[#141923] border border-[#242D3F] overflow-hidden text-left active:scale-95 transition">
+              <div class="${s.bgClass} relative p-4 flex items-center justify-center h-32">
+                <div class="absolute inset-0 nft-pattern-overlay"></div>
+                <div class="relative z-10 w-20 h-20 ${unlocked ? 'medal-float' : 'opacity-45 grayscale'}">${getMedalSvg(s.key)}</div>
+                <span class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-black/50 text-[9px] font-bold text-white">${unlocked ? 'Владею' : 'Пул'}</span>
+              </div>
+              <div class="p-2.5">
+                <div class="text-[12px] font-extrabold text-white truncate">${s.medalName}</div>
+                <div class="text-[10px] text-slate-400 truncate">${s.title} • ${s.floorTon}</div>
+                <div class="text-[10px] text-sky-400 font-semibold truncate mt-0.5">${shortLink}</div>
+              </div>
+            </button>`;
+        }).join('');
+      }
+    }
+
+    function openNftModal(stageKey) {
+      state.activeNftKey = stageKey;
+      const s = STAGES[stageKey];
+      const unlocked = state.progress[stageKey].status === 'approved';
+      const nftUrl = getNftUrl(stageKey);
+
+      document.getElementById('nft-modal-bg').className = `relative p-6 flex flex-col items-center justify-center ${s.bgClass}`;
+      document.getElementById('nft-modal-svg').innerHTML = getMedalSvg(stageKey);
+      document.getElementById('nft-modal-link-text').textContent = formatShortNftLink(nftUrl);
+      document.getElementById('nft-modal-title').textContent = s.medalName;
+      document.getElementById('nft-modal-subtitle').textContent = `Victory Medal • №${s.nftNumber}`;
+      document.getElementById('nft-meta-owner').textContent = unlocked ? `${state.userProfile.handle} (Вы)` : '@medlyapp (Пул)';
+      document.getElementById('nft-meta-model').textContent = `${s.medalName} (${s.rarity})`;
+      document.getElementById('nft-meta-bg').textContent = s.bgName;
+      document.getElementById('nft-meta-pattern').textContent = s.patternName;
+      document.getElementById('nft-meta-floor').textContent = `~${s.floorTon}`;
+
+      document.getElementById('nft-modal').classList.remove('hidden');
+    }
+
+    function closeNftModal() {
+      document.getElementById('nft-modal').classList.add('hidden');
+    }
+
+    function copyNftLink() {
+      const k = state.activeNftKey || 'run';
+      copyTextToClipboard(getNftUrl(k), 'Ссылка на NFT скопирована');
+    }
+
+    function openCurrentNftLink() {
+      const k = state.activeNftKey || 'run';
+      const s = STAGES[k] || STAGES.run;
+      openExternalLink(getNftUrl(k), `Открываем NFT «${s.medalName}»`);
+    }
+
+    function wearCurrentNftAsStatus() {
+      const k = state.activeNftKey;
+      if (!k) return;
+      if (state.progress[k].status !== 'approved') {
+        showToast('Сначала завершите этап, чтобы надеть медаль', '🔒');
+        return;
+      }
+      state.wornStatusKey = k;
+      closeNftModal();
+      renderProfile();
+      showToast(`Статус «${STAGES[k].medalName}» надет!`, '✨');
+    }
+
+    function withdrawCurrentNft() {
+      const k = state.activeNftKey;
+      if (!k) return;
+      if (state.progress[k].status !== 'approved') {
+        showToast('Медаль пока в пуле — завершите дистанцию', '🔒');
+        return;
+      }
+      state.progress[k].withdrawn = true;
+      showToast('Запрос на вывод NFT отправлен в @medlyapp', '📤');
+    }
+
+    function sellOnBubblReferral() {
+      openExternalLink(BUBBL_REFERRAL_URL, 'Открываем маркетплейс Bubble');
+    }
+
+    function openInfoModal() {
+      updatePriceDisplays();
+      document.getElementById('info-modal').classList.remove('hidden');
+    }
+
+    function closeInfoModal() {
+      document.getElementById('info-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // ИНИЦИАЛИЗАЦИЯ TELEGRAM WEB APP
+    // =========================================================================
+    function initTelegramWebApp() {
+      const tg = window.Telegram && window.Telegram.WebApp;
+      if (!tg) return;
+      try {
+        tg.ready();
+        tg.expand();
+        const mockBar = document.getElementById('mock-tg-bar');
+        if (mockBar) mockBar.classList.add('hidden');
+
         const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
         if (user && user.first_name) {
           const fullName = [user.first_name, user.last_name].filter(Boolean).join(' ');
@@ -966,7 +2131,6 @@
           state.userProfile.initials = (user.first_name[0] + (user.last_name ? user.last_name[0] : '')).toUpperCase();
         }
 
-        // Показываем переключатель «Атлет / Админ» только владельцу ADMIN_ID
         const roleSwitcher = document.getElementById('role-switcher');
         if (user && Number(user.id) === ADMIN_ID) {
           state.isAdminUser = true;
