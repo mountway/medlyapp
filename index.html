@@ -34,7 +34,6 @@
       padding: 14px 14px 96px;
     }
 
-    /* ОБНОВЛЁННАЯ ШАПКА */
     .topbar {
       display: flex;
       align-items: center;
@@ -107,11 +106,6 @@
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      transition: background 0.15s ease, transform 0.12s ease;
-    }
-    .icon-btn:active {
-      background: rgba(255, 255, 255, 0.12);
-      transform: scale(0.95);
     }
 
     .card {
@@ -177,7 +171,6 @@
       gap: 4px;
     }
 
-    /* СТРОКА "ДРУЗЬЯ" В ПРОФИЛЕ */
     .friends-entry {
       width: 100%;
       display: flex;
@@ -193,12 +186,7 @@
       margin-bottom: 12px;
       text-align: left;
     }
-    .friends-entry:active { transform: scale(0.99); }
-    .friends-entry-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
+    .friends-entry-left { display: flex; align-items: center; gap: 11px; }
     .friends-icon {
       width: 40px;
       height: 40px;
@@ -236,8 +224,6 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      position: relative;
-      z-index: 1;
     }
     .tag {
       display: inline-flex;
@@ -269,8 +255,6 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-top: 14px;
-      position: relative;
-      z-index: 1;
     }
     .medal-trio-item {
       background: rgba(11, 14, 20, 0.42);
@@ -312,15 +296,11 @@
       margin-bottom: 12px;
       border: 1px solid rgba(255,255,255,0.14);
       cursor: pointer;
-      position: relative;
-      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      transition: transform 0.14s ease;
     }
-    .stage-banner:active { transform: scale(0.985); }
     .stage-run { background: linear-gradient(130deg, #7c2d12 0%, #ea580c 60%, #f59e0b 100%); }
     .stage-swim { background: linear-gradient(130deg, #0c4a6e 0%, #0284c7 60%, #38bdf8 100%); }
     .stage-bike { background: linear-gradient(130deg, #4c1d95 0%, #be123c 60%, #fb7185 100%); }
@@ -335,27 +315,17 @@
       font-size: 11px;
       font-weight: 700;
     }
-    .stage-nft-row {
-      margin-top: 10px;
-      font-size: 12px;
-      font-weight: 600;
-    }
+    .stage-nft-row { margin-top: 10px; font-size: 12px; font-weight: 600; }
     .stage-medal-box {
       width: 96px;
       height: 96px;
       border-radius: 18px;
-      position: relative;
       overflow: hidden;
       flex-shrink: 0;
       border: 1px solid rgba(255,255,255,0.28);
       background: rgba(11, 14, 20, 0.35);
     }
-    .stage-medal-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .stage-medal-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .detail-hero {
       border-radius: 22px;
@@ -371,18 +341,11 @@
       margin: 0 auto 14px;
       border-radius: 24px;
       overflow: hidden;
-      position: relative;
       border: 1px solid var(--border);
       background: var(--surface-2);
     }
-    .detail-medal-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .detail-medal-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    /* ПРОФИЛЬ: 2 В РЯД */
     .nft-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -402,15 +365,9 @@
       aspect-ratio: 1 / 1;
       border-radius: 14px;
       overflow: hidden;
-      position: relative;
       background: var(--bg);
     }
-    .nft-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .nft-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .nft-title { font-size: 14px; font-weight: 800; line-height: 1.2; }
     .nft-sub { font-size: 11px; color: var(--muted); }
     .nft-status {
@@ -430,12 +387,7 @@
       color: #86efac;
     }
 
-    /* ЛИДЕРБОРД И СПИСОК ДРУЗЕЙ */
-    .lb-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .lb-list { display: flex; flex-direction: column; gap: 10px; }
     .lb-row {
       display: flex;
       align-items: center;
@@ -445,14 +397,7 @@
       background: linear-gradient(90deg, rgba(28, 35, 49, 0.96), rgba(20, 25, 35, 0.96));
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .lb-rank {
-      width: 24px;
-      text-align: center;
-      font-size: 15px;
-      font-weight: 900;
-      color: #cbd5e1;
-      flex-shrink: 0;
-    }
+    .lb-rank { width: 24px; text-align: center; font-size: 15px; font-weight: 900; color: #cbd5e1; flex-shrink: 0; }
     .lb-rank.top1 { color: #fbbf24; }
     .lb-rank.top2 { color: #e2e8f0; }
     .lb-rank.top3 { color: #f59e0b; }
@@ -467,22 +412,9 @@
       color: #fff;
       flex-shrink: 0;
     }
-    .lb-info {
-      flex: 1;
-      min-width: 0;
-    }
-    .lb-name {
-      font-size: 14px;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .lb-sub {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .lb-info { flex: 1; min-width: 0; }
+    .lb-name { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lb-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .together-badge {
       display: inline-flex;
       align-items: center;
@@ -496,12 +428,7 @@
       font-size: 10px;
       font-weight: 700;
     }
-    .lb-medals {
-      display: flex;
-      align-items: center;
-      margin-right: 2px;
-      flex-shrink: 0;
-    }
+    .lb-medals { display: flex; align-items: center; margin-right: 2px; flex-shrink: 0; }
     .lb-medal-icon {
       width: 28px;
       height: 28px;
@@ -512,10 +439,7 @@
       background: var(--surface-2);
     }
     .lb-medal-icon:first-child { margin-left: 0; }
-    .lb-medal-icon.pending {
-      opacity: 0.28;
-      filter: grayscale(1);
-    }
+    .lb-medal-icon.pending { opacity: 0.28; filter: grayscale(1); }
     .lb-score {
       padding: 6px 10px;
       border-radius: 12px;
@@ -527,11 +451,7 @@
       flex-shrink: 0;
     }
 
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-    }
+    .btn-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
     .btn-primary {
       width: 100%;
       padding: 14px 16px;
@@ -700,7 +620,6 @@
       <button class="icon-btn" id="help-btn" title="Правила">?</button>
     </div>
 
-    <!-- ВКЛАДКА 1: ЭТАПЫ -->
     <section id="tab-stages" class="tab-section active">
       <div class="card">
         <div class="progress-row">
@@ -746,7 +665,6 @@
       </div>
     </section>
 
-    <!-- СТРАНИЦА ДЕТАЛЕЙ ЭТАПА -->
     <section id="tab-stage-detail" class="tab-section">
       <div style="display:flex;gap:8px;margin-bottom:12px;">
         <button class="link-chip" id="back-to-stages-btn">← Назад к этапам</button>
@@ -754,7 +672,6 @@
       <div id="stage-detail-content"></div>
     </section>
 
-    <!-- ВКЛАДКА 2: СДАТЬ ТРЕК -->
     <section id="tab-submit" class="tab-section">
       <div class="card">
         <div style="font-size:18px;font-weight:800;margin-bottom:10px;">Сдать трек на проверку</div>
@@ -774,7 +691,6 @@
       </div>
     </section>
 
-    <!-- ВКЛАДКА 3: ЛИДЕРБОРД -->
     <section id="tab-leaderboard" class="tab-section">
       <div class="section-head" style="margin-bottom:12px;">
         <div class="section-title">Рейтинг сезона</div>
@@ -783,7 +699,6 @@
       <div class="lb-list" id="leaderboard-list"></div>
     </section>
 
-    <!-- ВКЛАДКА 4: ПРОФИЛЬ -->
     <section id="tab-profile" class="tab-section">
       <div class="card">
         <div style="font-size:18px;font-weight:800;" id="profile-name">Участник Medly</div>
@@ -817,7 +732,6 @@
       </div>
     </section>
 
-    <!-- ЭКРАН: ДРУЗЬЯ (РЕФЕРАЛЬНАЯ ПРОГРАММА БЕЗ ДЕНЕГ) -->
     <section id="tab-friends" class="tab-section">
       <div style="display:flex;gap:8px;margin-bottom:12px;">
         <button class="link-chip" id="back-to-profile-btn">← Назад в профиль</button>
@@ -844,7 +758,6 @@
     </section>
   </div>
 
-  <!-- МОДАЛКА ОПЛАТЫ -->
   <div class="modal-backdrop" id="pay-modal">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -881,7 +794,6 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА ПРАВИЛ -->
   <div class="modal-backdrop" id="help-modal">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -898,7 +810,6 @@
     </div>
   </div>
 
-  <!-- НИЖНЯЯ НАВИГАЦИЯ -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="tab-stages"><span>⭐</span><span>Этапы</span></button>
     <button class="nav-btn" data-tab="tab-submit"><span>⬆</span><span>Сдать трек</span></button>
@@ -917,6 +828,7 @@
 
     const CHANNEL_URL = "https://t.me/medlyclub";
     const BOT_USERNAME = "medlyapp";
+    const API_URL = "https://medly-bot.onrender.com/api/action";
     const GRAM_USD = 0.754;
     const USD_KZT = 500;
 
@@ -968,7 +880,6 @@
       { rank: 3, name: "Айгерим М.", initials: "АМ", bg: "linear-gradient(135deg,#7c5cff,#ec4899)", km: "12.0 км", done: ["run"] }
     ];
 
-    /* Данные пригласившего и команды (будут подтягиваться из бота при подключении API) */
     const INVITER = {
       name: "Азиз (Алматы)",
       initials: "АЗ",
@@ -989,8 +900,12 @@
       currentStageId: "run"
     };
 
+    function getUser() {
+      return tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+    }
+
     function getUserId() {
-      const user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+      const user = getUser();
       return user ? String(user.id) : "demo";
     }
 
@@ -1003,7 +918,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
     function openExternal(url) {
@@ -1209,23 +1124,39 @@
       document.getElementById("pay-modal").classList.add("open");
     }
 
-    function sendOrderToBot(method) {
-      const payload = JSON.stringify({
-        type: "payment_request",
-        code: state.pendingOrder.code,
-        price_usd: state.pendingOrder.priceUsd,
-        method
-      });
-      if (tg && tg.sendData) {
-        tg.sendData(payload);
-      } else {
-        showToast(`Заявка (${method}) готова для бота @${BOT_USERNAME}`);
-      }
+    async function sendOrderToBot(method) {
+      const user = getUser();
       document.getElementById("pay-modal").classList.remove("open");
+
+      if (!user) {
+        showToast("Открой приложение внутри Telegram");
+        return;
+      }
+
+      showToast("Формируем заявку...");
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: "payment_request",
+            user_id: user.id,
+            full_name: [user.first_name, user.last_name].filter(Boolean).join(" ") || "Участник",
+            username: user.username || "",
+            code: state.pendingOrder.code,
+            price_usd: state.pendingOrder.priceUsd,
+            method
+          })
+        });
+        const data = await res.json();
+        showToast(data.ok ? (data.message || "Заявка отправлена в бот!") : (data.error || "Ошибка отправки"));
+      } catch {
+        showToast("Нет связи с сервером бота");
+      }
     }
 
     function renderProfile() {
-      const user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+      const user = getUser();
       if (user) {
         document.getElementById("profile-name").textContent = [user.first_name, user.last_name].filter(Boolean).join(" ") || "Участник Medly";
         document.getElementById("profile-handle").textContent = user.username ? `@${user.username}` : `ID ${user.id}`;
@@ -1291,7 +1222,7 @@
     document.getElementById("pay-card").addEventListener("click", () => sendOrderToBot("card_kzt"));
     document.getElementById("pay-stars").addEventListener("click", () => sendOrderToBot("stars"));
 
-    document.getElementById("submit-track-btn").addEventListener("click", () => {
+    document.getElementById("submit-track-btn").addEventListener("click", async () => {
       const stageId = document.getElementById("submit-stage").value;
       const km = parseFloat(document.getElementById("submit-km").value || "0");
       const minutes = parseFloat(document.getElementById("submit-min").value || "0");
@@ -1300,16 +1231,42 @@
         showToast("Укажи дистанцию и время");
         return;
       }
-      state.completedStages.add(stageId);
-      document.getElementById("stat-km").textContent = `${km.toFixed(1)} км`;
-      renderStages();
-      renderProfile();
-      renderLeaderboard();
-      renderFriends();
-      if (tg && tg.sendData) {
-        tg.sendData(JSON.stringify({ type: "track_submit", stage: stageId, km, minutes, link }));
+
+      const user = getUser();
+      if (!user) {
+        showToast("Открой приложение внутри Telegram");
+        return;
       }
-      showToast("Трек отправлен на проверку");
+
+      showToast("Отправляем трек...");
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: "track_submit",
+            user_id: user.id,
+            full_name: [user.first_name, user.last_name].filter(Boolean).join(" ") || "Участник",
+            username: user.username || "",
+            stage: stageId,
+            km,
+            minutes,
+            link
+          })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          state.completedStages.add(stageId);
+          document.getElementById("stat-km").textContent = `${km.toFixed(1)} км`;
+          renderStages();
+          renderProfile();
+          renderLeaderboard();
+          renderFriends();
+        }
+        showToast(data.ok ? (data.message || "Трек отправлен!") : (data.error || "Ошибка отправки"));
+      } catch {
+        showToast("Нет связи с сервером бота");
+      }
     });
 
     renderBundleTrio();
