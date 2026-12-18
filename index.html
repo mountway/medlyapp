@@ -15,8 +15,6 @@
       --muted: #9aa6b8;
       --accent: #ff6b2c;
       --accent-2: #7c5cff;
-      --ok: #22c55e;
-      --warn: #f59e0b;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -136,8 +134,12 @@
       border: 1px solid var(--border);
       color: var(--text);
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12px;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .bundle-banner {
@@ -149,13 +151,6 @@
       background: linear-gradient(125deg, #5b21b6 0%, #7c3aed 45%, #ea580c 100%);
       border: 1px solid rgba(255,255,255,0.16);
       cursor: pointer;
-    }
-    .bundle-banner::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.14) 50%, transparent 65%);
-      pointer-events: none;
     }
     .bundle-top {
       display: flex;
@@ -171,7 +166,7 @@
       gap: 5px;
       padding: 5px 10px;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.28);
+      background: rgba(0, 0, 0, 0.3);
       font-size: 11px;
       font-weight: 700;
       margin-bottom: 8px;
@@ -189,23 +184,37 @@
       cursor: pointer;
       flex-shrink: 0;
     }
-    .medal-fan {
-      display: flex;
-      align-items: center;
+
+    .medal-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 14px;
       position: relative;
       z-index: 1;
     }
-    .medal-mini {
-      padding: 5px 10px;
-      border-radius: 12px;
+    .medal-trio-item {
       background: rgba(11, 14, 20, 0.45);
-      border: 1px solid rgba(255,255,255,0.22);
-      font-size: 12px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 14px;
+      padding: 6px;
+      text-align: center;
+    }
+    .medal-trio-item img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      background: var(--surface-2);
+    }
+    .medal-trio-label {
+      font-size: 11px;
       font-weight: 700;
-      text-decoration: none;
-      color: #fff;
+      margin-top: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .section-head {
@@ -219,36 +228,132 @@
 
     .stage-banner {
       border-radius: 22px;
-      padding: 18px;
+      padding: 16px;
       margin-bottom: 12px;
       border: 1px solid rgba(255,255,255,0.14);
       cursor: pointer;
       position: relative;
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       transition: transform 0.14s ease;
     }
     .stage-banner:active { transform: scale(0.985); }
     .stage-run { background: linear-gradient(130deg, #7c2d12 0%, #ea580c 60%, #f59e0b 100%); }
     .stage-swim { background: linear-gradient(130deg, #0c4a6e 0%, #0284c7 60%, #38bdf8 100%); }
     .stage-bike { background: linear-gradient(130deg, #4c1d95 0%, #be123c 60%, #fb7185 100%); }
+    .stage-main { flex: 1; min-width: 0; }
     .stage-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; opacity: 0.9; text-transform: uppercase; }
-    .stage-name { font-size: 26px; font-weight: 900; margin-top: 2px; }
-    .stage-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .stage-name { font-size: 24px; font-weight: 900; margin-top: 2px; }
+    .stage-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .chip {
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
-      background: rgba(11, 14, 20, 0.35);
-      font-size: 12px;
+      background: rgba(11, 14, 20, 0.38);
+      font-size: 11px;
       font-weight: 700;
     }
     .stage-nft-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 12px;
+      margin-top: 10px;
       font-size: 12px;
       font-weight: 600;
+    }
+    .stage-medal-box {
+      width: 96px;
+      height: 96px;
+      border-radius: 18px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(11, 14, 20, 0.35);
+    }
+    .stage-medal-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .badge-bubble {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #c8f55d;
+      color: #0b0e14;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+
+    .detail-hero {
+      border-radius: 22px;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .detail-medal-frame {
+      width: 100%;
+      max-width: 280px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto 14px;
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .detail-medal-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .nft-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .nft-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .nft-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      background: var(--bg);
+    }
+    .nft-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .nft-title { font-size: 12px; font-weight: 800; line-height: 1.2; }
+    .nft-sub { font-size: 10px; color: var(--muted); }
+    .nft-floor {
+      margin-top: auto;
+      padding: 6px 8px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.06);
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      color: var(--text);
+      text-decoration: none;
     }
 
     .btn-primary {
@@ -441,11 +546,7 @@
           </div>
           <button class="price-btn" id="bundle-pay-btn">$32</button>
         </div>
-        <div class="medal-fan">
-          <a class="medal-mini" href="https://t.me/nft/VictoryMedal-103296" target="_blank" rel="noopener">🏃 Finish Line ↗</a>
-          <a class="medal-mini" href="https://t.me/nft/VictoryMedal-11545" target="_blank" rel="noopener">🏊 Top Swimmer ↗</a>
-          <a class="medal-mini" href="https://t.me/nft/VictoryMedal-73338" target="_blank" rel="noopener">🚴 Great Athlete ↗</a>
-        </div>
+        <div class="medal-trio" id="bundle-trio"></div>
       </div>
 
       <div class="section-head">
@@ -456,7 +557,7 @@
       <div id="stages-list"></div>
 
       <div class="notice-box">
-        🛡 Античит проверяет средний темп по данным трекеров (Strava / Garmin / Zwift). NFT-медаль выдаётся после зачёта дистанции. Фон и узор подарка выпадают случайно при выдаче.
+        🛡 Античит проверяет средний темп по трекерам (Strava / Garmin / Zwift). Фон и узор подарка выпадают рандомно при выдаче.
       </div>
     </section>
 
@@ -516,8 +617,8 @@
       </div>
 
       <div class="card">
-        <div style="font-size:15px;font-weight:800;margin-bottom:10px;">Коллекция подарков Telegram</div>
-        <div id="profile-nft-list"></div>
+        <div style="font-size:15px;font-weight:800;margin-bottom:10px;">Витрина Victory Medals (Bubble)</div>
+        <div class="nft-grid" id="profile-nft-list"></div>
       </div>
     </section>
   </div>
@@ -607,10 +708,12 @@
         distance: "от 10 км",
         priceUsd: 13,
         medalName: "Finish Line",
+        giftId: "103296",
         floorTon: "8.02 TON",
+        imgUrl: "https://nft.fragment.com/gift/victorymedal-103296.medium.jpg",
         nftUrl: "https://t.me/nft/VictoryMedal-103296",
         bubblUrl: "https://t.me/bubbl/app?startapp=gift-947863",
-        description: "Онлайн-забег на дистанции от 10 км. Допускаются уличные треки, манеж и беговая дорожка с подтверждением в трекере."
+        description: "Онлайн-забег от 10 км. Допускаются уличные треки, манеж и беговая дорожка с подтверждением в трекере."
       },
       {
         id: "swim",
@@ -620,7 +723,9 @@
         distance: "от 2 км",
         priceUsd: 13,
         medalName: "Top Swimmer",
+        giftId: "11545",
         floorTon: "9.45 TON",
+        imgUrl: "https://nft.fragment.com/gift/victorymedal-11545.medium.jpg",
         nftUrl: "https://t.me/nft/VictoryMedal-11545",
         bubblUrl: "https://t.me/bubbl/app?startapp=gift-2133631",
         description: "Дистанция от 2 км в бассейне или на открытой воде. Фиксируется часами или протоколом заплыва."
@@ -633,7 +738,9 @@
         distance: "от 30 км",
         priceUsd: 13,
         medalName: "Great Athlete",
+        giftId: "73338",
         floorTon: "11.20 TON",
+        imgUrl: "https://nft.fragment.com/gift/victorymedal-73338.medium.jpg",
         nftUrl: "https://t.me/nft/VictoryMedal-73338",
         bubblUrl: "https://t.me/bubbl/app?startapp=gift-948787",
         description: "Заезд от 30 км на шоссе, гравийнике или велостанке (Zwift / Rouvy / TrainerRoad)."
@@ -676,20 +783,34 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function renderBundleTrio() {
+      document.getElementById("bundle-trio").innerHTML = STAGES.map((st) => `
+        <a class="medal-trio-item" href="${st.nftUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+          <img src="${st.imgUrl}" alt="${st.medalName}" loading="lazy" onerror="this.style.opacity='0.25'" />
+          <div class="medal-trio-label">${st.medalName}</div>
+        </a>
+      `).join("");
+    }
+
     function renderStages() {
       const list = document.getElementById("stages-list");
       list.innerHTML = STAGES.map((st) => `
         <div class="stage-banner ${st.cssClass}" data-stage-id="${st.id}">
-          <div class="stage-kicker">${st.kicker}</div>
-          <div class="stage-name">${st.name}</div>
-          <div class="stage-meta">
-            <span class="chip">От $${st.priceUsd}</span>
-            <span class="chip">${st.distance}</span>
-            <span class="chip">${state.completedStages.has(st.id) ? "✓ Зачтено" : "Открыть детали →"}</span>
+          <div class="stage-main">
+            <div class="stage-kicker">${st.kicker}</div>
+            <div class="stage-name">${st.name}</div>
+            <div class="stage-meta">
+              <span class="chip">$${st.priceUsd}</span>
+              <span class="chip">${st.distance}</span>
+              <span class="chip">${state.completedStages.has(st.id) ? "✓ Зачтено" : "Детали →"}</span>
+            </div>
+            <div class="stage-nft-row">
+              NFT: <b>${st.medalName}</b> • ${st.floorTon}
+            </div>
           </div>
-          <div class="stage-nft-row">
-            <span>NFT: <b>${st.medalName}</b> • Флор ${st.floorTon}</span>
-            <span>Фон и узор — рандом</span>
+          <div class="stage-medal-box">
+            <span class="badge-bubble">Bubble</span>
+            <img src="${st.imgUrl}" alt="${st.medalName}" loading="lazy" onerror="this.style.opacity='0.2'" />
           </div>
         </div>
       `).join("");
@@ -709,28 +830,25 @@
       state.currentStageId = st.id;
 
       document.getElementById("stage-detail-content").innerHTML = `
-        <div class="stage-banner ${st.cssClass}" style="cursor:default;">
-          <div class="stage-kicker">${st.kicker}</div>
-          <div class="stage-name">${st.name} — ${st.medalName}</div>
-          <div class="stage-meta">
-            <span class="chip">${st.distance}</span>
-            <span class="chip">Участие: $${st.priceUsd}</span>
-            <span class="chip">Флор: ${st.floorTon}</span>
+        <div class="detail-hero">
+          <div class="detail-medal-frame">
+            <span class="badge-bubble">Bubble</span>
+            <img src="${st.imgUrl}" alt="${st.medalName}" onerror="this.style.opacity='0.2'" />
           </div>
-        </div>
-
-        <div class="card">
-          <div style="font-size:16px;font-weight:800;margin-bottom:6px;">О дисциплине</div>
-          <div style="font-size:14px;line-height:1.5;color:var(--muted);">${st.description}</div>
+          <div class="stage-kicker" style="color:var(--accent);">${st.kicker}</div>
+          <div style="font-size:22px;font-weight:900;margin-top:2px;">${st.medalName} • ${st.name}</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:4px;">#${st.giftId} • Флор ${st.floorTon} • ${st.distance}</div>
+          <div style="font-size:14px;line-height:1.5;color:var(--text);margin-top:10px;">${st.description}</div>
           <div class="notice-box" style="margin-top:12px;">
-            🎲 При выдаче подарка <b>фон и узор выбираются рандомно</b>. Ссылка на награду в Telegram уже привязана к этапу.
+            🎲 Фон и узор подарка выпадают рандомно при выдаче.
           </div>
         </div>
 
         <div class="card">
-          <div class="kv-row"><span class="kv-label">Подарок Telegram</span><span class="kv-val">${st.medalName}</span></div>
-          <div class="kv-row"><span class="kv-label">Ссылка NFT</span><span class="kv-val">${st.nftUrl.replace("https://", "")}</span></div>
-          <div class="kv-row"><span class="kv-label">Античит</span><span class="kv-val">Strava / Garmin / Zwift</span></div>
+          <div class="kv-row"><span class="kv-label">Модель</span><span class="kv-val">${st.medalName}</span></div>
+          <div class="kv-row"><span class="kv-label">Узор</span><span class="kv-val">Рандомный (при выдаче)</span></div>
+          <div class="kv-row"><span class="kv-label">Фон</span><span class="kv-val">Рандомный (при выдаче)</span></div>
+          <div class="kv-row"><span class="kv-label">Флор</span><span class="kv-val">${st.floorTon}</span></div>
         </div>
 
         <div style="display:grid;gap:10px;">
@@ -792,12 +910,14 @@
       document.getElementById("profile-stat-nfts").textContent = String(doneCount);
 
       document.getElementById("profile-nft-list").innerHTML = STAGES.map((st) => `
-        <div class="kv-row">
-          <div>
-            <div style="font-weight:700;">${st.medalName} (${st.name})</div>
-            <div style="font-size:12px;color:var(--muted);">Фон и узор — рандом при выдаче</div>
+        <div class="nft-card">
+          <div class="nft-thumb">
+            <span class="badge-bubble">Bubble</span>
+            <img src="${st.imgUrl}" alt="${st.medalName}" loading="lazy" onerror="this.style.opacity='0.2'" />
           </div>
-          <a class="link-chip" style="text-decoration:none;" href="${st.nftUrl}" target="_blank" rel="noopener">NFT ↗</a>
+          <div class="nft-title">${st.medalName}</div>
+          <div class="nft-sub">#${st.giftId} • рандом фон</div>
+          <a class="nft-floor" href="${st.nftUrl}" target="_blank" rel="noopener">${st.floorTon} ↗</a>
         </div>
       `).join("");
     }
@@ -840,6 +960,7 @@
       showToast("Трек отправлен на проверку");
     });
 
+    renderBundleTrio();
     renderStages();
     renderProfile();
   </script>
