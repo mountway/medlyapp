@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -16,6 +15,7 @@
       --muted: #9aa6b8;
       --accent: #ff6b2c;
       --accent-2: #7c5cff;
+      --ok: #22c55e;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -175,6 +175,50 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
+    }
+
+    /* СТРОКА "ДРУЗЬЯ" В ПРОФИЛЕ */
+    .friends-entry {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(124, 92, 255, 0.16), rgba(255, 107, 44, 0.12));
+      border: 1px solid rgba(124, 92, 255, 0.35);
+      color: var(--text);
+      cursor: pointer;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+    .friends-entry:active { transform: scale(0.99); }
+    .friends-entry-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .friends-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: rgba(124, 92, 255, 0.24);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+    .friends-entry-title { font-size: 15px; font-weight: 800; }
+    .friends-entry-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .friends-entry-badge {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(11, 14, 20, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
     }
 
     .bundle-banner {
@@ -369,19 +413,24 @@
     }
     .nft-title { font-size: 14px; font-weight: 800; line-height: 1.2; }
     .nft-sub { font-size: 11px; color: var(--muted); }
-    .nft-floor {
+    .nft-status {
       margin-top: auto;
-      padding: 8px 10px;
+      padding: 7px 10px;
       border-radius: 12px;
       background: rgba(255,255,255,0.07);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       text-align: center;
       color: var(--text);
       text-decoration: none;
     }
+    .nft-status.done {
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+    }
 
-    /* ЛИДЕРБОРД В СТИЛЕ РЕЙТИНГА */
+    /* ЛИДЕРБОРД И СПИСОК ДРУЗЕЙ */
     .lb-list {
       display: flex;
       flex-direction: column;
@@ -434,6 +483,19 @@
       color: var(--muted);
       margin-top: 2px;
     }
+    .together-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      font-size: 10px;
+      font-weight: 700;
+    }
     .lb-medals {
       display: flex;
       align-items: center;
@@ -451,7 +513,7 @@
     }
     .lb-medal-icon:first-child { margin-left: 0; }
     .lb-medal-icon.pending {
-      opacity: 0.3;
+      opacity: 0.28;
       filter: grayscale(1);
     }
     .lb-score {
@@ -465,6 +527,11 @@
       flex-shrink: 0;
     }
 
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
     .btn-primary {
       width: 100%;
       padding: 14px 16px;
@@ -491,6 +558,15 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+    }
+    .btn-copy {
+      width: 50px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
     }
 
     .notice-box {
@@ -635,7 +711,7 @@
             <div style="font-size:11px;font-weight:800;color:var(--accent);letter-spacing:0.06em;">ТРИАТЛОН-ВЫЗОВ</div>
             <div style="font-size:18px;font-weight:800;margin-top:2px;">Собери сет Victory Medals</div>
             <div style="font-size:13px;color:var(--muted);margin-top:3px;">
-              Пройдено: <b id="stat-km">0.0 км</b> • NFT: <b id="stat-nft">0</b>
+              Пройдено: <b id="stat-km">0.0 км</b> • Медалей: <b id="stat-nft">0</b>
             </div>
           </div>
         </div>
@@ -650,7 +726,7 @@
           <div>
             <div class="tag">🔥 ВЫГОДНЫЙ АБОНЕМЕНТ</div>
             <div class="bundle-title">Триатлон 3 в 1</div>
-            <div class="bundle-sub">Бег 10+ • Плавание 2+ • Вело 30+ км</div>
+            <div class="bundle-sub">Бег 5+ • Плавание 1+ • Вело 20+ км</div>
             <div style="font-size:12px;margin-top:6px;opacity:0.95;"><s>$39</s> • Экономия $7</div>
           </div>
           <button class="price-btn" id="bundle-pay-btn">$32</button>
@@ -684,14 +760,14 @@
         <div style="font-size:18px;font-weight:800;margin-bottom:10px;">Сдать трек на проверку</div>
         <label style="font-size:12px;color:var(--muted);">Этап</label>
         <select id="submit-stage">
-          <option value="run">Бег (от 10 км)</option>
-          <option value="swim">Плавание (от 2 км)</option>
-          <option value="bike">Вело (от 30 км)</option>
+          <option value="run">Бег (от 5 км)</option>
+          <option value="swim">Плавание (от 1 км)</option>
+          <option value="bike">Вело (от 20 км)</option>
         </select>
         <label style="font-size:12px;color:var(--muted);">Дистанция (км)</label>
-        <input id="submit-km" type="number" step="0.1" placeholder="Например: 12.5" />
+        <input id="submit-km" type="number" step="0.1" placeholder="Например: 5.5" />
         <label style="font-size:12px;color:var(--muted);">Время (мин)</label>
-        <input id="submit-min" type="number" step="1" placeholder="Например: 58" />
+        <input id="submit-min" type="number" step="1" placeholder="Например: 32" />
         <label style="font-size:12px;color:var(--muted);">Ссылка на активность (Strava / Garmin / Zwift)</label>
         <input id="submit-link" type="url" placeholder="https://strava.com/activities/..." />
         <button class="btn-primary" id="submit-track-btn">Отправить трек в бот</button>
@@ -718,16 +794,53 @@
             <div style="font-size:20px;font-weight:800;" id="profile-stat-stages">0 / 3</div>
           </div>
           <div class="card" style="margin:0;background:var(--surface-2);">
-            <div style="font-size:11px;color:var(--muted);">NFT-МЕДАЛЕЙ</div>
+            <div style="font-size:11px;color:var(--muted);">МЕДАЛЕЙ</div>
             <div style="font-size:20px;font-weight:800;" id="profile-stat-nfts">0</div>
           </div>
         </div>
       </div>
 
+      <button class="friends-entry" id="open-friends-btn">
+        <div class="friends-entry-left">
+          <div class="friends-icon">👥</div>
+          <div>
+            <div class="friends-entry-title">Друзья</div>
+            <div class="friends-entry-sub">Прогресс команды и совместные забеги</div>
+          </div>
+        </div>
+        <div class="friends-entry-badge" id="friends-entry-badge">0 чел. ›</div>
+      </button>
+
       <div class="card">
         <div style="font-size:15px;font-weight:800;margin-bottom:10px;">Витрина Victory Medals</div>
         <div class="nft-grid" id="profile-nft-list"></div>
       </div>
+    </section>
+
+    <!-- ЭКРАН: ДРУЗЬЯ (РЕФЕРАЛЬНАЯ ПРОГРАММА БЕЗ ДЕНЕГ) -->
+    <section id="tab-friends" class="tab-section">
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <button class="link-chip" id="back-to-profile-btn">← Назад в профиль</button>
+      </div>
+
+      <div id="inviter-block"></div>
+
+      <div class="card">
+        <div style="font-size:17px;font-weight:800;margin-bottom:4px;">Зови друзей в Medly</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.45;margin-bottom:12px;">
+          Делись личной ссылкой — вы будете видеть прогресс друг друга, иконки медалей и получать бейдж <b>«Финишировали вместе»</b> за общие этапы.
+        </div>
+        <div class="btn-row">
+          <button class="btn-primary" id="invite-share-btn">Пригласить друга в Telegram</button>
+          <button class="btn-copy" id="invite-copy-btn" title="Копировать ссылку">📋</button>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:14px;">
+        <div class="section-title">Моя команда</div>
+        <div class="section-hint" id="friends-summary">0 чел. • 0 км</div>
+      </div>
+      <div class="lb-list" id="friends-list"></div>
     </section>
   </div>
 
@@ -772,15 +885,15 @@
   <div class="modal-backdrop" id="help-modal">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <div style="font-size:18px;font-weight:800;">Правила и NFT</div>
+        <div style="font-size:18px;font-weight:800;">Правила и медали</div>
         <button class="icon-btn" id="close-help-modal">✕</button>
       </div>
       <div class="notice-box" style="margin-bottom:10px;">
         🎲 Фон, узор и номер каждой медали становятся известны только после получения подарка.
       </div>
-      <div class="kv-row"><span class="kv-label">Бег</span><span class="kv-val">от 10 км • $13</span></div>
-      <div class="kv-row"><span class="kv-label">Плавание</span><span class="kv-val">от 2 км • $13</span></div>
-      <div class="kv-row"><span class="kv-label">Вело</span><span class="kv-val">от 30 км • $13</span></div>
+      <div class="kv-row"><span class="kv-label">Бег</span><span class="kv-val">от 5 км • $13</span></div>
+      <div class="kv-row"><span class="kv-label">Плавание</span><span class="kv-val">от 1 км • $13</span></div>
+      <div class="kv-row"><span class="kv-label">Вело</span><span class="kv-val">от 20 км • $13</span></div>
       <div class="kv-row"><span class="kv-label">Пакет 3 в 1</span><span class="kv-val">все этапы • $32</span></div>
     </div>
   </div>
@@ -813,42 +926,39 @@
         cssClass: "stage-run",
         kicker: "Этап 1 • Шоссе / Манеж",
         name: "Бег",
-        distance: "от 10 км",
+        distance: "от 5 км",
         priceUsd: 13,
         medalName: "Finish Line",
         giftId: "103296",
-        floorTon: "8.02 TON",
         imgUrl: "https://nft.fragment.com/gift/victorymedal-103296.medium.jpg",
         nftUrl: "https://t.me/nft/VictoryMedal-103296",
-        description: "Онлайн-забег от 10 км. Допускаются уличные треки, манеж и беговая дорожка с подтверждением в трекере."
+        description: "Онлайн-забег от 5 км. Допускаются уличные треки, манеж и беговая дорожка с подтверждением в трекере."
       },
       {
         id: "swim",
         cssClass: "stage-swim",
         kicker: "Этап 2 • Бассейн / Открытая вода",
         name: "Плавание",
-        distance: "от 2 км",
+        distance: "от 1 км",
         priceUsd: 13,
         medalName: "Top Swimmer",
         giftId: "11545",
-        floorTon: "9.45 TON",
         imgUrl: "https://nft.fragment.com/gift/victorymedal-11545.medium.jpg",
         nftUrl: "https://t.me/nft/VictoryMedal-11545",
-        description: "Дистанция от 2 км в бассейне или на открытой воде. Фиксируется часами или протоколом заплыва."
+        description: "Дистанция от 1 км в бассейне или на открытой воде. Фиксируется часами или протоколом заплыва."
       },
       {
         id: "bike",
         cssClass: "stage-bike",
         kicker: "Этап 3 • Шоссе / Станок",
         name: "Вело",
-        distance: "от 30 км",
+        distance: "от 20 км",
         priceUsd: 13,
         medalName: "Great Athlete",
         giftId: "73338",
-        floorTon: "11.20 TON",
         imgUrl: "https://nft.fragment.com/gift/victorymedal-73338.medium.jpg",
         nftUrl: "https://t.me/nft/VictoryMedal-73338",
-        description: "Заезд от 30 км на шоссе, гравийнике или велостанке (Zwift / Rouvy / TrainerRoad)."
+        description: "Заезд от 20 км на шоссе, гравийнике или велостанке (Zwift / Rouvy / TrainerRoad)."
       }
     ];
 
@@ -858,11 +968,35 @@
       { rank: 3, name: "Айгерим М.", initials: "АМ", bg: "linear-gradient(135deg,#7c5cff,#ec4899)", km: "12.0 км", done: ["run"] }
     ];
 
+    /* Данные пригласившего и команды (будут подтягиваться из бота при подключении API) */
+    const INVITER = {
+      name: "Азиз (Алматы)",
+      initials: "АЗ",
+      bg: "linear-gradient(135deg,#ff6b2c,#f59e0b)",
+      km: 42.0,
+      done: ["run", "swim", "bike"]
+    };
+
+    const FRIENDS = [
+      { name: "Данияр К.", initials: "ДК", bg: "linear-gradient(135deg,#0284c7,#38bdf8)", km: 28.5, done: ["run", "swim"] },
+      { name: "Айгерим М.", initials: "АМ", bg: "linear-gradient(135deg,#7c5cff,#ec4899)", km: 12.0, done: ["run"] },
+      { name: "Тимур С.", initials: "ТС", bg: "linear-gradient(135deg,#10b981,#06b6d4)", km: 0, done: [] }
+    ];
+
     const state = {
       completedStages: new Set(),
       pendingOrder: { label: "Триатлон 3 в 1", priceUsd: 32, code: "bundle_all" },
       currentStageId: "run"
     };
+
+    function getUserId() {
+      const user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+      return user ? String(user.id) : "demo";
+    }
+
+    function getReferralLink() {
+      return `https://t.me/${BOT_USERNAME}?start=ref_${getUserId()}`;
+    }
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -887,14 +1021,23 @@
       const target = document.getElementById(tabId);
       if (target) target.classList.add("active");
 
-      const navTab = tabId === "tab-stage-detail" ? "tab-stages" : tabId;
+      let navTab = tabId;
+      if (tabId === "tab-stage-detail") navTab = "tab-stages";
+      if (tabId === "tab-friends") navTab = "tab-profile";
+
       document.querySelectorAll(".nav-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.tab === navTab);
       });
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    /* В баннере Триатлона 3 в 1 — просто 3 медали без ссылок */
+    function renderMedalIcons(doneList) {
+      return STAGES.map((st) => {
+        const has = doneList.includes(st.id);
+        return `<img class="lb-medal-icon ${has ? "" : "pending"}" src="${st.imgUrl}" alt="${st.medalName}" title="${st.medalName}: ${has ? "получена" : "в процессе"}" />`;
+      }).join("");
+    }
+
     function renderBundleTrio() {
       document.getElementById("bundle-trio").innerHTML = STAGES.map((st) => `
         <div class="medal-trio-item">
@@ -917,7 +1060,7 @@
               <span class="chip">${state.completedStages.has(st.id) ? "✓ Зачтено" : "Детали →"}</span>
             </div>
             <div class="stage-nft-row">
-              NFT: <b>${st.medalName}</b> • ${st.floorTon}
+              Медаль: <b>${st.medalName}</b>
             </div>
           </div>
           <div class="stage-medal-box">
@@ -948,7 +1091,7 @@
           </div>
           <div class="stage-kicker" style="color:var(--accent);">${st.kicker}</div>
           <div style="font-size:22px;font-weight:900;margin-top:2px;">${st.medalName} • ${st.name}</div>
-          <div style="font-size:13px;color:var(--muted);margin-top:4px;">${isUnlocked ? `#${st.giftId} • ` : ""}Флор ${st.floorTon} • ${st.distance}</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:4px;">${isUnlocked ? `#${st.giftId} • ` : ""}${st.distance}</div>
           <div style="font-size:14px;line-height:1.5;color:var(--text);margin-top:10px;">${st.description}</div>
           <div class="notice-box" style="margin-top:12px;">
             🎲 Фон, узор и номер подарка становятся известны после получения награды.
@@ -960,7 +1103,6 @@
           <div class="kv-row"><span class="kv-label">Номер</span><span class="kv-val">${isUnlocked ? `#${st.giftId}` : "После получения"}</span></div>
           <div class="kv-row"><span class="kv-label">Узор</span><span class="kv-val">Рандомный (при выдаче)</span></div>
           <div class="kv-row"><span class="kv-label">Фон</span><span class="kv-val">Рандомный (при выдаче)</span></div>
-          <div class="kv-row"><span class="kv-label">Флор</span><span class="kv-val">${st.floorTon}</span></div>
         </div>
 
         <div style="display:grid;gap:10px;">
@@ -985,11 +1127,6 @@
       const container = document.getElementById("leaderboard-list");
       container.innerHTML = LEADERBOARD.map((row) => {
         const rankCls = row.rank === 1 ? "top1" : row.rank === 2 ? "top2" : row.rank === 3 ? "top3" : "";
-        const medalsHtml = STAGES.map((st) => {
-          const has = row.done.includes(st.id);
-          return `<img class="lb-medal-icon ${has ? "" : "pending"}" src="${st.imgUrl}" alt="${st.medalName}" title="${st.medalName}: ${has ? "получена" : "в процессе"}" />`;
-        }).join("");
-
         return `
           <div class="lb-row">
             <div class="lb-rank ${rankCls}">${row.rank}</div>
@@ -998,8 +1135,60 @@
               <div class="lb-name">${row.name}</div>
               <div class="lb-sub">${row.done.length} / 3 этапов</div>
             </div>
-            <div class="lb-medals">${medalsHtml}</div>
+            <div class="lb-medals">${renderMedalIcons(row.done)}</div>
             <div class="lb-score">${row.km}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderFriends() {
+      const totalKm = FRIENDS.reduce((acc, f) => acc + f.km, 0);
+      document.getElementById("friends-entry-badge").textContent = `${FRIENDS.length} чел. • ${totalKm.toFixed(0)} км ›`;
+      document.getElementById("friends-summary").textContent = `${FRIENDS.length} чел. • ${totalKm.toFixed(1)} км`;
+
+      const inviterEl = document.getElementById("inviter-block");
+      if (INVITER) {
+        const hasCommon = INVITER.done.some((id) => state.completedStages.has(id));
+        inviterEl.innerHTML = `
+          <div class="section-head" style="margin-bottom:8px;">
+            <div class="section-title">Кто меня пригласил</div>
+            <div class="section-hint">Догони напарника</div>
+          </div>
+          <div class="lb-row" style="margin-bottom:14px;">
+            <div class="lb-avatar" style="background:${INVITER.bg};">${INVITER.initials}</div>
+            <div class="lb-info">
+              <div class="lb-name">${INVITER.name}</div>
+              <div class="lb-sub">${INVITER.done.length} / 3 этапов</div>
+              ${hasCommon ? `<div class="together-badge">🤝 Финишировали вместе</div>` : ""}
+            </div>
+            <div class="lb-medals">${renderMedalIcons(INVITER.done)}</div>
+            <div class="lb-score">${INVITER.km.toFixed(1)} км</div>
+          </div>
+        `;
+      } else {
+        inviterEl.innerHTML = "";
+      }
+
+      const listEl = document.getElementById("friends-list");
+      if (!FRIENDS.length) {
+        listEl.innerHTML = `<div class="notice-box">Пригласи друга — вы будете видеть прогресс друг друга и медали в одном окне.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = FRIENDS.map((f, idx) => {
+        const hasCommon = f.done.some((id) => state.completedStages.has(id));
+        return `
+          <div class="lb-row">
+            <div class="lb-rank">${idx + 1}</div>
+            <div class="lb-avatar" style="background:${f.bg};">${f.initials}</div>
+            <div class="lb-info">
+              <div class="lb-name">${f.name}</div>
+              <div class="lb-sub">${f.done.length} / 3 этапов</div>
+              ${hasCommon ? `<div class="together-badge">🤝 Финишировали вместе</div>` : ""}
+            </div>
+            <div class="lb-medals">${renderMedalIcons(f.done)}</div>
+            <div class="lb-score">${f.km.toFixed(1)} км</div>
           </div>
         `;
       }).join("");
@@ -1056,8 +1245,8 @@
             <div class="nft-sub">${isUnlocked ? `#${st.giftId} • получена` : "Рандом фон и узор"}</div>
             ${
               isUnlocked
-                ? `<a class="nft-floor" href="${st.nftUrl}" target="_blank" rel="noopener">${st.floorTon} ↗</a>`
-                : `<div class="nft-floor">${st.floorTon}</div>`
+                ? `<a class="nft-status done" href="${st.nftUrl}" target="_blank" rel="noopener">Получена ↗</a>`
+                : `<div class="nft-status">В процессе</div>`
             }
           </div>
         `;
@@ -1068,7 +1257,26 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
     document.getElementById("back-to-stages-btn").addEventListener("click", () => switchTab("tab-stages"));
+    document.getElementById("open-friends-btn").addEventListener("click", () => switchTab("tab-friends"));
+    document.getElementById("back-to-profile-btn").addEventListener("click", () => switchTab("tab-profile"));
     document.getElementById("open-channel-btn").addEventListener("click", () => openExternal(CHANNEL_URL));
+
+    document.getElementById("invite-share-btn").addEventListener("click", () => {
+      const refUrl = getReferralLink();
+      const text = encodeURIComponent("Я собираю медали Victory Medals в Medly! Заходи в клуб — бег 5+, плавание 1+, вело 20+ км.");
+      openExternal(`https://t.me/share/url?url=${encodeURIComponent(refUrl)}&text=${text}`);
+    });
+
+    document.getElementById("invite-copy-btn").addEventListener("click", async () => {
+      const refUrl = getReferralLink();
+      try {
+        await navigator.clipboard.writeText(refUrl);
+        showToast("Ссылка скопирована!");
+      } catch {
+        showToast(refUrl);
+      }
+    });
+
     document.getElementById("bundle-card").addEventListener("click", () => openPayModal({ label: "Триатлон 3 в 1", priceUsd: 32, code: "bundle_all" }));
     document.getElementById("bundle-pay-btn").addEventListener("click", (e) => {
       e.stopPropagation();
@@ -1097,6 +1305,7 @@
       renderStages();
       renderProfile();
       renderLeaderboard();
+      renderFriends();
       if (tg && tg.sendData) {
         tg.sendData(JSON.stringify({ type: "track_submit", stage: stageId, km, minutes, link }));
       }
@@ -1107,6 +1316,7 @@
     renderStages();
     renderLeaderboard();
     renderProfile();
+    renderFriends();
   </script>
 </body>
 </html>
