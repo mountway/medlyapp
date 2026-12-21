@@ -14,6 +14,7 @@
       --text: #f3f6fb;
       --muted: #9aa6b8;
       --accent: #ff6b2c;
+      --accent-soft: #ff9c6e;
       --accent-2: #7c5cff;
       --ok: #22c55e;
     }
@@ -40,7 +41,7 @@
       justify-content: space-between;
       gap: 12px;
       padding: 10px 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       border-radius: 18px;
       background: rgba(20, 25, 35, 0.86);
       backdrop-filter: blur(12px);
@@ -87,6 +88,69 @@
       place-items: center;
       flex-shrink: 0;
     }
+
+    /* ===== КАРУСЕЛЬ БАННЕРОВ ===== */
+    .carousel-wrap { margin-bottom: 14px; }
+    .carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      gap: 10px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 20px;
+    }
+    .carousel::-webkit-scrollbar { display: none; }
+    .carousel-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      border-radius: 20px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      color: #fff;
+      min-height: 118px;
+    }
+    .slide-channel { background: linear-gradient(125deg, #0f172a 0%, #1d4ed8 55%, #0284c7 100%); }
+    .slide-pool { background: linear-gradient(125deg, #4c1d95 0%, #7c3aed 55%, #ea580c 100%); }
+    .slide-guide { background: linear-gradient(125deg, #064e3b 0%, #0d9488 55%, #2563eb 100%); }
+    .slide-body { flex: 1; min-width: 0; }
+    .slide-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.32);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .slide-title { font-size: 19px; font-weight: 900; line-height: 1.15; }
+    .slide-sub { font-size: 12.5px; opacity: 0.9; margin-top: 4px; line-height: 1.35; }
+    .slide-cta { display: inline-flex; align-items: center; gap: 4px; margin-top: 9px; font-size: 12.5px; font-weight: 800; color: #fff; opacity: 0.96; }
+    .slide-icon-box {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      background: rgba(11, 14, 20, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      flex-shrink: 0;
+    }
+    .carousel-dots { display: flex; justify-content: center; gap: 6px; margin-top: 9px; }
+    .carousel-dot { width: 7px; height: 7px; border-radius: 999px; border: none; padding: 0; background: rgba(255, 255, 255, 0.22); cursor: pointer; transition: all 0.2s ease; }
+    .carousel-dot.active { width: 22px; background: var(--accent); }
 
     .card {
       background: var(--surface);
@@ -147,6 +211,37 @@
       gap: 4px;
     }
 
+    /* ===== ПУЛЫ ($2) ===== */
+    .pools-block { margin-top: 18px; margin-bottom: 14px; scroll-margin-top: 16px; }
+    .pools-block.highlight .pool-card { box-shadow: 0 0 0 1px rgba(124, 92, 255, 0.7), 0 8px 24px rgba(124, 92, 255, 0.2); }
+    .pool-card {
+      background: linear-gradient(135deg, rgba(28, 35, 49, 0.96), rgba(20, 25, 35, 0.98));
+      border: 1px solid rgba(124, 92, 255, 0.32);
+      border-radius: 18px;
+      padding: 13px;
+      margin-bottom: 10px;
+      transition: box-shadow 0.3s ease;
+    }
+    .pool-top { display: flex; align-items: center; gap: 11px; }
+    .pool-thumb { width: 56px; height: 56px; border-radius: 14px; overflow: hidden; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.16); background: var(--bg); }
+    .pool-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pool-info { flex: 1; min-width: 0; }
+    .pool-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pool-title { font-size: 15.5px; font-weight: 800; }
+    .pool-price-pill { padding: 3px 9px; border-radius: 999px; background: rgba(255, 107, 44, 0.18); border: 1px solid rgba(255, 107, 44, 0.45); color: #ffd1bd; font-size: 12px; font-weight: 900; flex-shrink: 0; }
+    .pool-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .pool-progress-wrap { margin-top: 10px; }
+    .pool-progress-meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 5px; }
+    .pool-progress-meta b { color: var(--text); }
+    .pool-bar { width: 100%; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .pool-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent-2), var(--accent)); transition: width 0.25s ease; }
+    .pool-action-row { margin-top: 10px; }
+    .pool-btn { width: 100%; padding: 10px 12px; border-radius: 13px; border: none; background: linear-gradient(135deg, var(--accent-2), #5b21b6); color: #fff; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+    .pool-btn.track { background: linear-gradient(135deg, var(--accent), #ff3d54); }
+    .pool-status-pill { width: 100%; padding: 9px 12px; border-radius: 13px; text-align: center; font-size: 12.5px; font-weight: 800; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12); color: #e2e8f0; }
+    .pool-status-pill.ok { background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.36); color: #86efac; }
+    .pool-status-pill.warn { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.38); color: #fde68a; }
+
     .friends-entry {
       width: 100%;
       display: flex;
@@ -163,90 +258,69 @@
       text-align: left;
     }
     .friends-entry-left { display: flex; align-items: center; gap: 11px; }
-    .friends-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
-      background: rgba(124, 92, 255, 0.24);
-      display: grid;
-      place-items: center;
-      font-size: 19px;
-      flex-shrink: 0;
-    }
+    .friends-icon { width: 40px; height: 40px; border-radius: 13px; background: rgba(124, 92, 255, 0.24); display: grid; place-items: center; font-size: 19px; flex-shrink: 0; }
     .friends-entry-title { font-size: 15px; font-weight: 800; }
     .friends-entry-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .friends-entry-badge {
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(11, 14, 20, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
+    .friends-entry-badge { padding: 6px 10px; border-radius: 999px; background: rgba(11, 14, 20, 0.45); border: 1px solid rgba(255, 255, 255, 0.14); font-size: 12px; font-weight: 800; white-space: nowrap; }
 
-    .bundle-banner {
-      position: relative;
-      overflow: hidden;
-      border-radius: 22px;
-      padding: 18px;
-      margin-bottom: 16px;
-      background: linear-gradient(125deg, #5b21b6 0%, #7c3aed 45%, #ea580c 100%);
-      border: 1px solid rgba(255,255,255,0.16);
-      cursor: pointer;
-    }
-    .bundle-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.3);
-      font-size: 11px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .bundle-title { font-size: 22px; font-weight: 900; letter-spacing: -0.02em; }
-    .bundle-sub { font-size: 13px; opacity: 0.92; margin-top: 4px; }
-    .price-btn {
-      background: #ffffff;
-      color: #0b0e14;
-      border: none;
-      border-radius: 16px;
-      padding: 10px 16px;
-      font-size: 18px;
-      font-weight: 900;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .medal-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
-    .medal-trio-item {
-      background: rgba(11, 14, 20, 0.42);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 14px;
-      padding: 6px;
-      text-align: center;
-    }
-    .medal-trio-item img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; display: block; background: var(--surface-2); }
-    .medal-trio-label { font-size: 11px; font-weight: 700; color: #f3f6fb; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 4px 2px 10px; }
-    .section-title { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
-    .section-hint { font-size: 12px; color: var(--muted); }
-
-    .stage-banner {
-      border-radius: 22px;
-      padding: 16px;
-      margin-bottom: 12px;
-      border: 1px solid rgba(255,255,255,0.14);
-      cursor: pointer;
+    /* ===== БЛОК «РАЗДЕЛЫ» В ПРОФИЛЕ ===== */
+    .sections-title { font-size: 15px; font-weight: 800; margin-bottom: 10px; }
+    .sections-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+    .sections-sublabel { font-size: 12px; font-weight: 700; color: var(--muted); margin: 2px 2px 8px; }
+    .sections-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .section-tile {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 9px;
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.12s ease;
     }
+    .section-tile:active { transform: scale(0.98); }
+    .section-tile.guide-tile { background: linear-gradient(135deg, rgba(124, 92, 255, 0.22), rgba(28, 35, 49, 0.96)); border-color: rgba(124, 92, 255, 0.42); }
+    .section-tile.support-tile { background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(28, 35, 49, 0.96)); border-color: rgba(56, 189, 248, 0.36); }
+    .section-tile.compact { flex-direction: column; justify-content: center; text-align: center; gap: 6px; padding: 12px 6px; font-size: 12px; }
+    .tile-icon { width: 30px; height: 30px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); display: grid; place-items: center; font-size: 16px; flex-shrink: 0; }
+    .section-tile.compact .tile-icon { width: 34px; height: 34px; font-size: 18px; }
+
+    /* ===== ЭКРАН «СПРАВОЧНИК» ===== */
+    .guide-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .guide-header-left { display: flex; align-items: center; gap: 10px; }
+    .guide-title { font-size: 20px; font-weight: 900; letter-spacing: -0.01em; }
+    .guide-list { display: flex; flex-direction: column; gap: 9px; }
+    .guide-item { border-radius: 17px; border: 1px solid var(--border); background: var(--surface); overflow: hidden; }
+    .guide-item.open {
+      border-color: rgba(124, 92, 255, 0.52);
+      background: linear-gradient(180deg, rgba(28, 35, 49, 0.98) 0%, rgba(20, 25, 35, 0.98) 100%);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+    }
+    .guide-trigger { width: 100%; padding: 13px 14px; border: none; background: none; color: var(--text); display: flex; align-items: center; gap: 11px; cursor: pointer; text-align: left; }
+    .guide-icon { width: 36px; height: 36px; border-radius: 11px; background: rgba(124, 92, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.08); display: grid; place-items: center; font-size: 18px; flex-shrink: 0; }
+    .guide-heading { flex: 1; font-size: 14.5px; font-weight: 800; line-height: 1.2; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .guide-badge { padding: 2px 7px; border-radius: 999px; background: rgba(255, 107, 44, 0.18); border: 1px solid rgba(255, 107, 44, 0.42); color: #ffbe9d; font-size: 9.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+    .guide-plus { width: 24px; text-align: center; font-size: 20px; font-weight: 800; color: var(--accent-soft); line-height: 1; flex-shrink: 0; }
+    .guide-item.open .guide-plus { color: #c4b5fd; }
+    .guide-body { display: none; padding: 0 14px 14px; font-size: 13.5px; line-height: 1.55; color: #d7dfec; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+    .guide-item.open .guide-body { display: block; }
+    .guide-body p { margin: 11px 0 0; }
+    .guide-body ul { margin: 9px 0 0; padding-left: 18px; }
+    .guide-body li { margin-bottom: 5px; }
+    .guide-body li:last-child { margin-bottom: 0; }
+    .guide-body code { padding: 1px 5px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); font-size: 12px; color: #e2e8f0; }
+    .guide-action { margin-top: 12px; padding: 0; border: none; background: none; color: var(--accent-soft); font-size: 13.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 4px 2px 10px; gap: 8px; }
+    .section-title { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+    .section-hint { font-size: 11.5px; color: var(--muted); text-align: right; }
+
+    .stage-banner { border-radius: 22px; padding: 16px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.14); cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .stage-run { background: linear-gradient(130deg, #7c2d12 0%, #ea580c 60%, #f59e0b 100%); }
     .stage-swim { background: linear-gradient(130deg, #0c4a6e 0%, #0284c7 60%, #38bdf8 100%); }
     .stage-bike { background: linear-gradient(130deg, #4c1d95 0%, #be123c 60%, #fb7185 100%); }
@@ -256,217 +330,53 @@
     .stage-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .chip { padding: 4px 9px; border-radius: 999px; background: rgba(11, 14, 20, 0.38); font-size: 11px; font-weight: 700; }
     .stage-nft-row { margin-top: 10px; font-size: 12px; font-weight: 600; }
-    .stage-medal-box {
-      width: 96px;
-      height: 96px;
-      border-radius: 18px;
-      overflow: hidden;
-      flex-shrink: 0;
-      border: 1px solid rgba(255,255,255,0.28);
-      background: rgba(11, 14, 20, 0.35);
-    }
+    .stage-medal-box { width: 96px; height: 96px; border-radius: 18px; overflow: hidden; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.28); background: rgba(11, 14, 20, 0.35); }
     .stage-medal-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .detail-hero {
-      border-radius: 22px;
-      padding: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-    .detail-medal-frame {
-      width: 100%;
-      max-width: 280px;
-      aspect-ratio: 1 / 1;
-      margin: 0 auto 14px;
-      border-radius: 24px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-    }
+    .detail-hero { border-radius: 22px; padding: 16px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 12px; }
+    .detail-medal-frame { width: 100%; max-width: 280px; aspect-ratio: 1 / 1; margin: 0 auto 14px; border-radius: 24px; overflow: hidden; border: 1px solid var(--border); background: var(--surface-2); }
     .detail-medal-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .nft-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .nft-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      cursor: pointer;
-    }
+    .nft-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 18px; padding: 10px; display: flex; flex-direction: column; gap: 7px; cursor: pointer; }
     .nft-thumb { width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; background: var(--bg); }
     .nft-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .nft-title { font-size: 14px; font-weight: 800; line-height: 1.2; }
     .nft-sub { font-size: 11px; color: var(--muted); }
     .nft-actions { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
-    .nft-status {
-      padding: 8px 10px;
-      border-radius: 12px;
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.1);
-      font-size: 11.5px;
-      font-weight: 800;
-      text-align: center;
-      color: var(--text);
-      text-decoration: none;
-      display: block;
-    }
-    .nft-status.start {
-      background: linear-gradient(135deg, rgba(255,107,44,0.22), rgba(255,61,84,0.22));
-      border-color: rgba(255,107,44,0.45);
-      color: #ffd1bd;
-    }
-    .nft-status.progress {
-      background: rgba(124, 92, 255, 0.2);
-      border-color: rgba(124, 92, 255, 0.45);
-      color: #ddd6fe;
-    }
-    .nft-status.done {
-      background: rgba(34, 197, 94, 0.16);
-      border-color: rgba(34, 197, 94, 0.35);
-      color: #86efac;
-    }
-    .nft-status.sell {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: rgba(56, 189, 248, 0.38);
-      color: #bae6fd;
-    }
+    .nft-status { padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); font-size: 11.5px; font-weight: 800; text-align: center; color: var(--text); text-decoration: none; display: block; }
+    .nft-status.start { background: linear-gradient(135deg, rgba(255,107,44,0.22), rgba(255,61,84,0.22)); border-color: rgba(255,107,44,0.45); color: #ffd1bd; }
+    .nft-status.progress { background: rgba(124, 92, 255, 0.2); border-color: rgba(124, 92, 255, 0.45); color: #ddd6fe; }
+    .nft-status.done { background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.35); color: #86efac; }
+    .nft-status.sell { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.38); color: #bae6fd; }
 
     .lb-list { display: flex; flex-direction: column; gap: 10px; }
-    .lb-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 18px;
-      background: linear-gradient(90deg, rgba(28, 35, 49, 0.96), rgba(20, 25, 35, 0.96));
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
+    .lb-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 18px; background: linear-gradient(90deg, rgba(28, 35, 49, 0.96), rgba(20, 25, 35, 0.96)); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .lb-row.is-me { border-color: rgba(255, 107, 44, 0.55); background: linear-gradient(90deg, rgba(255, 107, 44, 0.14), rgba(20, 25, 35, 0.96)); }
     .lb-rank { width: 24px; text-align: center; font-size: 15px; font-weight: 900; color: #cbd5e1; flex-shrink: 0; }
     .lb-rank.top1 { color: #fbbf24; }
     .lb-rank.top2 { color: #e2e8f0; }
     .lb-rank.top3 { color: #f59e0b; }
-    .lb-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 15px;
-      font-weight: 900;
-      color: #fff;
-      flex-shrink: 0;
-    }
+    .lb-avatar { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 15px; font-weight: 900; color: #fff; flex-shrink: 0; }
     .lb-info { flex: 1; min-width: 0; }
     .lb-name { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .lb-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .together-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-top: 4px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      color: #86efac;
-      font-size: 10px;
-      font-weight: 700;
-    }
+    .together-badge { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; padding: 2px 7px; border-radius: 999px; background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.35); color: #86efac; font-size: 10px; font-weight: 700; }
     .lb-medals { display: flex; align-items: center; margin-right: 2px; flex-shrink: 0; }
-    .lb-medal-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      object-fit: cover;
-      border: 1.5px solid #0b0e14;
-      margin-left: -7px;
-      background: var(--surface-2);
-    }
+    .lb-medal-icon { width: 28px; height: 28px; border-radius: 9px; object-fit: cover; border: 1.5px solid #0b0e14; margin-left: -7px; background: var(--surface-2); }
     .lb-medal-icon:first-child { margin-left: 0; }
     .lb-medal-icon.pending { opacity: 0.28; filter: grayscale(1); }
-    .lb-score {
-      padding: 6px 10px;
-      border-radius: 12px;
-      background: rgba(124, 92, 255, 0.16);
-      border: 1px solid rgba(124, 92, 255, 0.32);
-      font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
+    .lb-score { padding: 6px 10px; border-radius: 12px; background: rgba(124, 92, 255, 0.16); border: 1px solid rgba(124, 92, 255, 0.32); font-size: 12px; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
 
     .btn-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
-    .btn-primary {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 16px;
-      border: none;
-      background: linear-gradient(135deg, var(--accent), #ff3d54);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .btn-secondary {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .btn-sell {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      background: rgba(56, 189, 248, 0.14);
-      color: #bae6fd;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .btn-copy {
-      width: 50px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 18px;
-      cursor: pointer;
-    }
+    .btn-primary { width: 100%; padding: 14px 16px; border-radius: 16px; border: none; background: linear-gradient(135deg, var(--accent), #ff3d54); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .btn-primary:disabled { opacity: 0.6; cursor: default; }
+    .btn-secondary { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-sell { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.14); color: #bae6fd; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-copy { width: 50px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 18px; cursor: pointer; }
 
-    .notice-box {
-      padding: 12px;
-      border-radius: 14px;
-      background: rgba(124, 92, 255, 0.12);
-      border: 1px solid rgba(124, 92, 255, 0.32);
-      font-size: 13px;
-      line-height: 1.45;
-      color: #e5e7eb;
-    }
-    .notice-box.ok {
-      background: rgba(34, 197, 94, 0.14);
-      border-color: rgba(34, 197, 94, 0.38);
-      color: #bbf7d0;
-    }
+    .notice-box { padding: 12px; border-radius: 14px; background: rgba(124, 92, 255, 0.12); border: 1px solid rgba(124, 92, 255, 0.32); font-size: 13px; line-height: 1.45; color: #e5e7eb; }
+    .notice-box.ok { background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.38); color: #bbf7d0; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .kv-row { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
@@ -490,56 +400,13 @@
       padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
       z-index: 30;
     }
-    .nav-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-    }
+    .nav-btn { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
     .nav-btn.active { color: var(--accent); }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 50;
-      padding: 12px;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: none; align-items: flex-end; justify-content: center; z-index: 50; padding: 12px; }
     .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 500px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 16px;
-      max-height: 88vh;
-      overflow-y: auto;
-    }
-    .pay-option {
-      width: 100%;
-      text-align: left;
-      padding: 14px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      margin-bottom: 10px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
+    .modal { width: 100%; max-width: 500px; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 16px; max-height: 88vh; overflow-y: auto; }
+    .pay-option { width: 100%; text-align: left; padding: 14px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); margin-bottom: 10px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .toast {
       position: fixed;
       left: 50%;
@@ -555,18 +422,11 @@
       pointer-events: none;
       transition: all 0.2s ease;
       z-index: 80;
+      max-width: 92vw;
+      text-align: center;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    input, select {
-      width: 100%;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 14px;
-      margin-bottom: 10px;
-    }
+    input, select { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 14px; margin-bottom: 10px; }
   </style>
 </head>
 <body>
@@ -576,54 +436,53 @@
         <div class="brand-badge">M</div>
         <div style="min-width:0;">
           <div class="brand-title">Medly <span class="pill">CLUB</span></div>
-          <div class="brand-sub">Victory Medals • Сезон 1</div>
+          <div class="brand-sub">Victory Medals</div>
         </div>
       </div>
-      <button class="icon-btn" id="help-btn" title="Правила">?</button>
+      <button class="icon-btn" id="help-btn" title="Справочник">?</button>
     </div>
 
     <section id="tab-stages" class="tab-section active">
+      <div class="carousel-wrap">
+        <div class="carousel" id="banner-carousel"></div>
+        <div class="carousel-dots" id="carousel-dots"></div>
+      </div>
+
       <div class="card">
         <div class="progress-row">
-          <div class="ring" id="season-ring" style="--p:0%">
+          <div class="ring" id="progress-ring" style="--p:0%">
             <div class="ring-inner"><span id="ring-count">0/3</span><span>ЭТАПА</span></div>
           </div>
           <div>
-            <div style="font-size:11px;font-weight:800;color:var(--accent);letter-spacing:0.06em;">ТРИАТЛОН-ВЫЗОВ</div>
-            <div style="font-size:18px;font-weight:800;margin-top:2px;">Собери сет Victory Medals</div>
+            <div style="font-size:11px;font-weight:800;color:var(--accent);letter-spacing:0.06em;">ТВОЙ ПРОГРЕСС</div>
+            <div style="font-size:18px;font-weight:800;margin-top:2px;">Собери Victory Medals</div>
             <div style="font-size:13px;color:var(--muted);margin-top:3px;">
               Пройдено: <b id="stat-km">0.0 км</b> • Медалей: <b id="stat-nft">0</b>
             </div>
           </div>
         </div>
         <div class="community-row">
-          <span>Официальное комьюнити клуба:</span>
+          <span>Официальный канал клуба:</span>
           <button class="link-chip" id="open-channel-btn">@medlyclub ↗</button>
         </div>
       </div>
 
-      <div class="bundle-banner" id="bundle-card">
-        <div class="bundle-top">
-          <div>
-            <div class="tag">🔥 ВЫГОДНЫЙ АБОНЕМЕНТ</div>
-            <div class="bundle-title">Триатлон 3 в 1</div>
-            <div class="bundle-sub">Бег 5+ • Плавание 1+ • Вело 20+ км</div>
-            <div style="font-size:12px;margin-top:6px;opacity:0.95;"><s>$39</s> • Экономия $7</div>
-          </div>
-          <button class="price-btn" id="bundle-pay-btn">$32</button>
-        </div>
-        <div class="medal-trio" id="bundle-trio"></div>
-      </div>
-
       <div class="section-head">
-        <div class="section-title">Дисциплины сезона</div>
-        <div class="section-hint">Нажми на этап → детали и оплата</div>
+        <div class="section-title">Дисциплины</div>
+        <div class="section-hint">Гарантированная медаль • $13</div>
       </div>
-
       <div id="stages-list"></div>
 
+      <div class="pools-block" id="pools-section">
+        <div class="section-head">
+          <div class="section-title">Пулы • 1 медаль на 10</div>
+          <div class="section-hint">$2 • 1 билет в раунде</div>
+        </div>
+        <div id="pools-list"></div>
+      </div>
+
       <div class="notice-box">
-        🛡 Античит проверяет средний темп по трекерам (Strava / Garmin / Zwift). Фон и узор подарка выпадают рандомно при выдаче.
+        🛡 Античит проверяет средний темп по трекерам (Strava / Garmin / Zwift). Фон и узор подарка выпадают случайно при выдаче.
       </div>
     </section>
 
@@ -637,7 +496,12 @@
     <section id="tab-submit" class="tab-section">
       <div class="card">
         <div style="font-size:18px;font-weight:800;margin-bottom:10px;">Сдать трек на проверку</div>
-        <label style="font-size:12px;color:var(--muted);">Этап</label>
+        <label style="font-size:12px;color:var(--muted);">Куда засчитать</label>
+        <select id="submit-entry-type">
+          <option value="stage">Обычный этап ($13 — гарантированная медаль)</option>
+          <option value="pool">Билет в пул ($2 — розыгрыш 1 из 10)</option>
+        </select>
+        <label style="font-size:12px;color:var(--muted);">Дисциплина</label>
         <select id="submit-stage">
           <option value="run">Бег (от 5 км)</option>
           <option value="swim">Плавание (от 1 км)</option>
@@ -655,8 +519,8 @@
 
     <section id="tab-leaderboard" class="tab-section">
       <div class="section-head" style="margin-bottom:12px;">
-        <div class="section-title">Рейтинг сезона</div>
-        <div class="section-hint">Медали: яркие = получены</div>
+        <div class="section-title">Рейтинг участников</div>
+        <div class="section-hint">Яркие медали = получены</div>
       </div>
       <div class="lb-list" id="leaderboard-list"></div>
     </section>
@@ -682,25 +546,68 @@
           <div class="friends-icon">👥</div>
           <div>
             <div class="friends-entry-title">Друзья</div>
-            <div class="friends-entry-sub">Прогресс команды и совместные забеги</div>
+            <div class="friends-entry-sub">Прогресс команды и общие финиши</div>
           </div>
         </div>
         <div class="friends-entry-badge" id="friends-entry-badge">0 чел. ›</div>
       </button>
 
       <div class="card">
+        <div class="sections-title">Разделы</div>
+        <div class="sections-grid-2">
+          <button class="section-tile guide-tile" id="open-guide-btn">
+            <span class="tile-icon">📖</span>
+            <span>Справочник</span>
+          </button>
+          <button class="section-tile support-tile" id="open-support-btn">
+            <span class="tile-icon">🎧</span>
+            <span>Поддержка</span>
+          </button>
+        </div>
+        <div class="sections-sublabel">Сообщество</div>
+        <div class="sections-grid-3">
+          <button class="section-tile compact" id="comm-channel-btn">
+            <span class="tile-icon">📣</span>
+            <span>Канал</span>
+          </button>
+          <button class="section-tile compact" id="comm-chat-btn">
+            <span class="tile-icon">💬</span>
+            <span>Чат</span>
+          </button>
+          <button class="section-tile compact" id="comm-market-btn">
+            <span class="tile-icon">💎</span>
+            <span>Bubbl</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
         <div style="font-size:15px;font-weight:800;margin-bottom:10px;">Витрина Victory Medals</div>
         <div class="nft-grid" id="profile-nft-list"></div>
       </div>
+
+      <div class="card" id="pool-wins-card" style="display:none;">
+        <div style="font-size:15px;font-weight:800;margin-bottom:10px;">Победы в пулах</div>
+        <div class="nft-grid" id="profile-pool-wins"></div>
+      </div>
+    </section>
+
+    <section id="tab-guide" class="tab-section">
+      <div class="guide-header">
+        <div class="guide-header-left">
+          <button class="icon-btn" id="guide-back-btn" title="Назад">←</button>
+          <div class="guide-title">Справочник</div>
+        </div>
+        <button class="icon-btn" id="guide-close-btn" title="Закрыть">✕</button>
+      </div>
+      <div class="guide-list" id="guide-list"></div>
     </section>
 
     <section id="tab-friends" class="tab-section">
       <div style="display:flex;gap:8px;margin-bottom:12px;">
         <button class="link-chip" id="back-to-profile-btn">← Назад в профиль</button>
       </div>
-
       <div id="inviter-block"></div>
-
       <div class="card">
         <div style="font-size:17px;font-weight:800;margin-bottom:4px;">Зови друзей в Medly</div>
         <div style="font-size:13px;color:var(--muted);line-height:1.45;margin-bottom:12px;">
@@ -711,7 +618,6 @@
           <button class="btn-copy" id="invite-copy-btn" title="Копировать ссылку">📋</button>
         </div>
       </div>
-
       <div class="section-head" style="margin-top:14px;">
         <div class="section-title">Моя команда</div>
         <div class="section-hint" id="friends-summary">0 чел. • 0 км</div>
@@ -749,26 +655,10 @@
       <button class="pay-option" id="pay-stars">
         <div>
           <div style="font-weight:800;">Telegram Stars (+30%)</div>
-          <div style="font-size:12px;color:var(--muted);">Нативный счёт в чате бота</div>
+          <div style="font-size:12px;color:var(--muted);">Оплата прямо в Mini App</div>
         </div>
         <div style="font-weight:800;" id="pay-stars-amt">—</div>
       </button>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="help-modal">
-    <div class="modal">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <div style="font-size:18px;font-weight:800;">Правила и медали</div>
-        <button class="icon-btn" id="close-help-modal">✕</button>
-      </div>
-      <div class="notice-box" style="margin-bottom:10px;">
-        🎲 Фон, узор и номер каждой медали становятся известны только после получения подарка.
-      </div>
-      <div class="kv-row"><span class="kv-label">Бег</span><span class="kv-val">от 5 км • $13</span></div>
-      <div class="kv-row"><span class="kv-label">Плавание</span><span class="kv-val">от 1 км • $13</span></div>
-      <div class="kv-row"><span class="kv-label">Вело</span><span class="kv-val">от 20 км • $13</span></div>
-      <div class="kv-row"><span class="kv-label">Пакет 3 в 1</span><span class="kv-val">все этапы • $32</span></div>
     </div>
   </div>
 
@@ -789,13 +679,20 @@
     }
 
     const CHANNEL_URL = "https://t.me/medlyclub";
+    const CHAT_URL = "https://t.me/medlychat";
+    const SUPPORT_URL = "https://t.me/medlyapp";
     const BUBBL_REF_URL = "https://t.me/bubbl/app?startapp=ddea2fcaa6e4bc8";
-    const BOT_USERNAME = "medlyapp";
     const API_BASE = "https://medly-bot.onrender.com";
     const API_ACTION_URL = `${API_BASE}/api/action`;
     const API_STATE_URL = `${API_BASE}/api/state`;
     const GRAM_USD = 0.754;
     const USD_KZT = 500;
+    const POOL_PRICE_USD = 2;
+    const POOL_TARGET = 10;
+
+    let botUsername = "medlyapp";
+    let paymentInFlight = false;
+    let trackSubmitting = false;
 
     const STAGES = [
       {
@@ -806,10 +703,10 @@
         distance: "от 5 км",
         priceUsd: 13,
         medalName: "Finish Line",
-        giftId: "103296",
-        imgUrl: "https://nft.fragment.com/gift/victorymedal-103296.medium.jpg",
-        nftUrl: "https://t.me/nft/VictoryMedal-103296",
-        description: "Онлайн-забег от 5 км. Допускаются уличные треки, манеж и беговая дорожка с подтверждением в трекере."
+        giftId: "46795",
+        imgUrl: "https://nft.fragment.com/gift/victorymedal-46795.medium.jpg",
+        nftUrl: "https://t.me/nft/VictoryMedal-46795",
+        description: "Онлайн-забег от 5 км. Подойдут улица, манеж и беговая дорожка с записью в трекере."
       },
       {
         id: "swim",
@@ -819,9 +716,9 @@
         distance: "от 1 км",
         priceUsd: 13,
         medalName: "Top Swimmer",
-        giftId: "11545",
-        imgUrl: "https://nft.fragment.com/gift/victorymedal-11545.medium.jpg",
-        nftUrl: "https://t.me/nft/VictoryMedal-11545",
+        giftId: "85722",
+        imgUrl: "https://nft.fragment.com/gift/victorymedal-85722.medium.jpg",
+        nftUrl: "https://t.me/nft/VictoryMedal-85722",
         description: "Дистанция от 1 км в бассейне или на открытой воде. Фиксируется часами или протоколом заплыва."
       },
       {
@@ -832,41 +729,237 @@
         distance: "от 20 км",
         priceUsd: 13,
         medalName: "Great Athlete",
-        giftId: "73338",
-        imgUrl: "https://nft.fragment.com/gift/victorymedal-73338.medium.jpg",
-        nftUrl: "https://t.me/nft/VictoryMedal-73338",
+        giftId: "37326",
+        imgUrl: "https://nft.fragment.com/gift/victorymedal-37326.medium.jpg",
+        nftUrl: "https://t.me/nft/VictoryMedal-37326",
         description: "Заезд от 20 км на шоссе, гравийнике или велостанке (Zwift / Rouvy / TrainerRoad)."
       }
     ];
 
-    const LEADERBOARD = [
-      { rank: 1, name: "Азиз (Алматы)", initials: "АЗ", bg: "linear-gradient(135deg,#ff6b2c,#f59e0b)", km: "42.0 км", done: ["run", "swim", "bike"] },
-      { rank: 2, name: "Данияр К.", initials: "ДК", bg: "linear-gradient(135deg,#0284c7,#38bdf8)", km: "28.5 км", done: ["run", "swim"] },
-      { rank: 3, name: "Айгерим М.", initials: "АМ", bg: "linear-gradient(135deg,#7c5cff,#ec4899)", km: "12.0 км", done: ["run"] }
+    const BANNERS = [
+      {
+        id: "channel",
+        cssClass: "slide-channel",
+        tag: "Комьюнити",
+        title: "Канал @medlyclub",
+        sub: "Финишёры, розыгрыши пулов и новости клуба.",
+        cta: "Открыть канал ↗",
+        icon: "📣",
+        action: `url:${CHANNEL_URL}`
+      },
+      {
+        id: "pools",
+        cssClass: "slide-pool",
+        tag: "Низкий вход • $2",
+        title: "Пулы: 1 медаль на 10",
+        sub: "Бег, плавание и вело отдельно. Участие засчитывается после проверки трека.",
+        cta: "К пулам ↓",
+        icon: "🎲",
+        action: "scroll:pools-section"
+      },
+      {
+        id: "guide",
+        cssClass: "slide-guide",
+        tag: "Гайд клуба",
+        title: "Справочник Medly",
+        sub: "Правила, NFT простыми словами и зачем нужен Telegram Premium.",
+        cta: "Открыть справочник →",
+        icon: "📖",
+        action: "guide:start"
+      }
     ];
 
-    const INVITER = {
-      name: "Азиз (Алматы)",
-      initials: "АЗ",
-      bg: "linear-gradient(135deg,#ff6b2c,#f59e0b)",
-      km: 42.0,
-      done: ["run", "swim", "bike"]
-    };
-
-    const FRIENDS = [
-      { name: "Данияр К.", initials: "ДК", bg: "linear-gradient(135deg,#0284c7,#38bdf8)", km: 28.5, done: ["run", "swim"] },
-      { name: "Айгерим М.", initials: "АМ", bg: "linear-gradient(135deg,#7c5cff,#ec4899)", km: 12.0, done: ["run"] },
-      { name: "Тимур С.", initials: "ТС", bg: "linear-gradient(135deg,#10b981,#06b6d4)", km: 0, done: [] }
+    const GUIDE_ITEMS = [
+      {
+        id: "start",
+        icon: "🚀",
+        title: "С чего начать",
+        body: `
+          <p>В Medly ты проходишь реальную дистанцию по бегу, плаванию или вело и забираешь коллекционную медаль <b>Victory Medal</b> прямо в Telegram.</p>
+          <ul>
+            <li>Выбери дисциплину ($13 — гарантированная медаль) или зайди в пул ($2 — 1 медаль на 10 финишёров).</li>
+            <li>Оплати участие удобным способом: звёздами прямо здесь, через GRAM или переводом на карту (KZT).</li>
+            <li>Пройди дистанцию и сдай ссылку на тренировку из Strava, Garmin или Zwift.</li>
+            <li>После проверки забери свою медаль в профиль и витрину.</li>
+          </ul>
+        `,
+        actionLabel: "Перейти к этапам →",
+        action: "tab:tab-stages"
+      },
+      {
+        id: "values",
+        icon: "🧭",
+        title: "Ценности клуба",
+        body: `
+          <ul>
+            <li><b>Сначала спорт, потом награда.</b> Медаль нельзя накликать или забрать просто так — за ней всегда стоит реальная дистанция.</li>
+            <li><b>Без гонки за рекордами.</b> Пороги по силам любителю (5 км / 1 км / 20 км). Можно идти в своём темпе — засчитывается сам финиш.</li>
+            <li><b>Честная игра.</b> Античит защищает результаты тех, кто честно выходит на пробежку, в бассейн или на велотренировку.</li>
+            <li><b>Уникальная медаль у каждого.</b> Фон, узор и номер выпадают случайно, поэтому двух одинаковых наград не бывает.</li>
+          </ul>
+        `
+      },
+      {
+        id: "stages",
+        icon: "🏁",
+        title: "Этапы и пакет 3 в 1",
+        body: `
+          <ul>
+            <li><b>Бег:</b> от 5 км — $13 • медаль <b>Finish Line</b></li>
+            <li><b>Плавание:</b> от 1 км — $13 • медаль <b>Top Swimmer</b></li>
+            <li><b>Вело:</b> от 20 км — $13 • медаль <b>Great Athlete</b></li>
+            <li><b>Дополнительно в боте:</b> пакет «Триатлон 3 в 1» за <b>$32</b> (экономия $7).</li>
+          </ul>
+          <p>Неоплаченные этапы в профиле отмечены кнопкой <b>«Начать»</b>. Статус <b>«В процессе»</b> появляется только после подтверждения оплаты.</p>
+        `,
+        actionLabel: "Выбрать этап →",
+        action: "tab:tab-stages"
+      },
+      {
+        id: "pools",
+        icon: "🎲",
+        title: "Пулы за $2 (1 медаль на 10)",
+        body: `
+          <p>Если не готов сразу брать этап за $13, зайди в пул по своей дисциплине (Бег, Плавание или Вело).</p>
+          <ul>
+            <li>Цена билета — <b>$2</b>. В одном раунде один человек может взять только один билет.</li>
+            <li>Место засчитывается после того, как модератор одобрит твой трек.</li>
+            <li>Когда набирается <b>10 / 10 финишёров</b>, бот случайно выбирает победителя и открывает следующий раунд.</li>
+            <li>Если пул успел закрыться до проверки твоего трека, оплаченный билет автоматически переносится в следующий раунд.</li>
+          </ul>
+        `,
+        actionLabel: "Перейти к пулам →",
+        action: "scroll:pools-section"
+      },
+      {
+        id: "payment",
+        icon: "💳",
+        title: "Оплата и подтверждение",
+        body: `
+          <ul>
+            <li><b>Telegram Stars (+30%):</b> оплата открывается прямо внутри Mini App, без перехода в чат, и подтверждается автоматически.</li>
+            <li><b>GRAM (без комиссии):</b> пересчёт по актуальному курсу. При переводе укажи <code>memo</code> (например, <code>MD-12</code>), нажми «Я оплатил» в боте и пришли скриншот или ссылку на Tonviewer.</li>
+            <li><b>Перевод на карту (KZT):</b> реквизиты и загрузка чека прямо в чате бота.</li>
+          </ul>
+          <p>Как только оплата подтверждена, кнопка «Оплатить» в деталях этапа пропадает — остаётся только <b>«Сдать трек»</b>.</p>
+        `
+      },
+      {
+        id: "anticheat",
+        icon: "🛡",
+        title: "Трекинг и античит",
+        body: `
+          <p>Принимаются открытые ссылки из <b>Strava</b>, <b>Garmin Connect</b>, <b>Zwift</b> и других трекеров. Система проверяет минимальную дистанцию и средний темп:</p>
+          <ul>
+            <li><b>Бег:</b> от 5 км, темп 2.5–12.0 мин/км.</li>
+            <li><b>Плавание:</b> от 1 км, темп 0.83–5.0 мин/100м.</li>
+            <li><b>Вело:</b> от 20 км, скорость 12–55 км/ч.</li>
+          </ul>
+          <p>Если темп выбивается за границы, трек не отклоняется автоматически — его вручную смотрит модератор.</p>
+        `,
+        actionLabel: "Сдать трек →",
+        action: "tab:tab-submit"
+      },
+      {
+        id: "nft",
+        icon: "🏅",
+        title: "Что такое NFT-медаль (без крипты)",
+        body: `
+          <p>Как железная медаль с марафона с личным номером, только в Telegram — всегда под рукой и не пылится в шкафу.</p>
+          <ul>
+            <li><b>Принадлежит только тебе.</b> Это официальный коллекционный подарок Telegram из ограниченной серии с номером и ссылкой <code>t.me/nft/...</code>.</li>
+            <li><b>Без повторов.</b> Фон, узор и номер выпадают случайно при выдаче.</li>
+            <li><b>Можно продать или подарить.</b> Оставляй на память, дари другу или продавай коллекционерам.</li>
+          </ul>
+          <p>Криптокошелёк не нужен — всё работает прямо внутри Telegram.</p>
+        `
+      },
+      {
+        id: "premium",
+        icon: "⭐️",
+        title: "Зачем Telegram Premium",
+        body: `
+          <ul>
+            <li><b>Без Premium:</b> медаль полностью твоя. Она лежит в разделе «Подарки» в профиле, её можно закрепить, скинуть ссылку друзьям, подарить или продать.</li>
+            <li><b>С Telegram Premium:</b> медаль можно поставить рядом с именем как статус — её видно в чатах, а профиль подстроится под цвета и узор награды.</li>
+          </ul>
+        `
+      },
+      {
+        id: "market",
+        icon: "💎",
+        title: "Продажа на Bubbl",
+        body: `
+          <p>Когда медаль привязана к профилю, в витрине и внутри этапа появляется её реальное превью, номер и кнопка <b>«Продать ↗»</b>.</p>
+          <p>Она ведёт на маркетплейс <b>Bubbl</b>, где можно посмотреть цены похожих моделей и выставить свой подарок на продажу.</p>
+        `,
+        actionLabel: "Открыть Bubbl →",
+        action: `url:${BUBBL_REF_URL}`
+      },
+      {
+        id: "friends",
+        icon: "👥",
+        title: "Друзья и команда",
+        body: `
+          <p>В разделе «Друзья» есть твоя личная ссылка. Все, кто зайдёт по ней, появятся в команде: видно пройденные дистанции, медали и общий километраж.</p>
+          <p>За общие пройденные этапы начисляется бейдж <b>«Финишировали вместе»</b>.</p>
+        `,
+        actionLabel: "Открыть друзей →",
+        action: "tab:tab-friends"
+      },
+      {
+        id: "updates",
+        icon: "🏆",
+        title: "Что добавим дальше",
+        badge: "Скоро",
+        body: `
+          <p>Сейчас работают три дисциплины, три отдельных пула по $2 и пакет «Триатлон 3 в 1» в боте.</p>
+          <p>Следующим шагом разделим рейтинг на три отдельные таблицы для бега, плавания и вело. Все обновления и финишёры публикуются в канале клуба.</p>
+        `,
+        actionLabel: "Перейти в @medlyclub →",
+        action: `url:${CHANNEL_URL}`
+      }
     ];
 
     const state = {
       paidStages: new Set(),
       completedStages: new Set(),
       awards: {},
+      pools: {
+        run: { round_num: 1, approved_count: 0, target: POOL_TARGET, price_usd: POOL_PRICE_USD, my_status: "none" },
+        swim: { round_num: 1, approved_count: 0, target: POOL_TARGET, price_usd: POOL_PRICE_USD, my_status: "none" },
+        bike: { round_num: 1, approved_count: 0, target: POOL_TARGET, price_usd: POOL_PRICE_USD, my_status: "none" }
+      },
+      poolWins: [],
+      leaderboard: [],
+      inviter: null,
+      friends: [],
       totalKm: 0,
-      pendingOrder: { label: "Триатлон 3 в 1", priceUsd: 32, code: "bundle_all" },
-      currentStageId: "run"
+      pendingOrder: { label: "Бег (от 5 км)", priceUsd: 13, code: "stage_run" },
+      currentStageId: "run",
+      currentTab: "tab-stages",
+      guideReturnTab: "tab-profile",
+      openGuideId: "start",
+      carouselIndex: 0
     };
+
+    let carouselTimer = null;
+    let carouselPauseUntil = 0;
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeUrl(url) {
+      const s = String(url || "").trim();
+      if (s.startsWith("https://") || s.startsWith("http://")) return s;
+      return "#";
+    }
 
     function getUser() {
       return tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
@@ -874,11 +967,20 @@
 
     function getUserId() {
       const user = getUser();
-      return user ? String(user.id) : "demo";
+      return user ? String(user.id) : "";
     }
 
     function getReferralLink() {
-      return `https://t.me/${BOT_USERNAME}?start=ref_${getUserId()}`;
+      const uid = getUserId();
+      return uid ? `https://t.me/${botUsername}?start=ref_${uid}` : `https://t.me/${botUsername}`;
+    }
+
+    function getMedalImg(st, awardOrNum) {
+      const num = typeof awardOrNum === "string" ? awardOrNum : (awardOrNum && (awardOrNum.num || awardOrNum.gift_num));
+      if (num && /^\d+$/.test(String(num))) {
+        return `https://nft.fragment.com/gift/victorymedal-${num}.medium.jpg`;
+      }
+      return st.imgUrl;
     }
 
     function showToast(msg) {
@@ -886,7 +988,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
     }
 
     function openExternal(url) {
@@ -899,6 +1001,32 @@
       }
     }
 
+    function scrollToPools() {
+      switchTab("tab-stages");
+      setTimeout(() => {
+        const block = document.getElementById("pools-section");
+        if (block) {
+          block.scrollIntoView({ behavior: "smooth", block: "start" });
+          block.classList.add("highlight");
+          setTimeout(() => block.classList.remove("highlight"), 1400);
+        }
+      }, 60);
+    }
+
+    function handleAction(action) {
+      if (!action) return;
+      if (action.startsWith("tab:")) {
+        switchTab(action.replace("tab:", ""));
+      } else if (action.startsWith("url:")) {
+        openExternal(action.replace("url:", ""));
+      } else if (action.startsWith("guide:")) {
+        state.openGuideId = action.replace("guide:", "") || "start";
+        openGuide(state.currentTab);
+      } else if (action === "scroll:pools-section") {
+        scrollToPools();
+      }
+    }
+
     async function syncStateFromServer() {
       const user = getUser();
       if (!user) return;
@@ -906,15 +1034,23 @@
         const res = await fetch(`${API_STATE_URL}?user_id=${encodeURIComponent(user.id)}`);
         const data = await res.json();
         if (data && data.ok) {
+          if (data.bot_username) botUsername = String(data.bot_username);
           state.paidStages = new Set(data.paid_stages || []);
           state.completedStages = new Set(data.completed_stages || []);
           state.awards = data.awards || {};
+          if (data.pools) state.pools = data.pools;
+          state.poolWins = Array.isArray(data.pool_wins) ? data.pool_wins : [];
+          state.leaderboard = Array.isArray(data.leaderboard) ? data.leaderboard : [];
+          state.inviter = data.inviter || null;
+          state.friends = Array.isArray(data.friends) ? data.friends : [];
           state.totalKm = Number(data.total_km || 0);
           document.getElementById("stat-km").textContent = `${state.totalKm.toFixed(1)} км`;
           renderStages();
+          renderPools();
+          renderLeaderboard();
           renderProfile();
           renderFriends();
-          if (document.getElementById("tab-stage-detail").classList.contains("active")) {
+          if (state.currentTab === "tab-stage-detail") {
             openStageDetail(state.currentStageId);
           }
         }
@@ -927,10 +1063,14 @@
       document.querySelectorAll(".tab-section").forEach((s) => s.classList.remove("active"));
       const target = document.getElementById(tabId);
       if (target) target.classList.add("active");
+      state.currentTab = tabId;
 
       let navTab = tabId;
       if (tabId === "tab-stage-detail") navTab = "tab-stages";
       if (tabId === "tab-friends") navTab = "tab-profile";
+      if (tabId === "tab-guide") {
+        navTab = state.guideReturnTab === "tab-stage-detail" ? "tab-stages" : (state.guideReturnTab === "tab-friends" ? "tab-profile" : state.guideReturnTab);
+      }
 
       document.querySelectorAll(".nav-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.tab === navTab);
@@ -938,20 +1078,121 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function renderMedalIcons(doneList) {
-      return STAGES.map((st) => {
-        const has = doneList.includes(st.id);
-        return `<img class="lb-medal-icon ${has ? "" : "pending"}" src="${st.imgUrl}" alt="${st.medalName}" title="${st.medalName}: ${has ? "получена" : "в процессе"}" />`;
-      }).join("");
+    function openGuide(fromTab) {
+      if (state.currentTab !== "tab-guide") {
+        state.guideReturnTab = fromTab || state.currentTab || "tab-profile";
+      }
+      renderGuide();
+      switchTab("tab-guide");
     }
 
-    function renderBundleTrio() {
-      document.getElementById("bundle-trio").innerHTML = STAGES.map((st) => `
-        <div class="medal-trio-item">
-          <img src="${st.imgUrl}" alt="${st.medalName}" loading="lazy" onerror="this.style.opacity='0.25'" />
-          <div class="medal-trio-label">${st.medalName}</div>
-        </div>
+    function renderCarousel() {
+      const track = document.getElementById("banner-carousel");
+      const dots = document.getElementById("carousel-dots");
+
+      track.innerHTML = BANNERS.map((b) => `
+        <button class="carousel-slide ${b.cssClass}" type="button" data-action="${b.action}">
+          <div class="slide-body">
+            <div class="slide-tag">${b.tag}</div>
+            <div class="slide-title">${b.title}</div>
+            <div class="slide-sub">${b.sub}</div>
+            <div class="slide-cta">${b.cta}</div>
+          </div>
+          <div class="slide-icon-box">${b.icon}</div>
+        </button>
       `).join("");
+
+      dots.innerHTML = BANNERS.map((_, i) => `
+        <button class="carousel-dot ${i === 0 ? "active" : ""}" type="button" data-slide="${i}" aria-label="Слайд ${i + 1}"></button>
+      `).join("");
+
+      track.querySelectorAll(".carousel-slide").forEach((btn) => {
+        btn.addEventListener("click", () => handleAction(btn.dataset.action));
+      });
+
+      dots.querySelectorAll(".carousel-dot").forEach((dot) => {
+        dot.addEventListener("click", () => {
+          goToSlide(Number(dot.dataset.slide || 0));
+          carouselPauseUntil = Date.now() + 8000;
+        });
+      });
+
+      let scrollDebounce;
+      track.addEventListener("scroll", () => {
+        clearTimeout(scrollDebounce);
+        scrollDebounce = setTimeout(() => {
+          const w = track.clientWidth || 1;
+          const idx = Math.round(track.scrollLeft / w);
+          state.carouselIndex = Math.max(0, Math.min(BANNERS.length - 1, idx));
+          updateCarouselDots();
+        }, 70);
+      });
+
+      track.addEventListener("touchstart", () => { carouselPauseUntil = Date.now() + 8000; }, { passive: true });
+      track.addEventListener("pointerdown", () => { carouselPauseUntil = Date.now() + 8000; });
+
+      clearInterval(carouselTimer);
+      carouselTimer = setInterval(() => {
+        if (state.currentTab !== "tab-stages" || Date.now() < carouselPauseUntil) return;
+        const nextIdx = (state.carouselIndex + 1) % BANNERS.length;
+        goToSlide(nextIdx);
+      }, 4500);
+    }
+
+    function goToSlide(idx) {
+      const track = document.getElementById("banner-carousel");
+      state.carouselIndex = idx;
+      track.scrollTo({ left: idx * track.clientWidth, behavior: "smooth" });
+      updateCarouselDots();
+    }
+
+    function updateCarouselDots() {
+      document.querySelectorAll(".carousel-dot").forEach((dot, i) => {
+        dot.classList.toggle("active", i === state.carouselIndex);
+      });
+    }
+
+    function renderGuide() {
+      const list = document.getElementById("guide-list");
+      list.innerHTML = GUIDE_ITEMS.map((item) => {
+        const isOpen = state.openGuideId === item.id;
+        return `
+          <div class="guide-item ${isOpen ? "open" : ""}" data-guide-id="${item.id}">
+            <button class="guide-trigger" type="button">
+              <span class="guide-icon">${item.icon}</span>
+              <span class="guide-heading">
+                <span>${item.title}</span>
+                ${item.badge ? `<span class="guide-badge">${item.badge}</span>` : ""}
+              </span>
+              <span class="guide-plus">${isOpen ? "−" : "+"}</span>
+            </button>
+            <div class="guide-body">
+              ${item.body}
+              ${item.actionLabel ? `<button class="guide-action" type="button" data-action="${item.action}">${item.actionLabel}</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll(".guide-trigger").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.closest(".guide-item").dataset.guideId;
+          state.openGuideId = state.openGuideId === id ? "" : id;
+          renderGuide();
+        });
+      });
+
+      list.querySelectorAll(".guide-action").forEach((btn) => {
+        btn.addEventListener("click", () => handleAction(btn.dataset.action));
+      });
+    }
+
+    function renderMedalIcons(doneList) {
+      const list = Array.isArray(doneList) ? doneList : [];
+      return STAGES.map((st) => {
+        const has = list.includes(st.id);
+        return `<img class="lb-medal-icon ${has ? "" : "pending"}" src="${st.imgUrl}" alt="${st.medalName}" title="${st.medalName}: ${has ? "получена" : "в процессе"}" />`;
+      }).join("");
     }
 
     function renderStages() {
@@ -987,8 +1228,77 @@
 
       const doneCount = state.completedStages.size;
       document.getElementById("ring-count").textContent = `${doneCount}/3`;
-      document.getElementById("season-ring").style.setProperty("--p", `${Math.round((doneCount / 3) * 100)}%`);
-      document.getElementById("stat-nft").textContent = String(doneCount);
+      document.getElementById("progress-ring").style.setProperty("--p", `${Math.round((doneCount / 3) * 100)}%`);
+      document.getElementById("stat-nft").textContent = String(doneCount + state.poolWins.length);
+    }
+
+    function renderPools() {
+      const list = document.getElementById("pools-list");
+      list.innerHTML = STAGES.map((st) => {
+        const p = state.pools[st.id] || { round_num: 1, approved_count: 0, target: POOL_TARGET, price_usd: POOL_PRICE_USD, my_status: "none" };
+        const pct = Math.min(100, Math.round((p.approved_count / p.target) * 100));
+        let actionHtml = `<button class="pool-btn" type="button" data-pool-pay="${st.id}">Участвовать в пуле • $${p.price_usd}</button>`;
+
+        if (p.my_status === "awaiting_track") {
+          actionHtml = `<button class="pool-btn track" type="button" data-pool-track="${st.id}">Билет есть → Сдать трек</button>`;
+        } else if (p.my_status === "pending") {
+          actionHtml = `<div class="pool-status-pill warn">Трек на проверке</div>`;
+        } else if (p.my_status === "flagged") {
+          actionHtml = `<div class="pool-status-pill warn">Трек на доп. проверке</div>`;
+        } else if (p.my_status === "rejected") {
+          actionHtml = `<button class="pool-btn track" type="button" data-pool-track="${st.id}">Трек отклонён → Сдать снова</button>`;
+        } else if (p.my_status === "approved") {
+          actionHtml = `<div class="pool-status-pill ok">✓ Ты в розыгрыше Пула #${p.round_num}</div>`;
+        }
+
+        return `
+          <div class="pool-card">
+            <div class="pool-top">
+              <div class="pool-thumb">
+                <img src="${st.imgUrl}" alt="${st.medalName}" loading="lazy" onerror="this.style.opacity='0.2'" />
+              </div>
+              <div class="pool-info">
+                <div class="pool-title-row">
+                  <div class="pool-title">${st.name} • Пул #${p.round_num}</div>
+                  <div class="pool-price-pill">$${p.price_usd}</div>
+                </div>
+                <div class="pool-sub">Приз: ${st.medalName} • ${st.distance}</div>
+              </div>
+            </div>
+            <div class="pool-progress-wrap">
+              <div class="pool-progress-meta">
+                <span>Финишёров (одобрено треков)</span>
+                <b>${p.approved_count} / ${p.target}</b>
+              </div>
+              <div class="pool-bar">
+                <div class="pool-bar-fill" style="width:${pct}%"></div>
+              </div>
+            </div>
+            <div class="pool-action-row">${actionHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll("[data-pool-pay]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const stId = btn.dataset.poolPay;
+          const st = STAGES.find((x) => x.id === stId);
+          const p = state.pools[stId] || { round_num: 1, price_usd: POOL_PRICE_USD };
+          openPayModal({
+            label: `Пул #${p.round_num} • ${st.name}`,
+            priceUsd: p.price_usd || POOL_PRICE_USD,
+            code: `pool_${stId}`
+          });
+        });
+      });
+
+      list.querySelectorAll("[data-pool-track]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("submit-entry-type").value = "pool";
+          document.getElementById("submit-stage").value = btn.dataset.poolTrack;
+          switchTab("tab-submit");
+        });
+      });
     }
 
     function openStageDetail(stageId) {
@@ -997,7 +1307,7 @@
       const isPaid = state.paidStages.has(st.id) || isDone;
       const award = state.awards[st.id] || null;
       const hasAward = Boolean(award && award.url);
-      const numLabel = hasAward && award.num ? `#${award.num}` : (isDone ? "Ожидает выдачи" : "После получения");
+      const numLabel = hasAward && award.num ? `#${escapeHtml(award.num)}` : (isDone ? "Ожидает выдачи" : "После получения");
       state.currentStageId = st.id;
 
       let buttonsHtml = "";
@@ -1007,7 +1317,7 @@
             🏅 Этап зачтён! ${hasAward ? "Твоя медаль уже привязана ниже." : "Ожидай ссылку на переданную медаль от организатора."}
           </div>
           <div style="display:grid;gap:10px;">
-            ${hasAward ? `<a class="btn-secondary" href="${award.url}" target="_blank" rel="noopener">Открыть мою медаль в Telegram ↗</a>` : ""}
+            ${hasAward ? `<a class="btn-secondary" href="${safeUrl(award.url)}" target="_blank" rel="noopener">Открыть мою медаль в Telegram ↗</a>` : ""}
             ${hasAward ? `<a class="btn-sell" href="${BUBBL_REF_URL}" target="_blank" rel="noopener">Продать на Bubbl ↗</a>` : ""}
           </div>
         `;
@@ -1032,11 +1342,11 @@
       document.getElementById("stage-detail-content").innerHTML = `
         <div class="detail-hero">
           <div class="detail-medal-frame">
-            <img src="${st.imgUrl}" alt="${st.medalName}" onerror="this.style.opacity='0.2'" />
+            <img src="${getMedalImg(st, award)}" alt="${st.medalName}" onerror="this.onerror=null;this.src='${st.imgUrl}'" />
           </div>
           <div class="stage-kicker" style="color:var(--accent);">${st.kicker}</div>
           <div style="font-size:22px;font-weight:900;margin-top:2px;">${st.medalName} • ${st.name}</div>
-          <div style="font-size:13px;color:var(--muted);margin-top:4px;">${hasAward && award.num ? `#${award.num} • ` : ""}${st.distance}</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:4px;">${hasAward && award.num ? `#${escapeHtml(award.num)} • ` : ""}${st.distance}</div>
           <div style="font-size:14px;line-height:1.5;color:var(--text);margin-top:10px;">${st.description}</div>
           <div class="notice-box" style="margin-top:12px;">
             🎲 Фон, узор и номер подарка становятся известны после получения награды.
@@ -1062,6 +1372,7 @@
       const submitBtn = document.getElementById("detail-submit-btn");
       if (submitBtn) {
         submitBtn.addEventListener("click", () => {
+          document.getElementById("submit-entry-type").value = "stage";
           document.getElementById("submit-stage").value = st.id;
           switchTab("tab-submit");
         });
@@ -1072,45 +1383,54 @@
 
     function renderLeaderboard() {
       const container = document.getElementById("leaderboard-list");
-      container.innerHTML = LEADERBOARD.map((row) => {
+      if (!state.leaderboard.length) {
+        container.innerHTML = `<div class="notice-box">Пока нет зачтённых результатов — сдай первый трек и возглавь таблицу!</div>`;
+        return;
+      }
+
+      container.innerHTML = state.leaderboard.map((row) => {
         const rankCls = row.rank === 1 ? "top1" : row.rank === 2 ? "top2" : row.rank === 3 ? "top3" : "";
+        const doneArr = Array.isArray(row.done) ? row.done : [];
+        const kmVal = Number(row.km || 0).toFixed(1);
         return `
-          <div class="lb-row">
-            <div class="lb-rank ${rankCls}">${row.rank}</div>
-            <div class="lb-avatar" style="background:${row.bg};">${row.initials}</div>
+          <div class="lb-row ${row.is_me ? "is-me" : ""}">
+            <div class="lb-rank ${rankCls}">${Number(row.rank || 0)}</div>
+            <div class="lb-avatar" style="background:${escapeHtml(row.bg || "linear-gradient(135deg,#ff6b2c,#f59e0b)")};">${escapeHtml(row.initials || "УЧ")}</div>
             <div class="lb-info">
-              <div class="lb-name">${row.name}</div>
-              <div class="lb-sub">${row.done.length} / 3 этапов</div>
+              <div class="lb-name">${escapeHtml(row.name || "Участник")}${row.is_me ? " (ты)" : ""}</div>
+              <div class="lb-sub">${doneArr.length} / 3 этапов</div>
             </div>
-            <div class="lb-medals">${renderMedalIcons(row.done)}</div>
-            <div class="lb-score">${row.km}</div>
+            <div class="lb-medals">${renderMedalIcons(doneArr)}</div>
+            <div class="lb-score">${kmVal} км</div>
           </div>
         `;
       }).join("");
     }
 
     function renderFriends() {
-      const totalKm = FRIENDS.reduce((acc, f) => acc + f.km, 0);
-      document.getElementById("friends-entry-badge").textContent = `${FRIENDS.length} чел. • ${totalKm.toFixed(0)} км ›`;
-      document.getElementById("friends-summary").textContent = `${FRIENDS.length} чел. • ${totalKm.toFixed(1)} км`;
+      const totalKm = state.friends.reduce((acc, f) => acc + Number(f.km || 0), 0);
+      document.getElementById("friends-entry-badge").textContent = `${state.friends.length} чел. • ${totalKm.toFixed(0)} км ›`;
+      document.getElementById("friends-summary").textContent = `${state.friends.length} чел. • ${totalKm.toFixed(1)} км`;
 
       const inviterEl = document.getElementById("inviter-block");
-      if (INVITER) {
-        const hasCommon = INVITER.done.some((id) => state.completedStages.has(id));
+      if (state.inviter) {
+        const inv = state.inviter;
+        const invDone = Array.isArray(inv.done) ? inv.done : [];
+        const hasCommon = invDone.some((id) => state.completedStages.has(id));
         inviterEl.innerHTML = `
           <div class="section-head" style="margin-bottom:8px;">
             <div class="section-title">Кто меня пригласил</div>
             <div class="section-hint">Догони напарника</div>
           </div>
           <div class="lb-row" style="margin-bottom:14px;">
-            <div class="lb-avatar" style="background:${INVITER.bg};">${INVITER.initials}</div>
+            <div class="lb-avatar" style="background:${escapeHtml(inv.bg || "linear-gradient(135deg,#ff6b2c,#f59e0b)")};">${escapeHtml(inv.initials || "УЧ")}</div>
             <div class="lb-info">
-              <div class="lb-name">${INVITER.name}</div>
-              <div class="lb-sub">${INVITER.done.length} / 3 этапов</div>
+              <div class="lb-name">${escapeHtml(inv.name || "Участник")}</div>
+              <div class="lb-sub">${invDone.length} / 3 этапов</div>
               ${hasCommon ? `<div class="together-badge">🤝 Финишировали вместе</div>` : ""}
             </div>
-            <div class="lb-medals">${renderMedalIcons(INVITER.done)}</div>
-            <div class="lb-score">${INVITER.km.toFixed(1)} км</div>
+            <div class="lb-medals">${renderMedalIcons(invDone)}</div>
+            <div class="lb-score">${Number(inv.km || 0).toFixed(1)} км</div>
           </div>
         `;
       } else {
@@ -1118,24 +1438,25 @@
       }
 
       const listEl = document.getElementById("friends-list");
-      if (!FRIENDS.length) {
-        listEl.innerHTML = `<div class="notice-box">Пригласи друга — вы будете видеть прогресс друг друга и медали в одном окне.</div>`;
+      if (!state.friends.length) {
+        listEl.innerHTML = `<div class="notice-box">Пока никого нет. Поделись ссылкой выше — здесь появится прогресс друзей и общие финиши.</div>`;
         return;
       }
 
-      listEl.innerHTML = FRIENDS.map((f, idx) => {
-        const hasCommon = f.done.some((id) => state.completedStages.has(id));
+      listEl.innerHTML = state.friends.map((f, idx) => {
+        const fDone = Array.isArray(f.done) ? f.done : [];
+        const hasCommon = fDone.some((id) => state.completedStages.has(id));
         return `
           <div class="lb-row">
             <div class="lb-rank">${idx + 1}</div>
-            <div class="lb-avatar" style="background:${f.bg};">${f.initials}</div>
+            <div class="lb-avatar" style="background:${escapeHtml(f.bg || "linear-gradient(135deg,#0284c7,#38bdf8)")};">${escapeHtml(f.initials || "УЧ")}</div>
             <div class="lb-info">
-              <div class="lb-name">${f.name}</div>
-              <div class="lb-sub">${f.done.length} / 3 этапов</div>
+              <div class="lb-name">${escapeHtml(f.name || "Участник")}</div>
+              <div class="lb-sub">${fDone.length} / 3 этапов</div>
               ${hasCommon ? `<div class="together-badge">🤝 Финишировали вместе</div>` : ""}
             </div>
-            <div class="lb-medals">${renderMedalIcons(f.done)}</div>
-            <div class="lb-score">${f.km.toFixed(1)} км</div>
+            <div class="lb-medals">${renderMedalIcons(fDone)}</div>
+            <div class="lb-score">${Number(f.km || 0).toFixed(1)} км</div>
           </div>
         `;
       }).join("");
@@ -1157,6 +1478,7 @@
     }
 
     async function sendOrderToBot(method) {
+      if (paymentInFlight) return;
       const user = getUser();
       document.getElementById("pay-modal").classList.remove("open");
 
@@ -1165,7 +1487,10 @@
         return;
       }
 
-      showToast("Формируем заявку...");
+      const canInlineStars = method === "stars" && Boolean(tg && typeof tg.openInvoice === "function");
+      paymentInFlight = true;
+      showToast(canInlineStars ? "Открываем оплату Stars..." : "Формируем заявку...");
+
       try {
         const res = await fetch(API_ACTION_URL, {
           method: "POST",
@@ -1177,13 +1502,41 @@
             username: user.username || "",
             code: state.pendingOrder.code,
             price_usd: state.pendingOrder.priceUsd,
-            method
+            method,
+            inline_invoice: canInlineStars
           })
         });
         const data = await res.json();
-        showToast(data.ok ? (data.message || "Заявка отправлена в бот!") : (data.error || "Ошибка отправки"));
+
+        if (!data || !data.ok) {
+          showToast((data && data.error) || "Ошибка отправки");
+          return;
+        }
+
+        if (canInlineStars && data.invoice_link) {
+          tg.openInvoice(data.invoice_link, (status) => {
+            if (status === "paid") {
+              showToast("🎉 Оплата прошла! Обновляем статус...");
+              setTimeout(syncStateFromServer, 600);
+              setTimeout(syncStateFromServer, 2000);
+              setTimeout(syncStateFromServer, 4500);
+            } else if (status === "pending") {
+              showToast("Оплата обрабатывается...");
+              setTimeout(syncStateFromServer, 2500);
+            } else if (status === "cancelled") {
+              showToast("Оплата отменена");
+            } else if (status === "failed") {
+              showToast("Не удалось оплатить — попробуй снова");
+            }
+          });
+          return;
+        }
+
+        showToast(data.message || "Заявка отправлена в бот!");
       } catch {
         showToast("Нет связи с сервером бота");
+      } finally {
+        paymentInFlight = false;
       }
     }
 
@@ -1195,7 +1548,7 @@
       }
       const doneCount = state.completedStages.size;
       document.getElementById("profile-stat-stages").textContent = `${doneCount} / 3`;
-      document.getElementById("profile-stat-nfts").textContent = String(doneCount);
+      document.getElementById("profile-stat-nfts").textContent = String(doneCount + state.poolWins.length);
 
       const grid = document.getElementById("profile-nft-list");
       grid.innerHTML = STAGES.map((st) => {
@@ -1208,9 +1561,9 @@
         let actionsHtml = `<div class="nft-status start">Начать</div>`;
 
         if (isDone && hasAward) {
-          subText = award.num ? `#${award.num} • получена` : "Получена";
+          subText = award.num ? `#${escapeHtml(award.num)} • получена` : "Получена";
           actionsHtml = `
-            <a class="nft-status done" href="${award.url}" target="_blank" rel="noopener">Получена ↗</a>
+            <a class="nft-status done" href="${safeUrl(award.url)}" target="_blank" rel="noopener">Получена ↗</a>
             <a class="nft-status sell" href="${BUBBL_REF_URL}" target="_blank" rel="noopener">Продать ↗</a>
           `;
         } else if (isDone) {
@@ -1224,7 +1577,7 @@
         return `
           <div class="nft-card" data-stage-id="${st.id}">
             <div class="nft-thumb">
-              <img src="${st.imgUrl}" alt="${st.medalName}" loading="lazy" onerror="this.style.opacity='0.2'" />
+              <img src="${getMedalImg(st, award)}" alt="${st.medalName}" loading="lazy" onerror="this.onerror=null;this.src='${st.imgUrl}'" />
             </div>
             <div class="nft-title">${st.medalName}</div>
             <div class="nft-sub">${subText}</div>
@@ -1235,24 +1588,63 @@
 
       grid.querySelectorAll(".nft-card").forEach((card) => {
         card.addEventListener("click", (e) => {
-          if (e.target.tagName === "A") return;
+          if (e.target.closest("a")) return;
           openStageDetail(card.dataset.stageId);
         });
       });
+
+      const winsCard = document.getElementById("pool-wins-card");
+      const winsGrid = document.getElementById("profile-pool-wins");
+      if (state.poolWins.length) {
+        winsCard.style.display = "block";
+        winsGrid.innerHTML = state.poolWins.map((w) => {
+          const st = STAGES.find((x) => x.id === w.stage) || STAGES[0];
+          const hasGift = Boolean(w.gift_url);
+          return `
+            <div class="nft-card">
+              <div class="nft-thumb">
+                <img src="${getMedalImg(st, w)}" alt="${st.medalName}" loading="lazy" onerror="this.onerror=null;this.src='${st.imgUrl}'" />
+              </div>
+              <div class="nft-title">${st.medalName}</div>
+              <div class="nft-sub">Пул #${Number(w.round_num || 1)}${w.gift_num ? ` • #${escapeHtml(w.gift_num)}` : ""}</div>
+              <div class="nft-actions">
+                ${hasGift ? `<a class="nft-status done" href="${safeUrl(w.gift_url)}" target="_blank" rel="noopener">Получена ↗</a><a class="nft-status sell" href="${BUBBL_REF_URL}" target="_blank" rel="noopener">Продать ↗</a>` : `<div class="nft-status done">Ожидает выдачи</div>`}
+              </div>
+            </div>
+          `;
+        }).join("");
+      } else {
+        winsCard.style.display = "none";
+      }
     }
 
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         switchTab(btn.dataset.tab);
-        if (btn.dataset.tab === "tab-profile" || btn.dataset.tab === "tab-stages") {
-          syncStateFromServer();
-        }
+        syncStateFromServer();
       });
     });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) syncStateFromServer();
+    });
+
     document.getElementById("back-to-stages-btn").addEventListener("click", () => switchTab("tab-stages"));
-    document.getElementById("open-friends-btn").addEventListener("click", () => switchTab("tab-friends"));
+    document.getElementById("open-friends-btn").addEventListener("click", () => {
+      switchTab("tab-friends");
+      syncStateFromServer();
+    });
     document.getElementById("back-to-profile-btn").addEventListener("click", () => switchTab("tab-profile"));
     document.getElementById("open-channel-btn").addEventListener("click", () => openExternal(CHANNEL_URL));
+
+    document.getElementById("open-guide-btn").addEventListener("click", () => openGuide("tab-profile"));
+    document.getElementById("help-btn").addEventListener("click", () => openGuide());
+    document.getElementById("guide-back-btn").addEventListener("click", () => switchTab(state.guideReturnTab || "tab-profile"));
+    document.getElementById("guide-close-btn").addEventListener("click", () => switchTab(state.guideReturnTab || "tab-profile"));
+    document.getElementById("open-support-btn").addEventListener("click", () => openExternal(SUPPORT_URL));
+    document.getElementById("comm-channel-btn").addEventListener("click", () => openExternal(CHANNEL_URL));
+    document.getElementById("comm-chat-btn").addEventListener("click", () => openExternal(CHAT_URL));
+    document.getElementById("comm-market-btn").addEventListener("click", () => openExternal(BUBBL_REF_URL));
 
     document.getElementById("invite-share-btn").addEventListener("click", () => {
       const refUrl = getReferralLink();
@@ -1270,21 +1662,15 @@
       }
     });
 
-    document.getElementById("bundle-card").addEventListener("click", () => openPayModal({ label: "Триатлон 3 в 1", priceUsd: 32, code: "bundle_all" }));
-    document.getElementById("bundle-pay-btn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      openPayModal({ label: "Триатлон 3 в 1", priceUsd: 32, code: "bundle_all" });
-    });
-
     document.getElementById("close-pay-modal").addEventListener("click", () => document.getElementById("pay-modal").classList.remove("open"));
-    document.getElementById("help-btn").addEventListener("click", () => document.getElementById("help-modal").classList.add("open"));
-    document.getElementById("close-help-modal").addEventListener("click", () => document.getElementById("help-modal").classList.remove("open"));
 
     document.getElementById("pay-gram").addEventListener("click", () => sendOrderToBot("gram"));
     document.getElementById("pay-card").addEventListener("click", () => sendOrderToBot("card_kzt"));
     document.getElementById("pay-stars").addEventListener("click", () => sendOrderToBot("stars"));
 
     document.getElementById("submit-track-btn").addEventListener("click", async () => {
+      if (trackSubmitting) return;
+      const entryType = document.getElementById("submit-entry-type").value;
       const stageId = document.getElementById("submit-stage").value;
       const km = parseFloat(document.getElementById("submit-km").value || "0");
       const minutes = parseFloat(document.getElementById("submit-min").value || "0");
@@ -1300,6 +1686,9 @@
         return;
       }
 
+      const btn = document.getElementById("submit-track-btn");
+      trackSubmitting = true;
+      btn.disabled = true;
       showToast("Отправляем трек...");
       try {
         const res = await fetch(API_ACTION_URL, {
@@ -1307,6 +1696,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             type: "track_submit",
+            entry_type: entryType,
             user_id: user.id,
             full_name: [user.first_name, user.last_name].filter(Boolean).join(" ") || "Участник",
             username: user.username || "",
@@ -1318,16 +1708,22 @@
         });
         const data = await res.json();
         showToast(data.ok ? (data.message || "Трек отправлен!") : (data.error || "Ошибка отправки"));
+        if (data.ok) syncStateFromServer();
       } catch {
         showToast("Нет связи с сервером бота");
+      } finally {
+        trackSubmitting = false;
+        btn.disabled = false;
       }
     });
 
-    renderBundleTrio();
+    renderCarousel();
     renderStages();
+    renderPools();
     renderLeaderboard();
     renderProfile();
     renderFriends();
+    renderGuide();
     syncStateFromServer();
   </script>
 </body>
