@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Medly — Victory Medals</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
@@ -17,6 +17,7 @@
       --accent-soft: #ff9c6e;
       --accent-2: #7c5cff;
       --ok: #22c55e;
+      --safe-top: calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px));
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -27,12 +28,51 @@
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", Roboto, sans-serif;
       min-height: 100vh;
+      overscroll-behavior-y: none;
+    }
+
+    /* ===== ИНДИКАТОР PULL-TO-REFRESH ===== */
+    .ptr-indicator {
+      position: fixed;
+      top: var(--safe-top);
+      left: 50%;
+      transform: translate(-50%, -64px);
+      z-index: 60;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(20, 25, 35, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .ptr-indicator.visible { opacity: 1; }
+    .ptr-spinner {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-top-color: var(--accent);
+      display: inline-block;
+    }
+    .ptr-indicator.loading .ptr-spinner {
+      animation: ptr-spin 0.75s linear infinite;
+    }
+    @keyframes ptr-spin {
+      to { transform: rotate(360deg); }
     }
 
     .app {
       max-width: 520px;
       margin: 0 auto;
-      padding: 14px 14px 96px;
+      padding: calc(14px + var(--safe-top)) 14px 96px;
     }
 
     .topbar {
@@ -430,6 +470,11 @@
   </style>
 </head>
 <body>
+  <div class="ptr-indicator" id="ptr-indicator">
+    <span class="ptr-spinner"></span>
+    <span id="ptr-text">Потяни для обновления</span>
+  </div>
+
   <div class="app">
     <div class="topbar">
       <div class="brand">
@@ -676,6 +721,26 @@
     if (tg) {
       tg.ready();
       tg.expand();
+      if (typeof tg.disableVerticalSwipes === "function") {
+        tg.disableVerticalSwipes();
+      }
+      if (typeof tg.requestFullscreen === "function") {
+        try {
+          tg.requestFullscreen();
+        } catch (e) {
+          // Игнорируем на старых клиентах Telegram
+        }
+      }
+      if (typeof tg.setHeaderColor === "function") {
+        try {
+          tg.setHeaderColor("#0b0e14");
+        } catch (e) {}
+      }
+      if (typeof tg.setBackgroundColor === "function") {
+        try {
+          tg.setBackgroundColor("#0b0e14");
+        } catch (e) {}
+      }
     }
 
     const CHANNEL_URL = "https://t.me/medlyclub";
@@ -693,6 +758,10 @@
     let botUsername = "medlyapp";
     let paymentInFlight = false;
     let trackSubmitting = false;
+    let syncInFlight = false;
+    let syncRetryTimer = null;
+    let syncRetryAttempts = 0;
+    const MAX_SYNC_RETRIES = 6;
 
     const STAGES = [
       {
@@ -1027,13 +1096,17 @@
       }
     }
 
-    async function syncStateFromServer() {
+    async function syncStateFromServer(isManualRefresh = false) {
       const user = getUser();
-      if (!user) return;
+      if (!user || syncInFlight) return false;
+      syncInFlight = true;
+      clearTimeout(syncRetryTimer);
+
       try {
         const res = await fetch(`${API_STATE_URL}?user_id=${encodeURIComponent(user.id)}`);
         const data = await res.json();
         if (data && data.ok) {
+          syncRetryAttempts = 0;
           if (data.bot_username) botUsername = String(data.bot_username);
           state.paidStages = new Set(data.paid_stages || []);
           state.completedStages = new Set(data.completed_stages || []);
@@ -1053,10 +1126,67 @@
           if (state.currentTab === "tab-stage-detail") {
             openStageDetail(state.currentStageId);
           }
+          if (isManualRefresh) showToast("Данные обновлены");
+          return true;
         }
       } catch {
-        // Тихо игнорируем, если сервер ещё просыпается
+        // Если Render ещё просыпается — тихо пробуем снова через 2.5 сек
+        if (syncRetryAttempts < MAX_SYNC_RETRIES) {
+          syncRetryAttempts += 1;
+          syncRetryTimer = setTimeout(() => syncStateFromServer(false), 2500);
+        }
+      } finally {
+        syncInFlight = false;
       }
+      return false;
+    }
+
+    function setupPullToRefresh() {
+      const indicator = document.getElementById("ptr-indicator");
+      const textEl = document.getElementById("ptr-text");
+      if (!indicator || !textEl) return;
+
+      let startY = 0;
+      let currentY = 0;
+      let pulling = false;
+      const THRESHOLD = 70;
+
+      document.addEventListener("touchstart", (e) => {
+        if (window.scrollY > 0 || document.querySelector(".modal-backdrop.open")) return;
+        startY = e.touches[0].clientY;
+        currentY = startY;
+        pulling = true;
+      }, { passive: true });
+
+      document.addEventListener("touchmove", (e) => {
+        if (!pulling || syncInFlight) return;
+        currentY = e.touches[0].clientY;
+        const delta = currentY - startY;
+        if (delta > 10 && window.scrollY <= 0) {
+          const pull = Math.min(delta * 0.55, 76);
+          indicator.classList.add("visible");
+          indicator.style.transform = `translate(-50%, ${pull - 48}px)`;
+          textEl.textContent = delta >= THRESHOLD ? "Отпусти для обновления" : "Потяни для обновления";
+        }
+      }, { passive: true });
+
+      document.addEventListener("touchend", async () => {
+        if (!pulling) return;
+        const delta = currentY - startY;
+        pulling = false;
+
+        if (delta >= THRESHOLD && window.scrollY <= 0) {
+          indicator.classList.add("visible", "loading");
+          indicator.style.transform = "translate(-50%, 14px)";
+          textEl.textContent = "Обновляем...";
+          await syncStateFromServer(true);
+          indicator.classList.remove("loading", "visible");
+          indicator.style.transform = "translate(-50%, -64px)";
+        } else {
+          indicator.classList.remove("visible");
+          indicator.style.transform = "translate(-50%, -64px)";
+        }
+      });
     }
 
     function switchTab(tabId) {
@@ -1724,7 +1854,15 @@
     renderProfile();
     renderFriends();
     renderGuide();
+    setupPullToRefresh();
     syncStateFromServer();
+
+    // Фоновое автообновление раз в 30 секунд (только когда вкладка открыта)
+    setInterval(() => {
+      if (!document.hidden && !paymentInFlight && !trackSubmitting) {
+        syncStateFromServer(false);
+      }
+    }, 30000);
   </script>
 </body>
 </html>
