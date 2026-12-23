@@ -390,6 +390,36 @@
     .nft-status.done { background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.35); color: #86efac; }
     .nft-status.sell { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.38); color: #bae6fd; }
 
+    .lb-tabs {
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 15px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .lb-tab {
+      flex: 1 0 auto;
+      border: none;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .lb-tab:active { transform: scale(0.97); }
+    .lb-tab.active {
+      background: linear-gradient(135deg, rgba(255, 107, 44, 0.24), rgba(124, 92, 255, 0.24));
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px rgba(255, 107, 44, 0.45);
+    }
+
     .lb-list { display: flex; flex-direction: column; gap: 10px; }
     .lb-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 18px; background: linear-gradient(90deg, rgba(28, 35, 49, 0.96), rgba(20, 25, 35, 0.96)); border: 1px solid rgba(255, 255, 255, 0.08); }
     .lb-row.is-me { border-color: rgba(255, 107, 44, 0.55); background: linear-gradient(90deg, rgba(255, 107, 44, 0.14), rgba(20, 25, 35, 0.96)); }
@@ -514,7 +544,7 @@
 
       <div class="section-head">
         <div class="section-title">Дисциплины</div>
-        <div class="section-hint">Гарантированная медаль • $13</div>
+        <div class="section-hint">Early Bird • $9.9 вместо $13</div>
       </div>
       <div id="stages-list"></div>
 
@@ -543,7 +573,7 @@
         <div style="font-size:18px;font-weight:800;margin-bottom:10px;">Сдать трек на проверку</div>
         <label style="font-size:12px;color:var(--muted);">Куда засчитать</label>
         <select id="submit-entry-type">
-          <option value="stage">Обычный этап ($13 — гарантированная медаль)</option>
+          <option value="stage">Обычный этап ($9.9 Early Bird — гарантированная медаль)</option>
           <option value="pool">Билет в пул ($2 — розыгрыш 1 из 10)</option>
         </select>
         <label style="font-size:12px;color:var(--muted);">Дисциплина</label>
@@ -553,9 +583,9 @@
           <option value="bike">Вело (от 20 км)</option>
         </select>
         <label style="font-size:12px;color:var(--muted);">Дистанция (км)</label>
-        <input id="submit-km" type="number" step="0.1" placeholder="Например: 5.5" />
+        <input id="submit-km" type="number" step="0.1" min="0" placeholder="Например: 5.5" />
         <label style="font-size:12px;color:var(--muted);">Время (мин)</label>
-        <input id="submit-min" type="number" step="1" placeholder="Например: 32" />
+        <input id="submit-min" type="number" step="1" min="0" placeholder="Например: 32" />
         <label style="font-size:12px;color:var(--muted);">Ссылка на активность (Strava / Garmin / Zwift)</label>
         <input id="submit-link" type="url" placeholder="https://strava.com/activities/..." />
         <button class="btn-primary" id="submit-track-btn">Отправить трек в бот</button>
@@ -563,9 +593,15 @@
     </section>
 
     <section id="tab-leaderboard" class="tab-section">
-      <div class="section-head" style="margin-bottom:12px;">
+      <div class="section-head" style="margin-bottom:10px;">
         <div class="section-title">Рейтинг участников</div>
-        <div class="section-hint">Яркие медали = получены</div>
+        <div class="section-hint" id="lb-hint">Сортировка по км</div>
+      </div>
+      <div class="lb-tabs" id="lb-tabs" role="tablist" aria-label="Дисциплина рейтинга">
+        <button type="button" class="lb-tab active" data-lb-tab="all" role="tab" aria-selected="true">Общий</button>
+        <button type="button" class="lb-tab" data-lb-tab="run" role="tab" aria-selected="false">Бег</button>
+        <button type="button" class="lb-tab" data-lb-tab="swim" role="tab" aria-selected="false">Плавание</button>
+        <button type="button" class="lb-tab" data-lb-tab="bike" role="tab" aria-selected="false">Вело</button>
       </div>
       <div class="lb-list" id="leaderboard-list"></div>
     </section>
@@ -754,6 +790,7 @@
     const USD_KZT = 500;
     const POOL_PRICE_USD = 2;
     const POOL_TARGET = 10;
+    const LB_VALID_TABS = ["all", "run", "swim", "bike"];
 
     let botUsername = "medlyapp";
     let paymentInFlight = false;
@@ -770,7 +807,8 @@
         kicker: "Этап 1 • Шоссе / Манеж",
         name: "Бег",
         distance: "от 5 км",
-        priceUsd: 13,
+        priceUsd: 9.9,
+        oldPriceUsd: 13,
         medalName: "Finish Line",
         giftId: "46795",
         imgUrl: "https://nft.fragment.com/gift/victorymedal-46795.medium.jpg",
@@ -783,7 +821,8 @@
         kicker: "Этап 2 • Бассейн / Открытая вода",
         name: "Плавание",
         distance: "от 1 км",
-        priceUsd: 13,
+        priceUsd: 9.9,
+        oldPriceUsd: 13,
         medalName: "Top Swimmer",
         giftId: "85722",
         imgUrl: "https://nft.fragment.com/gift/victorymedal-85722.medium.jpg",
@@ -796,7 +835,8 @@
         kicker: "Этап 3 • Шоссе / Станок",
         name: "Вело",
         distance: "от 20 км",
-        priceUsd: 13,
+        priceUsd: 9.9,
+        oldPriceUsd: 13,
         medalName: "Great Athlete",
         giftId: "37326",
         imgUrl: "https://nft.fragment.com/gift/victorymedal-37326.medium.jpg",
@@ -846,7 +886,7 @@
         body: `
           <p>В Medly ты проходишь реальную дистанцию по бегу, плаванию или вело и забираешь коллекционную медаль <b>Victory Medal</b> прямо в Telegram.</p>
           <ul>
-            <li>Выбери дисциплину ($13 — гарантированная медаль) или зайди в пул ($2 — 1 медаль на 10 финишёров).</li>
+            <li>Выбери дисциплину ($9.9 Early Bird — гарантированная медаль) или зайди в пул ($2 — 1 медаль на 10 финишёров).</li>
             <li>Оплати участие удобным способом: звёздами прямо здесь, через GRAM или переводом на карту (KZT).</li>
             <li>Пройди дистанцию и сдай ссылку на тренировку из Strava, Garmin или Zwift.</li>
             <li>После проверки забери свою медаль в профиль и витрину.</li>
@@ -874,10 +914,10 @@
         title: "Этапы и пакет 3 в 1",
         body: `
           <ul>
-            <li><b>Бег:</b> от 5 км — $13 • медаль <b>Finish Line</b></li>
-            <li><b>Плавание:</b> от 1 км — $13 • медаль <b>Top Swimmer</b></li>
-            <li><b>Вело:</b> от 20 км — $13 • медаль <b>Great Athlete</b></li>
-            <li><b>Дополнительно в боте:</b> пакет «Триатлон 3 в 1» за <b>$32</b> (экономия $7).</li>
+            <li><b>Бег:</b> от 5 км — $9.9 (вместо $13) • медаль <b>Finish Line</b></li>
+            <li><b>Плавание:</b> от 1 км — $9.9 (вместо $13) • медаль <b>Top Swimmer</b></li>
+            <li><b>Вело:</b> от 20 км — $9.9 (вместо $13) • медаль <b>Great Athlete</b></li>
+            <li><b>Дополнительно в боте:</b> пакет «Триатлон 3 в 1» за <b>$24.9</b> (экономия $4.8).</li>
           </ul>
           <p>Неоплаченные этапы в профиле отмечены кнопкой <b>«Начать»</b>. Статус <b>«В процессе»</b> появляется только после подтверждения оплаты.</p>
         `,
@@ -889,7 +929,7 @@
         icon: "🎲",
         title: "Пулы за $2 (1 медаль на 10)",
         body: `
-          <p>Если не готов сразу брать этап за $13, зайди в пул по своей дисциплине (Бег, Плавание или Вело).</p>
+          <p>Если не готов сразу брать этап за $9.9, зайди в пул по своей дисциплине (Бег, Плавание или Вело).</p>
           <ul>
             <li>Цена билета — <b>$2</b>. В одном раунде один человек может взять только один билет.</li>
             <li>Место засчитывается после того, как модератор одобрит твой трек.</li>
@@ -979,11 +1019,10 @@
       {
         id: "updates",
         icon: "🏆",
-        title: "Что добавим дальше",
-        badge: "Скоро",
+        title: "Рейтинги и обновления",
         body: `
-          <p>Сейчас работают три дисциплины, три отдельных пула по $2 и пакет «Триатлон 3 в 1» в боте.</p>
-          <p>Следующим шагом разделим рейтинг на три отдельные таблицы для бега, плавания и вело. Все обновления и финишёры публикуются в канале клуба.</p>
+          <p>Сейчас работают три дисциплины, три отдельных пула по $2, пакет «Триатлон 3 в 1» в боте и раздельные лидерборды по километражу для бега, плавания и вело.</p>
+          <p>Все новости, обновления и финишёры публикуются в канале клуба.</p>
         `,
         actionLabel: "Перейти в @medlyclub →",
         action: `url:${CHANNEL_URL}`
@@ -1001,10 +1040,12 @@
       },
       poolWins: [],
       leaderboard: [],
+      leaderboards: { all: [], run: [], swim: [], bike: [] },
+      currentLbTab: "all",
       inviter: null,
       friends: [],
       totalKm: 0,
-      pendingOrder: { label: "Бег (от 5 км)", priceUsd: 13, code: "stage_run" },
+      pendingOrder: { label: "Бег (от 5 км)", priceUsd: 9.9, code: "stage_run" },
       currentStageId: "run",
       currentTab: "tab-stages",
       guideReturnTab: "tab-profile",
@@ -1113,7 +1154,20 @@
           state.awards = data.awards || {};
           if (data.pools) state.pools = data.pools;
           state.poolWins = Array.isArray(data.pool_wins) ? data.pool_wins : [];
-          state.leaderboard = Array.isArray(data.leaderboard) ? data.leaderboard : [];
+
+          const lbAll = Array.isArray(data.leaderboard) ? data.leaderboard : [];
+          state.leaderboard = lbAll;
+          if (data.leaderboards && typeof data.leaderboards === "object") {
+            state.leaderboards = {
+              all: Array.isArray(data.leaderboards.all) ? data.leaderboards.all : lbAll,
+              run: Array.isArray(data.leaderboards.run) ? data.leaderboards.run : [],
+              swim: Array.isArray(data.leaderboards.swim) ? data.leaderboards.swim : [],
+              bike: Array.isArray(data.leaderboards.bike) ? data.leaderboards.bike : []
+            };
+          } else {
+            state.leaderboards = { all: lbAll, run: [], swim: [], bike: [] };
+          }
+
           state.inviter = data.inviter || null;
           state.friends = Array.isArray(data.friends) ? data.friends : [];
           state.totalKm = Number(data.total_km || 0);
@@ -1124,7 +1178,7 @@
           renderProfile();
           renderFriends();
           if (state.currentTab === "tab-stage-detail") {
-            openStageDetail(state.currentStageId);
+            openStageDetail(state.currentStageId, true);
           }
           if (isManualRefresh) showToast("Данные обновлены");
           return true;
@@ -1321,8 +1375,17 @@
       const list = Array.isArray(doneList) ? doneList : [];
       return STAGES.map((st) => {
         const has = list.includes(st.id);
-        return `<img class="lb-medal-icon ${has ? "" : "pending"}" src="${st.imgUrl}" alt="${st.medalName}" title="${st.medalName}: ${has ? "получена" : "в процессе"}" />`;
+        return `<img class="lb-medal-icon ${has ? "" : "pending"}" src="${st.imgUrl}" alt="${escapeHtml(st.medalName)}" title="${escapeHtml(st.medalName)}: ${has ? "получена" : "в процессе"}" />`;
       }).join("");
+    }
+
+    function renderLbMedals(doneList, tab) {
+      const list = Array.isArray(doneList) ? doneList : [];
+      if (tab === "all") return renderMedalIcons(list);
+      const st = STAGES.find((x) => x.id === tab);
+      if (!st) return "";
+      const has = list.includes(st.id);
+      return `<img class="lb-medal-icon ${has ? "" : "pending"}" src="${st.imgUrl}" alt="${escapeHtml(st.medalName)}" title="${escapeHtml(st.medalName)}: ${has ? "получена" : "зачёт (пул)"}" />`;
     }
 
     function renderStages() {
@@ -1337,7 +1400,7 @@
               <div class="stage-kicker">${st.kicker}</div>
               <div class="stage-name">${st.name}</div>
               <div class="stage-meta">
-                ${isPaid || isDone ? "" : `<span class="chip">$${st.priceUsd}</span>`}
+                ${isPaid || isDone ? "" : `<span class="chip">$${st.priceUsd} <span style="opacity:0.7;text-decoration:line-through;font-weight:600;margin-left:3px;">$${st.oldPriceUsd}</span></span>`}
                 <span class="chip">${st.distance}</span>
                 <span class="chip">${badgeText}</span>
               </div>
@@ -1431,7 +1494,7 @@
       });
     }
 
-    function openStageDetail(stageId) {
+    function openStageDetail(stageId, skipSwitch = false) {
       const st = STAGES.find((x) => x.id === stageId) || STAGES[0];
       const isDone = state.completedStages.has(st.id);
       const isPaid = state.paidStages.has(st.id) || isDone;
@@ -1463,7 +1526,7 @@
       } else {
         buttonsHtml = `
           <div style="display:grid;gap:10px;">
-            <button class="btn-primary" id="detail-pay-btn">Оплатить участие • $${st.priceUsd}</button>
+            <button class="btn-primary" id="detail-pay-btn">Оплатить участие • $${st.priceUsd} (Early Bird)</button>
             <button class="btn-secondary" id="detail-submit-btn">Перейти к сдаче трека</button>
           </div>
         `;
@@ -1508,29 +1571,49 @@
         });
       }
 
-      switchTab("tab-stage-detail");
+      if (!skipSwitch) {
+        switchTab("tab-stage-detail");
+      }
     }
 
     function renderLeaderboard() {
       const container = document.getElementById("leaderboard-list");
-      if (!state.leaderboard.length) {
-        container.innerHTML = `<div class="notice-box">Пока нет зачтённых результатов — сдай первый трек и возглавь таблицу!</div>`;
+      if (!container) return;
+
+      const tab = LB_VALID_TABS.includes(state.currentLbTab) ? state.currentLbTab : "all";
+      const stObj = tab === "all" ? null : STAGES.find((x) => x.id === tab);
+      const rows = Array.isArray(state.leaderboards[tab]) ? state.leaderboards[tab] : [];
+
+      const hintEl = document.getElementById("lb-hint");
+      if (hintEl) {
+        hintEl.textContent = stObj ? `${stObj.name} • по км` : "Сортировка по км";
+      }
+
+      if (!rows.length) {
+        const emptyText = stObj
+          ? `Пока нет зачтённых треков в дисциплине «${escapeHtml(stObj.name)}» — стань первым!`
+          : "Пока нет зачтённых результатов — сдай первый трек и возглавь таблицу!";
+        container.innerHTML = `<div class="notice-box">${emptyText}</div>`;
         return;
       }
 
-      container.innerHTML = state.leaderboard.map((row) => {
-        const rankCls = row.rank === 1 ? "top1" : row.rank === 2 ? "top2" : row.rank === 3 ? "top3" : "";
+      container.innerHTML = rows.map((row) => {
+        const rankNum = Number(row.rank || 0);
+        const rankCls = rankNum === 1 ? "top1" : rankNum === 2 ? "top2" : rankNum === 3 ? "top3" : "";
         const doneArr = Array.isArray(row.done) ? row.done : [];
         const kmVal = Number(row.km || 0).toFixed(1);
+        const subText = tab === "all"
+          ? `${doneArr.length} / 3 этапов`
+          : (stObj && doneArr.includes(tab) ? `${escapeHtml(stObj.medalName)} • получена` : "Зачёт в пуле");
         return `
           <div class="lb-row ${row.is_me ? "is-me" : ""}">
-            <div class="lb-rank ${rankCls}">${Number(row.rank || 0)}</div>
+            <div class="lb-rank ${rankCls}">${rankNum}</div>
             <div class="lb-avatar" style="background:${escapeHtml(row.bg || "linear-gradient(135deg,#ff6b2c,#f59e0b)")};">${escapeHtml(row.initials || "УЧ")}</div>
             <div class="lb-info">
               <div class="lb-name">${escapeHtml(row.name || "Участник")}${row.is_me ? " (ты)" : ""}</div>
-              <div class="lb-sub">${doneArr.length} / 3 этапов</div>
+              <div class="lb-sub">${subText}</div>
             </div>
-            <div class="lb-medals">${renderMedalIcons(doneArr)}</div>
+            <div class="lb-medals">${renderLbMedals(doneArr, tab)}</div>
             <div class="lb-score">${kmVal} км</div>
           </div>
         `;
@@ -1600,7 +1683,7 @@
 
       document.getElementById("pay-title").textContent = order.label;
       document.getElementById("pay-subtitle").textContent = `Фиксированная цена $${order.priceUsd}`;
-      document.getElementById("pay-gram-sub").textContent = `≈ $${order.priceUsd}.00 по курсу 1 GRAM = $${GRAM_USD}`;
+      document.getElementById("pay-gram-sub").textContent = `≈ $${Number(order.priceUsd).toFixed(2)} по курсу 1 GRAM = $${GRAM_USD}`;
       document.getElementById("pay-gram-amt").textContent = `${gram} GRAM`;
       document.getElementById("pay-kzt-amt").textContent = `${kzt} ₸`;
       document.getElementById("pay-stars-amt").textContent = `${stars} ★`;
@@ -1748,6 +1831,20 @@
       }
     }
 
+    document.querySelectorAll("[data-lb-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextTab = btn.dataset.lbTab || "all";
+        if (!LB_VALID_TABS.includes(nextTab)) return;
+        state.currentLbTab = nextTab;
+        document.querySelectorAll("[data-lb-tab]").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        renderLeaderboard();
+      });
+    });
+
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         switchTab(btn.dataset.tab);
@@ -1805,8 +1902,8 @@
       const km = parseFloat(document.getElementById("submit-km").value || "0");
       const minutes = parseFloat(document.getElementById("submit-min").value || "0");
       const link = document.getElementById("submit-link").value.trim();
-      if (!km || !minutes) {
-        showToast("Укажи дистанцию и время");
+      if (!Number.isFinite(km) || km <= 0 || !Number.isFinite(minutes) || minutes <= 0) {
+        showToast("Укажи корректные дистанцию и время");
         return;
       }
 
